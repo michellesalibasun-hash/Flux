@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flux — Circuit editor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="menu" title="Toggle library">☰</button>
+      <div class="brand">
+        <svg width="33" height="33" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="9" fill="#55e1bd" />
+          <path
+            d="M4 19h6l4-11 6 18 4-11h6"
+            fill="none"
+            stroke="#13242a"
+            stroke-width="2.7"
+            stroke-linejoin="round"
+          /></svg
+        >Flux
+      </div>
+      <i></i><button id="project"><span></span><b data-icon="down"></b></button
+      ><span id="saved" title="Saved in this browser"
+        ><b data-icon="cloud"></b>Saved</span
+      >
+      <div class="grow"></div>
+      <button id="undo" title="Undo (⌘ Z)" data-icon="undo"></button
+      ><button id="redo" title="Redo (⌘ Shift Z)" data-icon="redo"></button
+      ><i></i
+      ><button id="help" title="Help and shortcuts" data-icon="help"></button
+      ><button class="primary" id="export">
+        <b data-icon="download"></b>Export<b data-icon="down"></b>
+      </button>
+    </header>
+    <main>
+      <aside>
+        <nav>
+          <button id="partsTab" class="active">
+            <b data-icon="blocks"></b>Components</button
+          ><button id="codeTab"><b data-icon="code"></b>Code</button>
+        </nav>
+        <div id="scales">
+          <div class="row">
+            <strong>Drawing scale</strong
+            ><button
+              id="normalise"
+              title="Make current sizes and line thicknesses the new 100%"
+            >
+              Normalise</button
+            ><button id="resetSize" title="Reset all global scales">
+              Reset
+            </button>
+          </div>
+          <label
+            >Components<input
+              type="range"
+              id="components"
+              min="50"
+              max="200"
+              value="100" /><output for="components"></output
+          ></label>
+          <label
+            >Labels<input
+              type="range"
+              id="labels"
+              min="50"
+              max="200"
+              value="100" /><output for="labels"></output
+          ></label>
+          <label
+            >Jumps<input
+              type="range"
+              id="jumps"
+              min="50"
+              max="200"
+              value="100" /><output for="jumps"></output
+          ></label>
+          <label
+            >Line thickness<input
+              type="range"
+              id="lines"
+              min="50"
+              max="200"
+              value="100" /><output for="lines"></output
+          ></label>
+        </div>
+        <section id="library">
+          <label class="search"
+            ><b data-icon="search"></b
+            ><input
+              id="search"
+              placeholder="Search components"
+              aria-label="Search components"
+            /><kbd>/</kbd></label
+          >
+          <div id="parts"></div>
+        </section>
+        <section id="source" hidden>
+          <button id="prompt"><b data-icon="star"></b>Copy AI prompt</button
+          ><small
+            >Paste into your AI chat with a circuit request. Replace the code
+            below with its answer.</small
+          >
+          <div class="row">
+            <strong>FluxScript</strong><button id="syntax">Guide</button
+            ><button id="copy" title="Copy code" data-icon="copy"></button>
+          </div>
+          <textarea spellcheck="false" aria-label="FluxScript"></textarea
+          ><small id="error"></small
+          ><button id="apply" class="primary">Apply code</button>
+        </section>
+      </aside>
+      <article>
+        <svg
+          id="canvas"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Circuit workspace"
+        ></svg>
+        <div id="toolbar" class="float"></div>
+        <div id="styles" class="float">
+          <button class="active" id="academic">
+            <b data-icon="cap"></b>Academic</button
+          ><button id="technical"><b data-icon="ruler"></b>Technical</button>
+        </div>
+        <div class="float" id="zoom">
+          <button id="minus" title="Zoom out" data-icon="minus"></button
+          ><button id="percent" title="Actual size"></button
+          ><button id="plus" title="Zoom in" data-icon="plus"></button><i></i
+          ><button id="fit" title="Fit drawing (F)" data-icon="fit"></button>
+        </div>
+        <div id="hint"></div>
+        <div id="notice" hidden></div>
+        <div id="inspector" hidden class="float"></div>
+      </article>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2></h2>
+        <button
+          title="Close"
+          data-icon="close"
+          onclick="this.closest('dialog').close()"
+        ></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="bundle.js"></script>
+  </body>
+</html>

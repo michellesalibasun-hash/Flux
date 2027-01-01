@@ -1,0 +1,121 @@
+# Flux · Drawing circuits
+
+**For drawing:** open `Flux.html` in a recent desktop browser. It works offline without an account or installation. **For changing the software:** start with [DEVELOPMENT.md](DEVELOPMENT.md). `index.html` is a source template, not the offline app.
+
+## Your first minute
+
+1. On the example filter, press **B**, then drag a dotted frame around the feedback resistor. Select the border, type `Feedback`, press Enter and choose a colour using the square swatch.
+2. Press **K** and drag from one corner of a circuit section to the other. The highlight is translucent. Try moving a resistor inside it: the wire follows the resistor, not the highlight.
+3. Press **N**, click an empty spot and type a reminder. Enter adds a line; click outside or use Ctrl/⌘ + Enter to commit. Drag a corner to make more room.
+4. Try **Technical** and **Academic** at the bottom. Press **F** to fit. Choose **Export → SVG** for a figure and **Export → FluxScript** for the editable source.
+
+**Back up your drawing before switching projects.** Flux remembers one current drawing and its style in browser storage when available. It is not a project library or a cloud backup. A different browser, file location or local server may have separate storage. Private browsing and clearing storage may remove your work. Undo history and unapplied code are not saved across reloads. If you see “Not saved”, export immediately.
+
+## Start a circuit from scratch
+
+Open the title menu to rename the circuit, start blank or load the example. Search with **/**. Drag a library tile to the grid, or click it and then click the canvas. Hold Shift while placing to repeat. **Esc** returns to Select. On a narrow window, use the menu button to reveal the library.
+
+For a voltage divider, put an input and resistor horizontally, a junction on the right, and another resistor below it. Select the lower resistor and press **R** once to rotate it clockwise. Place ground below and an output to the right of the junction. Press **W** and click two pin circles per wire. Connect the input to the first resistor, its other side to the junction, the junction to the output and second resistor, then the remaining pin to ground. Or paste the worked example below.
+
+## Wiring and selection
+
+- **V** selects. Drag empty canvas to select by component centre or annotation top-left. Shift-click toggles membership. Drag the selection to move; arrows nudge one cell, Shift + arrows five. Ctrl/⌘ + A selects all items. **D** duplicates including internal connections; check new display labels because copied labels can repeat. Delete/Backspace removes selected parts and attached wires. Ctrl/⌘ + Z undoes, Shift + Ctrl/⌘ + Z redoes.
+- **W** connects pins. A crossing or shared coordinate is **not** an electrical connection. Neither are identical labels. Use **J** to place a junction or double-click a wire in Select mode, then click the new branch destination. A two-connection junction can appear as an unmarked bend.
+- Drag a wire segment sideways to change its route. Select a wire for **Flip bend**, **Auto route** and Delete. Click an endpoint circle, then a different pin to reconnect; Esc cancels. Avoid routing across component bodies manually. Flux draws connections; it does not simulate or check electrical correctness.
+- **H** or hold Space to pan. Wheel or +/− zooms, the percentage resets zoom, **F** fits the drawing, **G** hides/shows dots. Snapping is independent of grid visibility.
+
+## Wire jumps
+
+- **Jump** (bridge icon, **U**) adds a small arc to one wire. Drag the toolbar icon onto a straight section, or activate Jump and click a wire. Select the wire, then click a jump handle to open its **Jump size** slider. Drag a manual handle to move it. **Remove jump** clears that manual override; **Wire options → Clear manual jumps** clears all manual jumps on that wire.
+- Turn on **Auto jump** beside Jump to bridge perpendicular crossings without adding junctions. By default the horizontal wire jumps. Crossings at pins, endpoints or bends and crossings too close together can be left unbridged. Click an automatic jump’s mint-coloured handle to make it manual and resize it. It then stays at its position on the wire, even if Auto jump is turned off. Remove the manual jump to let Auto jump take over again.
+- Use **Drawing scale → Jumps** to resize all bridges, including manual ones. Individual **Jump size** multiplies that setting. Oversized jumps that no longer fit are not drawn; a dashed manual handle lets you resize or move one back into place. The wire underneath stays continuous in the editor and exports. Jumps never change connections.
+
+## Annotations
+
+| Tool | Shortcut | Best use |
+|---|---|---|
+| Dotted box | B | Frame a stage or subsystem |
+| Dotted oval | O | Circle a point of interest; use equal width and height for a circle |
+| Highlight | K | Colour-code related components with translucent fill |
+| Sticky note | N | Leave a multiline comment or design reminder |
+
+Drag in any direction or click for a default rectangle. Select a border to edit its colour and caption. Use a corner handle to resize, drag the border to move. Click the filled area of a note or highlight away from components to move it. Captions sit above frames. Notes sit in front; keep them off the circuit or move them aside. If text is clipped, enlarge the note. Annotation text is plain; use **T** for formatted equations. Annotations are visual, not containers or pins. To move a box and its contents together, select them together. They appear in exported images too; delete private notes before sharing.
+
+## Labels, equations and proportions
+
+Select a part to edit its **Label** and **Value**. Enter commits. Use **T** and click for a standalone label, or label a junction to name a wire. **Ω Math** opens a preview with separate Label and Value tabs. Select text to wrap it with a template; click Apply. Plain Unicode symbols work directly. Examples:
+
+| Type | Meaning |
+|---|---|
+| `R_{load}` or `V_1` | Subscript |
+| `I_{rms}^2 R` | Combined subscript and superscript |
+| `10 kΩ`, `47 μF`, `\omega = 2\pi f` | Units and Greek letters |
+| `f_c = \frac{1}{2πRC}` | Stacked fraction |
+| `V_p = \sqrt{2} V_{rms}` | Square root |
+
+Use braces to delimit groups. No dollar signs. The editor supports a subset of math notation, not arbitrary LaTeX or calculation. Give long formulas their own TEXT item. Use `∣` rather than `|` inside equations.
+
+**Drawing scale** changes the printed drawing, unlike view zoom. Components changes symbol size and pin offsets; Labels changes component text, values and TEXT. Individual Size multiplies the selected symbol or TEXT. **Normalise** keeps the drawing looking the same but makes the current sizes and line thicknesses the new 100%, so you can keep adjusting from there. Use the sidebar button to normalise global and individual sliders together, or select a symbol, wire, or jump and use its inspector button to normalise only that item. **Reset** returns the four global sliders to their current 100% baselines without changing individual overrides. Annotations resize using handles, not scale sliders. Check for overlaps after enlargement.
+
+**Line thickness** adjusts wire and symbol strokes (not text or annotations). Set it globally under **Drawing scale**, or select a wire or symbol and use its own slider. Individual values multiply the global setting: local 150% at global 120% gives 180% of the style’s original stroke. A jump uses the thickness of its wire. If a heavy stroke makes a small bridge hard to read, increase **Jumps** or lighten the stroke.
+
+## FluxScript and AI workflow
+
+1. Choose **Code → Copy AI prompt** or open [FluxScript.txt](FluxScript.txt). Paste it into your preferred chat with your request. For example: “Draw an RC low-pass filter, highlight the RC stage in teal and add a sticky note with the cutoff frequency.” For revisions include the current code as well. Only share data you intend to send; Flux itself does not call an AI service.
+2. Replace the Code pane contents with one returned drawing and click **Apply code**. Raw lines or one triple-backtick block work. An error leaves the current drawing intact. Fix the indicated line. Apply or discard a draft before visual edits; drafts do not merge.
+3. Review polarity, pin numbers, junctions and spacing. Edit visually, then copy/export the resulting code. To reopen a `.txt` export, paste its contents into Code and Apply. Applying code reconstructs the drawing, not your previous zoom or toolbar state.
+
+### Worked example — paste this whole block
+
+```text
+title Divider with measurement instructions
+IN vin 0 0 0 V_{in}
+R R1 6 0 0 R_1 | 10 kΩ
+NODE mid 12 0 0
+R R2 12 6 90 R_2 | 4.7 kΩ
+GND g 12 12 0
+OUT out 18 0 0 V_{out}
+TEXT eq 9 -7 0 V_{out} = V_{in} \frac{R_2}{R_1 + R_2}
+BOX top 2 -3 8 6 #345577 Input resistor
+HIGHLIGHT lower 9 2 9 8 #63DDB6
+OVAL probe 16 -3 4 5 #A14281
+NOTE todo 21 -3 12 6 #FFEAAA Measure output\nrelative to ground.
+wire vin R1.1
+wire R1.2 mid
+wire mid R2.1
+wire R2.2 g
+wire mid out
+```
+
+### Language reference
+
+One command per line. `#` at the start of a line is a comment. IDs start with an ASCII letter followed by letters, digits or underscores. IDs are unique and case-sensitive. Display labels are separate. The editor rewrites code in canonical order, dropping comments and breaking chains into pairs.
+
+- `title Name with spaces` — drawing title.
+- `TYPE id x y rotation label | value` — integer centre coordinates (−1000 to 1000), positive right and down. Rotation is 0, 90, 180 or 270 clockwise. Omit value and its separator if unnecessary. Label and value optional; include rotation when labelling.
+- `BOX id left top width height #RRGGBB caption` — also `OVAL`, `HIGHLIGHT`, `NOTE`. **Top-left**, not centre. Width and height in cells, 1–2000. Caption optional. Use `\n` to break sticky-note lines and `\\` for a literal backslash. No pin references.
+- `wire A.2 B.1` — horizontal first then vertical. A chain like `wire a b c` joins consecutive pins. `wire A.2 B.1 @y=4` goes via row 4, `@x=-3` via column −3. One routing suffix per pair; integer range ±2000. Add NODEs for extra bends.
+- `stroke part:R1 150` sets a symbol’s local line thickness. Add `@stroke=150` to a two-pin wire to set its local thickness; it can coexist with routing and jump suffixes. Values are 50–200%, relative to `scale lines` (default 100%).
+- `auto-jump on` — automatically bridge eligible crossings. Omit it or use `auto-jump off` to disable. For manual arcs append `@jump=500000` to a two-pin wire. Positions are millionths of routed length from the first pin, integers 1–999999. Use comma-separated positions for multiple jumps, e.g. `@jump=250000,750000`. A colon adds an individual size: `@jump=250000:150,750000` uses 150% on the first jump and the default 100% on the second. A route suffix and a jump list can coexist.
+- `scale components 125`, `scale labels 115`, `scale jumps 125`, `scale lines 120`, `scale part:R1 120` — separate lines, 50–200 percent. Keep the baselines written by Normalise: `dimension span`, `dimension font`, `dimension part:ID`, `dimension jump` (default radius 8 SVG units), `dimension line` (default factor 1), and `dimension stroke:ID` (local symbol factor, default 1). A wire’s `@stroke-base=1.5` sets its local thickness baseline. A jump entry such as `500000:100:1.5` keeps a local radius factor of 1.5 at a slider setting of 100%. These baselines are not percentages. Write per-part settings after that part. Don't apply these to annotations.
+
+### Pins at zero rotation
+
+| Type | Function and connections |
+|---|---|
+| R C L POT CP CRY | Resistor, capacitor, inductor, two-terminal variable resistor, polarised capacitor, crystal. `.1` left, `.2` right. CP positive on `.1`. |
+| V AC I BAT | DC voltage, AC voltage, current source, battery. Same pair; positive on `.1` for V/BAT, current toward `.2`. |
+| D LED ZD SW FUSE | Diode, LED, Zener, switch, fuse. Same pair; diode anode on `.1`. |
+| AM VM | Ammeter in series, voltmeter across two nodes. `.1` left, `.2` right. |
+| WM | Wattmeter `.1` current in, `.2` current out; `.3` top voltage + and `.4` bottom voltage − across load. |
+| WMC | Coil-style wattmeter. Upper winding `.1` (left) to `.2` (right) in series. Lower winding `.3` (left +) to `.4` (right −) across the load. |
+| OP | `.neg` upper left, `.pos` lower left, `.out` right. No supply pins. |
+| NPN PNP | `.b` left, `.c` upper right, `.e` lower right. |
+| IN OUT GND VCC NODE | Use the bare ID. Explicitly connect pins; repeated names don't create hidden nets. |
+| TEXT | Free label, no pin. |
+
+## Export and troubleshooting
+
+Academic uses serif notation and zigzag resistors. Technical uses sans-serif labels and rectangular resistors. Export **SVG** for scalable figures, **PNG** for a white-background raster image, and **FluxScript** for editing. Images exclude selection handles, grid and editor chrome. Fonts may vary across machines. The style is a browser preference, not part of FluxScript.
+
+If the diagram vanishes, press F. If clicks are placing items, press Esc. If a box won't move, grab its border in Select mode. If a wire appears detached, check actual pin IDs in Code. If a symbol isn't recognised, check case and the table above. If you edited the source but the standalone file didn't change, rebuild following [the developer guide](DEVELOPMENT.md).

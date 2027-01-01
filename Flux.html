@@ -1,0 +1,3417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flux — Circuit editor</title>
+    <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #1c2835;
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  --line: #dfe4e9;
+  --green: #006e5b;
+  --mint: #d6f6ed;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+b,
+.row,
+header,
+nav,
+.search,
+.brand,
+#saved,
+.float {
+  display: flex;
+  align-items: center;
+}
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+  border-radius: 7px;
+  min-height: 34px;
+  padding: 0 9px;
+}
+button:hover {
+  background: #edf1f5;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button.active {
+  background: var(--mint);
+  color: var(--green);
+}
+button.primary {
+  background: #55e1bd;
+  color: #102b28;
+  padding: 0 15px;
+  font-weight: 600;
+  height: 37px;
+}
+button.primary:hover {
+  background: #41d1ad;
+}
+b {
+  pointer-events: none;
+}
+i {
+  height: 20px;
+  border-left: 1px solid var(--line);
+  margin: 0 6px;
+}
+.grow {
+  flex: 1;
+}
+[hidden],
+#menu {
+  display: none !important;
+}
+header {
+  height: 64px;
+  background: #17212e;
+  color: white;
+  padding: 0 22px;
+  gap: 3px;
+}
+header button:hover {
+  background: #ffffff17;
+}
+header i {
+  border-color: #ffffff30;
+  margin: 0 12px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 650;
+  gap: 10px;
+  letter-spacing: -0.9px;
+  margin-right: 8px;
+}
+#project {
+  font-size: 15px;
+  min-width: 0;
+}
+#project span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#saved {
+  font-size: 12px;
+  gap: 6px;
+  margin-left: 10px;
+  color: #aab8c6;
+}
+#export {
+  margin-left: 14px;
+}
+#project b svg,
+#export b:last-child svg {
+  width: 15px;
+}
+main {
+  display: flex;
+  height: calc(100dvh - 64px);
+}
+aside {
+  width: 278px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: white;
+  z-index: 3;
+}
+nav {
+  border-bottom: 1px solid var(--line);
+  padding: 0 16px;
+  justify-content: space-between;
+}
+nav button {
+  height: 55px;
+  flex: auto;
+  color: #667282;
+  font-weight: 600;
+  border-radius: 0;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+}
+nav button.active {
+  background: none;
+  border-color: #00ac89;
+  color: #007865;
+}
+section {
+  overflow: auto;
+  padding: 18px 16px;
+  scrollbar-width: thin;
+}
+.search {
+  border: 1px solid #d8dfe5;
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 38px;
+  gap: 7px;
+  color: #738090;
+  font-size: 13px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  border: none;
+  background: none;
+  color: #17212e;
+}
+.search:focus-within {
+  border-color: teal;
+}
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #798797;
+  background: #f8fafb;
+}
+summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 620;
+  margin: 21px 0 11px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  width: 16px;
+  color: #687589;
+}
+details:not([open]) summary svg {
+  transform: rotate(-90deg);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.tiles button {
+  flex-direction: column;
+  height: 72px;
+  border: 1px solid #e1e6eb;
+  gap: 5px;
+  font-size: 11.5px;
+  padding: 0;
+  color: #425063;
+  background: #fcfdfe;
+}
+.tiles button svg {
+  color: #17212e;
+}
+.tiles button:hover,
+.tiles button.active {
+  border-color: #38bca2;
+  background: #edfcf7;
+}
+article {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #fafbfc;
+}
+#canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  background: radial-gradient(circle, #ced6df 0.85px, transparent 1.1px);
+}
+#canvas [data-id] {
+  cursor: pointer;
+}
+.float,
+#notice {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 5px;
+  gap: 2px;
+  box-shadow:
+    0 2px 5px #1a2a3b09,
+    0 5px 16px #1a2a3b08;
+}
+.float button {
+  height: 36px;
+  font-size: 13px;
+}
+.float button svg {
+  width: 19px;
+}
+#toolbar,
+#notice,
+#inspector {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 22px;
+}
+#toolbar button {
+  width: 39px;
+  height: 38px;
+}
+#toolbar button.active {
+  color: #005d50;
+  background: #bcf5e6;
+}
+#styles,
+#zoom {
+  bottom: 22px;
+}
+#styles {
+  left: 22px;
+}
+#styles button {
+  padding: 0 13px;
+}
+#zoom {
+  right: 22px;
+}
+#percent {
+  min-width: 55px;
+}
+#notice {
+  top: 84px;
+  background: #243446;
+  color: white;
+  padding: 10px 15px;
+  font-size: 13px;
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+  pointer-events: none;
+}
+#inspector {
+  top: auto;
+  bottom: 85px;
+  max-width: 96%;
+  flex-wrap: wrap;
+  padding: 9px;
+  justify-content: center;
+}
+#inspector input {
+  width: 115px;
+}
+#source {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+aside:has(#source:not([hidden])) {
+  width: min(355px, 42vw);
+}
+#prompt {
+  border: 1px solid #99dacc;
+  color: var(--green);
+  background: #effbf8;
+}
+.row {
+  justify-content: space-between;
+}
+.row strong {
+  flex: 1;
+}
+textarea,
+input:not(#search):not([type="range"]) {
+  border: 1px solid #ccd6de;
+  border-radius: 6px;
+  padding: 8px;
+}
+textarea,
+pre {
+  font:
+    13px/1.6 Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f5f8fa;
+}
+textarea {
+  flex: 1;
+  resize: none;
+  min-height: 160px;
+}
+#error {
+  color: #ad3525;
+}
+dialog {
+  border: none;
+  border-radius: 15px;
+  width: min(460px, 94vw);
+  padding: 22px;
+  color: inherit;
+  line-height: 1.55;
+}
+dialog::backdrop {
+  background: #10212f55;
+}
+h2 {
+  font-size: 18px;
+  margin: 0;
+}
+#content {
+  margin-top: 14px;
+  display: grid;
+  gap: 9px;
+}
+#content button:not(.primary) {
+  border: 1px solid var(--line);
+  justify-content: flex-start;
+  padding: 11px;
+}
+pre {
+  padding: 12px;
+  margin: 0;
+}
+#content input {
+  width: 100%;
+}
+@media (max-width: 900px) {
+  aside {
+    width: 238px;
+  }
+  section {
+    padding: 13px 10px;
+  }
+  #saved {
+    display: none;
+  }
+  .tiles button {
+    font-size: 10.5px;
+  }
+  #styles {
+    left: 8px;
+  }
+  #zoom {
+    right: 8px;
+  }
+  #styles button,
+  #zoom button {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 730px) {
+  #menu {
+    display: flex !important;
+  }
+  aside,
+  aside:has(#source:not([hidden])) {
+    display: none;
+    position: absolute;
+    top: 64px;
+    bottom: 0;
+    width: min(330px, 90vw);
+    box-shadow: 5px 0 20px #0001;
+  }
+  aside.open,
+  aside.open:has(#source:not([hidden])) {
+    display: flex;
+  }
+  header {
+    padding: 0 6px;
+    gap: 0;
+  }
+  header i,
+  .brand,
+  #help,
+  #export b:last-child {
+    display: none;
+  }
+  #project {
+    font-size: 13px;
+    padding: 0 5px;
+  }
+  #export {
+    padding: 0 8px;
+    margin-left: 2px;
+    font-size: 12px;
+  }
+  #styles {
+    bottom: 10px;
+  }
+  #zoom {
+    bottom: 66px;
+  }
+  #toolbar {
+    top: 12px;
+  }
+  #toolbar button {
+    width: 33px;
+    padding: 0;
+  }
+  #inspector {
+    bottom: 125px;
+    width: max-content;
+  }
+  #notice {
+    top: 70px;
+  }
+}
+#hint {
+  position: absolute;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  color: #526373;
+  font-size: 12px;
+  background: #fafbfce8;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+article:has(#notice:not([hidden])) #hint {
+  display: none;
+}
+#canvas [data-pin] {
+  cursor: crosshair;
+}
+#canvas [data-pin]:hover {
+  fill: #51e0bf;
+  stroke-width: 4;
+}
+#canvas [data-id^="@"]:hover path:first-child {
+  stroke: #00967e;
+}
+#inspector strong {
+  font-size: 13px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+#inspector {
+  width: max-content;
+}
+#delete {
+  color: #aa382a;
+}
+#source small {
+  line-height: 1.5;
+}
+#source small:not(#error) {
+  color: #536477;
+}
+@media (max-width: 730px) {
+  #hint {
+    top: 68px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+    width: 95%;
+  }
+}
+
+#scales {
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+#scales button {
+  font-size: 12px;
+  color: var(--green);
+  min-height: 26px;
+  padding: 0 4px;
+}
+#scales label,
+.partScale {
+  display: grid;
+  grid-template-columns: 78px minmax(40px, 1fr) 36px;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: #425063;
+  margin-top: 5px;
+}
+#scales input,
+#inspector input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: #008b73;
+  cursor: pointer;
+  min-width: 0;
+  height: 20px;
+}
+output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #126957;
+}
+.partScale {
+  grid-template-columns: auto 88px 36px;
+  margin: 0 6px;
+}
+#inspector #label,
+#inspector #value {
+  width: 98px;
+}
+@media (max-height: 650px) {
+  #scales {
+    padding: 3px 10px 6px;
+  }
+  #scales label {
+    margin-top: 0;
+  }
+}
+@media (max-width: 730px) {
+  aside.open {
+    overflow: auto;
+  }
+  #source,
+  #library {
+    flex: none;
+  }
+  #source textarea {
+    height: 240px;
+  }
+}
+
+#mathButton {
+  background: #e2f8f2;
+  color: #006654;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#mathPreview {
+  background: #f6f9fa;
+  border-radius: 8px;
+  color: #152733;
+  display: block;
+}
+#content:has(#expression) {
+  grid-template-columns: minmax(0, 1fr);
+}
+#content :is(#mathTabs, #symbolTabs, #templates) {
+  display: flex;
+  gap: 4px;
+}
+#content :is(#mathTabs, #symbolTabs, #templates, #characters) button {
+  justify-content: center;
+  flex: 1;
+  padding: 4px;
+  font-size: 13px;
+}
+#characters {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 4px;
+}
+#content #characters button {
+  font:
+    20px Georgia,
+    serif;
+  padding: 1px;
+}
+#content button.active {
+  border-color: #60bba7;
+}
+#content small {
+  color: #526373;
+}
+#expression {
+  min-width: 0;
+  font:
+    16px Georgia,
+    serif;
+}
+
+#toolbar {
+  width: max-content;
+  max-width: 98%;
+  justify-content: center;
+}
+#toolbar button {
+  flex-shrink: 1;
+  min-width: 0;
+  padding: 0 4px;
+}
+#toolbar i {
+  flex-shrink: 0;
+}
+#BOX svg,
+#OVAL svg {
+  stroke-dasharray: 2 3;
+}
+#HIGHLIGHT svg {
+  color: #987100;
+  fill: #ffe881;
+}
+#NOTE svg {
+  fill: #fff0a5;
+  color: #745522;
+}
+#inspector #markColor {
+  padding: 2px;
+  width: 36px;
+  height: 34px;
+  cursor: pointer;
+}
+#inspector #markText {
+  width: 195px;
+  max-width: 60vw;
+  min-height: 32px;
+  flex: auto;
+  font:
+    14px/1.35 Arial,
+    sans-serif;
+}
+#inspector textarea#markText {
+  resize: vertical;
+  height: 70px;
+  white-space: pre-wrap;
+}
+@media (max-width: 550px) {
+  #toolbar i {
+    margin: 0 2px;
+  }
+  #toolbar button {
+    height: 34px;
+  }
+  #inspector {
+    padding: 5px;
+  }
+}
+
+#toolbar #autoJump {
+  width: auto;
+  white-space: nowrap;
+  padding: 0 7px;
+  gap: 4px;
+}
+#toolbar #autoJump span {
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  #toolbar #autoJump span {
+    display: none;
+  }
+  #toolbar #autoJump {
+    width: 36px;
+    padding: 0 4px;
+  }
+  #toolbar button svg {
+    flex-shrink: 1;
+    min-width: 12px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <button id="menu" title="Toggle library">☰</button>
+      <div class="brand">
+        <svg width="33" height="33" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="9" fill="#55e1bd" />
+          <path
+            d="M4 19h6l4-11 6 18 4-11h6"
+            fill="none"
+            stroke="#13242a"
+            stroke-width="2.7"
+            stroke-linejoin="round"
+          /></svg
+        >Flux
+      </div>
+      <i></i><button id="project"><span></span><b data-icon="down"></b></button
+      ><span id="saved" title="Saved in this browser"
+        ><b data-icon="cloud"></b>Saved</span
+      >
+      <div class="grow"></div>
+      <button id="undo" title="Undo (⌘ Z)" data-icon="undo"></button
+      ><button id="redo" title="Redo (⌘ Shift Z)" data-icon="redo"></button
+      ><i></i
+      ><button id="help" title="Help and shortcuts" data-icon="help"></button
+      ><button class="primary" id="export">
+        <b data-icon="download"></b>Export<b data-icon="down"></b>
+      </button>
+    </header>
+    <main>
+      <aside>
+        <nav>
+          <button id="partsTab" class="active">
+            <b data-icon="blocks"></b>Components</button
+          ><button id="codeTab"><b data-icon="code"></b>Code</button>
+        </nav>
+        <div id="scales">
+          <div class="row">
+            <strong>Drawing scale</strong
+            ><button
+              id="normalise"
+              title="Make current sizes and line thicknesses the new 100%"
+            >
+              Normalise</button
+            ><button id="resetSize" title="Reset all global scales">
+              Reset
+            </button>
+          </div>
+          <label
+            >Components<input
+              type="range"
+              id="components"
+              min="50"
+              max="200"
+              value="100" /><output for="components"></output
+          ></label>
+          <label
+            >Labels<input
+              type="range"
+              id="labels"
+              min="50"
+              max="200"
+              value="100" /><output for="labels"></output
+          ></label>
+          <label
+            >Jumps<input
+              type="range"
+              id="jumps"
+              min="50"
+              max="200"
+              value="100" /><output for="jumps"></output
+          ></label>
+          <label
+            >Line thickness<input
+              type="range"
+              id="lines"
+              min="50"
+              max="200"
+              value="100" /><output for="lines"></output
+          ></label>
+        </div>
+        <section id="library">
+          <label class="search"
+            ><b data-icon="search"></b
+            ><input
+              id="search"
+              placeholder="Search components"
+              aria-label="Search components"
+            /><kbd>/</kbd></label
+          >
+          <div id="parts"></div>
+        </section>
+        <section id="source" hidden>
+          <button id="prompt"><b data-icon="star"></b>Copy AI prompt</button
+          ><small
+            >Paste into your AI chat with a circuit request. Replace the code
+            below with its answer.</small
+          >
+          <div class="row">
+            <strong>FluxScript</strong><button id="syntax">Guide</button
+            ><button id="copy" title="Copy code" data-icon="copy"></button>
+          </div>
+          <textarea spellcheck="false" aria-label="FluxScript"></textarea
+          ><small id="error"></small
+          ><button id="apply" class="primary">Apply code</button>
+        </section>
+      </aside>
+      <article>
+        <svg
+          id="canvas"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Circuit workspace"
+        ></svg>
+        <div id="toolbar" class="float"></div>
+        <div id="styles" class="float">
+          <button class="active" id="academic">
+            <b data-icon="cap"></b>Academic</button
+          ><button id="technical"><b data-icon="ruler"></b>Technical</button>
+        </div>
+        <div class="float" id="zoom">
+          <button id="minus" title="Zoom out" data-icon="minus"></button
+          ><button id="percent" title="Actual size"></button
+          ><button id="plus" title="Zoom in" data-icon="plus"></button><i></i
+          ><button id="fit" title="Fit drawing (F)" data-icon="fit"></button>
+        </div>
+        <div id="hint"></div>
+        <div id="notice" hidden></div>
+        <div id="inspector" hidden class="float"></div>
+      </article>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2></h2>
+        <button
+          title="Close"
+          data-icon="close"
+          onclick="this.closest('dialog').close()"
+        ></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script>(()=>{'use strict';const factories={"./app":function(module,require){
+const { jumpAt, jumpRadius, sortJumps } = require("./jumps");
+const { esc, path } = require("./svg");
+const { groups, names, symbol } = require("./components");
+const { example, parse, serialize } = require("./circuit");
+const { guide } = require("./prompt");
+const {
+  componentPercent,
+  normalise,
+  normaliseWire,
+  normaliseJump,
+  terminals,
+  wirePoints,
+} = require("./geometry");
+const { editEquation } = require("./math-editor");
+const { renderDrawing } = require("./renderer");
+const {
+  styles,
+  isMark,
+  createMark,
+  resizeMark,
+  editMark,
+} = require("./annotations");
+const $ = (s) => document.querySelector(s),
+  canvas = $("#canvas"),
+  source = $("textarea"),
+  dialog = $("dialog");
+const icons = {
+  down: "M6 9l6 6 6-6",
+  cloud: "M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9H6M9 13l2 2 4-4",
+  undo: "M8 5L3 10l5 5M3 10h11q7 0 7 8",
+  redo: "M16 5l5 5-5 5M21 10H10q-7 0-7 8",
+  help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.1",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  blocks: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  code: "M6 7l-5 5 5 5M18 7l5 5-5 5M14 4l-4 16",
+  search: "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5",
+  copy: "M8 8h13v13H8zM15 5V3H3v12h2",
+  close: "M5 5l14 14M5 19L19 5",
+  star: "M10 4q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9M19 2v6m-3-3h6",
+  cap: "M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6",
+  ruler: "M2 16L16 2l6 6L8 22zM6 12l3 3m0-6 2 2m1-5 3 3",
+  minus: "M5 12h14",
+  plus: "M5 12h14M12 5v14",
+  fit: "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5",
+  select: "M4 3l16 9-8 1-4 7z",
+  hand: "M7 13V6a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-5a1.7 1.7 0 0 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v6q0 7-7 7-4 0-6-3l-5-7q0-3 4.4 1z",
+  wire: "M2 16h5v5H2zM17 3h5v5h-5zM7 18.5h5v-13h5",
+  jump: "M2 14h5a5 5 0 0 1 10 0h5M12 16v5",
+  autoJump: "M2 14h5a5 5 0 0 1 10 0h5M12 16v5M19 3v5m-2.5-2.5h5",
+  node: "M2 12H22M12 2V22M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+  text: "M5 7V4h14v3M12 4v16M8 20h8",
+  grid: "M5 5h.1M12 5h.1M19 5h.1M5 12h.1M12 12h.1M19 12h.1M5 19h.1M12 19h.1M19 19h.1",
+  rotate: "M4 10a8 8 0 1 1 2 8M4 4v6h6",
+  delete: "M3 6h18M6 6l1 15h10l1-15M10 10v7m4-7v7M9 6V3h6v3",
+};
+const icon = (k) =>
+  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${k === "grid" ? 3 : 1.75}">${path(icons[k])}</svg>`;
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+const tools = {
+  select: "Select or drag a box (V)",
+  hand: "Pan (H or Space)",
+  wire: "Wire (W)",
+  jump: "Jump: drag onto a wire (U)",
+  autoJump: "Auto jump: bridge unconnected crossings",
+  node: "Junction (J)",
+  text: "Label (T)",
+  grid: "Toggle grid (G)",
+};
+for (const [k, v] of Object.entries(styles)) {
+  icons[k] = v.icon;
+  tools[k] = v.name + " (" + v.key + ")";
+}
+$("#toolbar").innerHTML = Object.entries(tools)
+  .map(
+    ([k, name]) =>
+      `${["wire", "grid", "BOX"].includes(k) ? "<i></i>" : ""}<button id="${k}" title="${name}" aria-label="${name}" ${k === "jump" ? 'draggable="true"' : k === "autoJump" ? 'aria-pressed="false"' : ""}>${icon(k)}${k === "autoJump" ? "<span>Auto jump</span>" : ""}</button>`,
+  )
+  .join("");
+let doc = parse(example),
+  tech = false,
+  grid = true,
+  scale = 1,
+  cx = 0,
+  cy = 0,
+  mode = "select",
+  part = null,
+  selected = null,
+  from = null,
+  drag = null,
+  space = false,
+  timer,
+  dirty = false;
+const historyStack = [],
+  future = [];
+try {
+  let saved = JSON.parse(localStorage.flux);
+  doc = parse(saved.code);
+  tech = saved.tech;
+} catch {}
+function notify(msg) {
+  clearTimeout(timer);
+  $("#notice").hidden = !msg;
+  $("#notice").textContent = msg;
+  timer = setTimeout(() => ($("#notice").hidden = true), 3200);
+}
+function library() {
+  const q = $("#search").value.toLowerCase();
+  $("#parts").innerHTML =
+    Object.entries(groups)
+      .map(([group, list]) => {
+        let tiles = list
+          .filter((t) =>
+            (names[t] + " " + t + " " + group).toLowerCase().includes(q),
+          )
+          .map(
+            (t) =>
+              `<button draggable="true" data-type="${t}" title="Drag or click to place ${names[t]}"><svg width="56" height="32" viewBox="${t === "WMC" ? "-45 -34 90 68" : t === "WM" ? "-48 -45 96 90" : t === "OP" ? "-100 -90 200 180" : t === "GND" ? "-38 -10 76 48" : t === "VCC" ? "-38 -35 76 48" : t === "LED" ? "-45 -37 90 60" : "-45 -27 90 54"}" stroke="currentColor" stroke-width="${t === "OP" ? 8 : 3}" stroke-linejoin="round" stroke-linecap="round" fill="none">${symbol(t, tech)}</svg>${names[t]}</button>`,
+          )
+          .join("");
+        return tiles
+          ? `<details open><summary>${group}${icon("down")}</summary><div class="tiles">${tiles}</div></details>`
+          : "";
+      })
+      .join("") || "No matching symbols";
+}
+const group = new Set();
+let reconnect = null,
+  selectedJump = null;
+const isWire = (id) => id?.startsWith("@");
+const chosen = (id) => selected === id || group.has(id);
+function choose(ids, jump = null) {
+  selectedJump = jump;
+  group.clear();
+  for (const id of ids) group.add(id);
+  selected = group.values().next().value;
+  inspector();
+  render();
+}
+function art(edit) {
+  return renderDrawing({
+    doc,
+    tech,
+    edit,
+    scale,
+    selected,
+    selectedJump,
+    mode,
+    chosen,
+    drag,
+    from,
+  });
+}
+function bindScale(input, target, key) {
+  let before;
+  input.oninput = () => {
+    before ??= serialize(doc);
+    target()[key] = input.valueAsNumber;
+    input.nextElementSibling.textContent = input.value + "%";
+    render();
+  };
+  input.onchange = () => {
+    change(before);
+    before = undefined;
+  };
+}
+const scaleKeys = ["components", "labels", "jumps", "lines"];
+for (const key of scaleKeys) bindScale($("#" + key), () => doc, key);
+function commitSize(bake = () => normalise(doc)) {
+  if (dirty) return notify("Apply or discard your code draft first");
+  const before = serialize(doc);
+  if (!bake()) return notify("Size outside drawing limits");
+  change(before);
+  inspector();
+  notify("Current size is now 100%");
+}
+$("#normalise").onclick = () => commitSize();
+$("#resetSize").onclick = () =>
+  mutate(() => {
+    for (const key of scaleKeys) doc[key] = 100;
+  });
+function render() {
+  for (const key of scaleKeys) {
+    const slider = $("#" + key);
+    slider.value = doc[key];
+    slider.nextElementSibling.textContent = doc[key] + "%";
+  }
+
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  canvas.setAttribute(
+    "viewBox",
+    `${cx - w / 2 / scale} ${cy - h / 2 / scale} ${w / scale} ${h / scale}`,
+  );
+  canvas.style.backgroundSize = `${20 * scale}px ${20 * scale}px`;
+  canvas.style.backgroundPosition = `${w / 2 - (cx + 10) * scale}px ${h / 2 - (cy + 10) * scale}px`;
+  canvas.style.backgroundImage = grid ? "" : "none";
+  canvas.style.cursor =
+    mode === "hand" || space
+      ? "grab"
+      : mode === "select"
+        ? "default"
+        : "crosshair";
+  canvas.innerHTML = art(true);
+  $("#hint").textContent =
+    mode === "wire"
+      ? reconnect
+        ? "Choose a replacement pin · Esc cancels"
+        : from
+          ? "Choose the destination pin"
+          : "Choose the first pin"
+      : mode === "hand"
+        ? "Drag to pan · V to select"
+        : part
+          ? "Click to place · Shift to repeat"
+          : isWire(selected)
+            ? "Drag a line to reroute · Click a circle to reconnect"
+            : selected
+              ? "Arrow keys to nudge · Shift-click to add"
+              : "Drag to select · Space to pan · W to wire";
+  if (mode === "jump")
+    $("#hint").textContent = "Click a wire or drag the Jump tool onto it";
+  if (isMark(mode))
+    $("#hint").textContent =
+      styles[mode].name + " · Drag to draw or click to place";
+  else if (isMark(doc.parts.find((p) => p.id === selected)?.t))
+    $("#hint").textContent =
+      "Drag a corner to resize · Drag the border to move";
+  $("#percent").textContent = Math.round(scale * 100) + "%";
+  $("#project span").textContent = doc.title;
+  $("#undo").disabled = !historyStack.length;
+  $("#redo").disabled = !future.length;
+  for (const k in tools)
+    $("#" + k).classList.toggle(
+      "active",
+      k === "grid" ? grid : k === "autoJump" ? doc.autoJump : k === mode,
+    );
+  $("#autoJump").setAttribute("aria-pressed", String(doc.autoJump));
+  $("#academic").classList.toggle("active", !tech);
+  $("#technical").classList.toggle("active", tech);
+  document
+    .querySelectorAll("[data-type]")
+    .forEach((el) => el.classList.toggle("active", el.dataset.type === part));
+}
+function bounds() {
+  const tmp = document.createElementNS(canvas.namespaceURI, "g");
+  tmp.innerHTML = art(false);
+  canvas.append(tmp);
+  let box = tmp.getBBox();
+  tmp.remove();
+  return box;
+}
+function fit() {
+  const b = bounds();
+  cx = b.x + b.width / 2;
+  cy = b.y + b.height / 2;
+  scale = Math.max(
+    0.01,
+    Math.min(
+      1.3,
+      (canvas.clientWidth - 56) / (b.width + 40),
+      (canvas.clientHeight - 175) / (b.height + 30),
+    ),
+  );
+  if (!doc.parts.length) scale = 1;
+  render();
+}
+function change(before) {
+  const code = serialize(doc);
+  if (before !== undefined && before !== code) {
+    historyStack.push(before);
+    if (historyStack.length > 100) historyStack.shift();
+    future.length = 0;
+  }
+  try {
+    localStorage.flux = JSON.stringify({ code, tech });
+  } catch {
+    $("#saved").textContent = "Not saved";
+  }
+  if (!dirty) source.value = code;
+  render();
+}
+function mutate(fn) {
+  let before = serialize(doc);
+  fn();
+  change(before);
+}
+function restore(stack, other) {
+  if (!stack.length) return;
+  other.push(serialize(doc));
+  doc = parse(stack.pop());
+  setTool("select");
+  change();
+}
+$("#undo").onclick = () => restore(historyStack, future);
+$("#redo").onclick = () => restore(future, historyStack);
+function internal(w, ids) {
+  return w.slice(0, 2).every((ref) => ids.has(ref.split(".")[0]));
+}
+function moving(ids) {
+  const parts = doc.parts
+    .filter((p) => ids.has(p.id))
+    .map((p) => ({ p, x: p.x, y: p.y }));
+  const routes = doc.wires
+    .filter((w) => w[2] && internal(w, ids))
+    .map(([, , r]) => ({ r, at: r.at }));
+  return (dx, dy) => {
+    if (
+      parts.some(
+        ({ x, y }) => Math.abs(x + dx) > 1000 || Math.abs(y + dy) > 1000,
+      )
+    )
+      return;
+    for (const { p, x, y } of parts) {
+      p.x = x + dx;
+      p.y = y + dy;
+    }
+    for (const { r, at } of routes) r.at = at + (r.axis === "x" ? dx : dy);
+  };
+}
+function duplicateGroup() {
+  const ids = new Map(),
+    used = new Set(doc.parts.map((p) => p.id));
+  const copies = doc.parts
+    .filter((p) => group.has(p.id))
+    .map((p) => {
+      let i = 1;
+      while (used.has(p.t + i)) i++;
+      const id = p.t + i;
+      used.add(id);
+      ids.set(p.id, id);
+      return { ...p, id };
+    });
+  const ref = (s) => s.replace(/^[^.]+/, (id) => ids.get(id));
+  const wires = doc.wires
+    .filter((w) => internal(w, group))
+    .map(([a, b, route, jumps, stroke, strokeBase]) =>
+      trimWire([
+        ref(a),
+        ref(b),
+        route ? { ...route } : null,
+        jumps?.map((jump) => ({ ...jump })) ?? null,
+        stroke ?? null,
+        strokeBase ?? null,
+      ]),
+    );
+  mutate(() => {
+    doc.parts.push(...copies);
+    doc.wires.push(...wires);
+    moving(new Set(ids.values()))(3, 4);
+  });
+  choose(ids.values());
+}
+function trimWire(wire) {
+  while (wire.length > 2 && wire.at(-1) == null) wire.pop();
+  return wire;
+}
+function thicknessSlider(value = 100) {
+  return `<label class="partScale">Line thickness<input id="lineThickness" type="range" min="50" max="200" value="${value}"><output for="lineThickness">${value}%</output></label>`;
+}
+function inspector(autoEdit = false) {
+  const box = $("#inspector");
+  box.hidden = !selected;
+  if (!selected) return;
+  const p = doc.parts.find((p) => p.id === selected),
+    many = group.size > 1;
+  if (!many && p && isMark(p.t))
+    return editMark(p, {
+      box,
+      mutate,
+      duplicate: duplicateGroup,
+      autoEdit,
+      remove: () =>
+        mutate(() => {
+          doc.parts = doc.parts.filter((v) => v !== p);
+          choose([]);
+        }),
+    });
+  const wire = isWire(selected) ? doc.wires[+selected.slice(1)] : null;
+  const duplicate = `<button title="Duplicate (D)" id="duplicate">${icon("copy")}</button>`;
+  let content;
+  if (many) content = `<strong>${group.size} selected</strong>${duplicate}`;
+  else if (p)
+    content = `<input id="label" placeholder="Label: R_1" aria-label="Label" value="${esc(p.label)}"><input id="value" placeholder="Value" aria-label="Value" value="${esc(p.value)}"><button id="mathButton" title="Greek letters, units and equations">Ω Math</button><label class="partScale">Size<input id="partSize" type="range" min="50" max="200" value="${p.size}"><output for="partSize">${p.size}%</output></label>${p.t === "TEXT" ? "" : thicknessSlider(p.stroke)}<button id="normalisePart" title="Make this item’s size and thickness the new 100%">Normalise</button><button title="Rotate (R)" id="rotate">${icon("rotate")}</button>${duplicate}`;
+  else if (selectedJump)
+    content = `<label class="partScale">Jump size<input id="jumpSize" type="range" min="50" max="200" value="${selectedJump.size}"><output for="jumpSize">${selectedJump.size}%</output></label><button id="normaliseJump" title="Make this jump’s size the new 100%">Normalise</button><button id="removeJump">Remove jump</button><button id="backToWire">Wire options</button>`;
+  else
+    content = `${thicknessSlider(wire[4] ?? 100)}<button id="normaliseWire" title="Make this wire’s thickness the new 100%">Normalise</button><button id="flip">Flip bend</button><button id="resetRoute">Auto route</button>${wire[3]?.length ? '<button id="clearJumps">Clear manual jumps</button>' : ""}`;
+  box.innerHTML = selectedJump
+    ? content
+    : content + `<button title="Delete" id="delete">${icon("delete")}</button>`;
+  if (selectedJump) {
+    const w = doc.wires[+selected.slice(1)];
+    const jump = selectedJump;
+    bindScale($("#jumpSize"), () => jump, "size");
+    $("#normaliseJump").onclick = () => commitSize(() => normaliseJump(jump));
+    $("#backToWire").onclick = () => choose([selected]);
+    $("#removeJump").onclick = () => {
+      mutate(() => {
+        w[3] = w[3].filter((j) => j !== jump);
+        if (!w[3].length) {
+          w[3] = null;
+          trimWire(w);
+        }
+      });
+      choose([selected]);
+    };
+    return;
+  }
+  if (many) $("#duplicate").onclick = duplicateGroup;
+  else if (p) {
+    let lastField = "label";
+    for (const k of ["label", "value"]) {
+      $("#" + k).onfocus = () => (lastField = k);
+      $("#" + k).ondblclick = () =>
+        editEquation(p, k, { $, modal, dialog, mutate, inspector, tech });
+    }
+    $("#mathButton").onclick = () =>
+      editEquation(p, lastField, { $, modal, dialog, mutate, inspector, tech });
+    $("#normalisePart").onclick = () => commitSize(() => normalise(doc, p));
+    bindScale($("#partSize"), () => p, "size");
+    if ($("#lineThickness")) bindScale($("#lineThickness"), () => p, "stroke");
+    for (const k of ["label", "value"])
+      $("#" + k).onchange = (e) =>
+        mutate(() => (p[k] = e.target.value.replaceAll("|", "∣").trim()));
+    for (const k of ["label", "value"])
+      $("#" + k).onkeydown = (e) => {
+        if (e.key === "Enter") e.target.blur();
+      };
+    $("#rotate").onclick = () => mutate(() => (p.rot = (p.rot + 90) % 360));
+    $("#duplicate").onclick = () => place(p.t, p.x + 3, p.y + 4, p);
+  } else {
+    const w = wire;
+    bindScale($("#lineThickness"), () => w, 4);
+    $("#normaliseWire").onclick = () => commitSize(() => normaliseWire(w));
+    $("#flip").onclick = () =>
+      mutate(() => {
+        [w[0], w[1]] = [w[1], w[0]];
+        w[2] = null;
+        if (w[3]) w[3] = sortJumps(w[3].map((j) => ({ ...j, t: 1e6 - j.t })));
+        trimWire(w);
+      });
+    $("#resetRoute").onclick = () =>
+      mutate(() => {
+        w[2] = null;
+        trimWire(w);
+      });
+    if ($("#clearJumps"))
+      $("#clearJumps").onclick = () => {
+        mutate(() => {
+          w[3] = null;
+          trimWire(w);
+        });
+        inspector();
+      };
+  }
+  $("#delete").onclick = () =>
+    mutate(() => {
+      if (p) {
+        doc.wires = doc.wires.filter(
+          (w) => !w.slice(0, 2).some((a) => chosen(a.split(".")[0])),
+        );
+        doc.parts = doc.parts.filter((v) => !chosen(v.id));
+      } else doc.wires.splice(+selected.slice(1), 1);
+      group.clear();
+      selected = null;
+      inspector();
+    });
+}
+function setTool(k, t = null) {
+  if (k === "autoJump") return mutate(() => (doc.autoJump = !doc.autoJump));
+  if (k === "grid") {
+    grid = !grid;
+    render();
+    return;
+  }
+  group.clear();
+  selectedJump = null;
+  reconnect = null;
+  mode = k;
+  part = t;
+  selected = from = null;
+  inspector();
+  $("aside").classList.remove("open");
+  notify(
+    k === "wire"
+      ? "Click two pins to connect · Esc to finish"
+      : t
+        ? "Click to place " + names[t] + " · Shift to repeat"
+        : "",
+  );
+  render();
+}
+for (const k in tools)
+  $("#" + k).onclick = () => setTool(k, { text: "TEXT", node: "NODE" }[k]);
+function place(t, x, y, clone = null, repeat = false) {
+  let n = 1;
+  while (doc.parts.some((p) => p.id === t + n)) n++;
+  const label =
+    clone?.label ??
+    {
+      IN: "V_{in}",
+      OUT: "V_{out}",
+      TEXT: "Label",
+      VCC: "V_{CC}",
+      GND: "",
+      NODE: "",
+    }[t] ??
+    t + "_" + n;
+  mutate(() =>
+    doc.parts.push({
+      t,
+      x,
+      y,
+      id: t + n,
+      rot: clone?.rot || 0,
+      span: clone?.span ?? 80,
+      size: clone?.size ?? 100,
+      ...(clone?.stroke ? { stroke: clone.stroke } : {}),
+      ...(clone?.strokeBase ? { strokeBase: clone.strokeBase } : {}),
+      label,
+      value: clone?.value || "",
+    }),
+  );
+  if (!repeat) {
+    setTool("select");
+    selected = t + n;
+    inspector();
+    render();
+    if (t === "TEXT") $("#label").select();
+  }
+}
+$("#search").oninput = library;
+$("#search").onkeydown = (e) => {
+  if (e.key === "Enter") $("[data-type]")?.click();
+};
+$("#parts").onclick = (e) => {
+  const t = e.target.closest("button")?.dataset.type;
+  if (t) setTool("place", t);
+};
+$("#parts").ondragstart = (e) =>
+  e.dataTransfer.setData("text/plain", e.target.closest("button").dataset.type);
+canvas.ondragover = (e) => e.preventDefault();
+function point(e) {
+  let r = canvas.getBoundingClientRect();
+  return [
+    Math.round(((e.clientX - r.left - r.width / 2) / scale + cx) / 20),
+    Math.round(((e.clientY - r.top - r.height / 2) / scale + cy) / 20),
+  ];
+}
+const JUMP_MIME = "application/x-flux-jump";
+$("#jump").ondragstart = (e) => e.dataTransfer.setData(JUMP_MIME, "jump");
+function pointerWorld(e) {
+  return new DOMPoint(e.clientX, e.clientY).matrixTransform(
+    canvas.getScreenCTM().inverse(),
+  );
+}
+function pathFor(wire) {
+  return wirePoints(
+    wire,
+    new Map(
+      doc.parts
+        .flatMap((p) => terminals(p, componentPercent(doc)))
+        .map((p) => [p.ref, p]),
+    ),
+  );
+}
+function placeJump(e, id) {
+  const p = pointerWorld(e);
+  const candidates = isWire(id) ? [+id.slice(1)] : doc.wires.map((_, i) => i);
+  let best;
+  for (const i of candidates) {
+    const hit = jumpAt(
+      pathFor(doc.wires[i]),
+      p,
+      jumpRadius(doc.jumps, 100, doc.jumpBase),
+    );
+    if (hit && (!best || hit.dist < best.dist)) best = { ...hit, i };
+  }
+  if (!best || best.dist * scale > 13)
+    return notify("Place the jump on a straight wire segment");
+  const w = doc.wires[best.i];
+  const jump = addJump(w, best.t);
+  setTool("select");
+  choose(["@" + best.i], jump);
+}
+function addJump(w, t) {
+  const existing = w[3]?.find((j) => j.t === t);
+  if (existing) return existing;
+  const jump = { t, size: 100 };
+  mutate(() => {
+    w[2] ??= null;
+    w[3] = sortJumps([...(w[3] ?? []), jump]);
+  });
+  return jump;
+}
+canvas.ondrop = (e) => {
+  e.preventDefault();
+  if (e.dataTransfer.getData(JUMP_MIME))
+    return placeJump(e, e.target.closest("[data-id]")?.dataset.id);
+  const t = e.dataTransfer.getData("text/plain");
+  if (Object.hasOwn(names, t)) place(t, ...point(e));
+};
+let lastWire;
+function splitWire(index, x, y, seg) {
+  const w = doc.wires[index],
+    [a, b, r] = w,
+    pts = new Map(
+      doc.parts
+        .flatMap((p) => terminals(p, componentPercent(doc)))
+        .map((pt) => [pt.ref, pt]),
+    );
+  const line = wirePoints(w, pts),
+    u = line[seg],
+    v = line[seg + 1];
+  if (!v) return;
+  if (u.x === v.x) x = Math.round(u.x / 20);
+  else y = Math.round(u.y / 20);
+  if ([pts.get(a), pts.get(b)].some((pt) => pt.x === 20 * x && pt.y === 20 * y))
+    return;
+  let n = 1;
+  while (doc.parts.some((p) => p.id === "J" + n)) n++;
+  const id = "J" + n;
+  mutate(() => {
+    doc.parts.push({
+      t: "NODE",
+      id,
+      x,
+      y,
+      rot: 0,
+      span: 80,
+      size: 100,
+      label: "",
+      value: "",
+    });
+    const left = [a, id],
+      right = [id, b];
+    if (r) {
+      const mid = { x: x * 20, y: y * 20 };
+      if (mid[r.axis] === r.at * 20) {
+        left.push({ ...r });
+        right.push({ ...r });
+      } else if (u === line[0]) right.push({ ...r });
+      else left.push({ ...r });
+    }
+    if (w[3]) {
+      const total = line
+        .slice(1)
+        .reduce(
+          (n, b, i) => n + Math.hypot(b.x - line[i].x, b.y - line[i].y),
+          0,
+        );
+      const prefix = line
+        .slice(1, seg + 1)
+        .reduce(
+          (n, b, i) => n + Math.hypot(b.x - line[i].x, b.y - line[i].y),
+          0,
+        );
+      const fraction =
+        (prefix +
+          Math.min(
+            Math.hypot(v.x - u.x, v.y - u.y),
+            Math.abs(u.x === v.x ? y * 20 - u.y : x * 20 - u.x),
+          )) /
+        total;
+      for (const [side, arr] of [
+        [
+          left,
+          w[3]
+            .filter((j) => j.t / 1e6 < fraction)
+            .map((j) => ({ ...j, t: Math.round(j.t / fraction) })),
+        ],
+        [
+          right,
+          w[3]
+            .filter((j) => j.t / 1e6 > fraction)
+            .map((j) => ({
+              ...j,
+              t: Math.round((j.t - fraction * 1e6) / (1 - fraction)),
+            })),
+        ],
+      ]) {
+        const valid = sortJumps(arr.filter(({ t }) => t > 0 && t < 1e6));
+        if (valid.length) {
+          side[2] ??= null;
+          side[3] = valid;
+        }
+      }
+    }
+    if (w[4] != null || w[5] != null)
+      for (const side of [left, right]) {
+        side[2] ??= null;
+        side[3] ??= null;
+        side[4] = w[4] ?? null;
+        if (w[5] != null) side[5] = w[5];
+      }
+    doc.wires.splice(index, 1, left, right);
+  });
+  setTool("wire");
+  from = id;
+  render();
+  notify("Click a pin to finish the branch");
+}
+function connect(pin) {
+  if (!pin) {
+    if (!reconnect) from = null;
+    render();
+    return;
+  }
+  if (!from) {
+    from = pin;
+    render();
+    return;
+  }
+  if (
+    pin === from ||
+    doc.wires.some(
+      (w, i) => i !== reconnect?.index && w.includes(pin) && w.includes(from),
+    )
+  ) {
+    notify("Choose a different, unconnected pin");
+    return;
+  }
+  if (reconnect) {
+    const { index, end } = reconnect;
+    mutate(() => {
+      doc.wires[index][end] = pin;
+    });
+    setTool("select");
+    choose(["@" + index]);
+    return;
+  }
+  mutate(() => doc.wires.push([from, pin]));
+  from = null;
+  render();
+}
+canvas.onpointerdown = (e) => {
+  if (e.button === 2 || drag) return;
+  if (document.activeElement.closest("#inspector"))
+    document.activeElement.blur();
+  $("aside").classList.remove("open");
+  const id = e.target.closest("[data-id]")?.dataset.id,
+    [x, y] = point(e),
+    pan = mode === "hand" || space || e.button === 1;
+  if (!pan && (isMark(mode) || e.target.dataset.corner)) {
+    const before = serialize(doc),
+      corner = e.target.dataset.corner;
+    let mark,
+      ax = x,
+      ay = y;
+    if (corner) {
+      mark = doc.parts.find((p) => p.id === id);
+      ax = mark.x + (corner.includes("w") ? mark.w : 0);
+      ay = mark.y + (corner.includes("n") ? mark.h : 0);
+    } else {
+      if (Math.abs(x) > 1000 || Math.abs(y) > 1000)
+        return notify("Place within ±1000 grid cells");
+      let i = 1;
+      while (doc.parts.some((p) => p.id === mode + i)) i++;
+      mark = createMark(mode, mode + i, x, y);
+      doc.parts.push(mark);
+    }
+    canvas.setPointerCapture(e.pointerId);
+    drag = {
+      mark,
+      ax,
+      ay,
+      before,
+      creating: !corner,
+      x: e.clientX,
+      y: e.clientY,
+    };
+    render();
+    return;
+  }
+  if (!pan && e.target.dataset.jump) {
+    const [index, k, autoT] = e.target.dataset.jump.split(":");
+    const wire = doc.wires[+index];
+    if (k === "auto") {
+      const jump = addJump(wire, +autoT);
+      setTool("select");
+      choose(["@" + index], jump);
+      return;
+    }
+    canvas.setPointerCapture(e.pointerId);
+    drag = {
+      jump: wire[3][+k],
+      wire,
+      index,
+      before: serialize(doc),
+      x: e.clientX,
+      y: e.clientY,
+    };
+    return;
+  }
+  if (!pan && mode === "jump") return placeJump(e, id);
+  if (!pan && part) return place(part, x, y, null, e.shiftKey);
+  if (!pan && mode === "wire") return connect(e.target.dataset.pin);
+  if (!pan && e.target.hasAttribute("data-end")) {
+    const index = +selected.slice(1),
+      end = +e.target.dataset.end;
+    setTool("wire");
+    reconnect = { index, end };
+    from = doc.wires[index][1 - end];
+    render();
+    notify("Click the new pin · Esc cancels");
+    return;
+  }
+  const d = { x: e.clientX, y: e.clientY, cx, cy, pan, before: serialize(doc) };
+  if (!pan && isWire(id)) {
+    const now = performance.now(),
+      index = +id.slice(1);
+    if (
+      lastWire?.id === id &&
+      now - lastWire.time < 420 &&
+      lastWire.x === x &&
+      lastWire.y === y
+    ) {
+      lastWire = null;
+      return splitWire(index, x, y, +e.target.dataset.seg);
+    }
+    lastWire = { id, x, y, time: now };
+    choose([id]);
+    d.wire = doc.wires[index];
+    d.axis = e.target.dataset.axis;
+    d.initial = d.wire[2];
+  } else if (!pan && id) {
+    if (e.shiftKey) {
+      const ids = new Set(isWire(selected) ? [] : group);
+      if (selected && !isWire(selected)) ids.add(selected);
+      if (ids.has(id)) ids.delete(id);
+      else ids.add(id);
+      return choose(ids);
+    }
+    if (!chosen(id) || !group.size) choose([id]);
+    d.move = moving(group);
+  } else if (!pan) {
+    d.base = e.shiftKey && !isWire(selected) ? [...group] : [];
+    choose(d.base);
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+      canvas.getScreenCTM().inverse(),
+    );
+    d.origin = pt;
+    d.box = { left: pt.x, top: pt.y, width: 0, height: 0 };
+  }
+  canvas.setPointerCapture(e.pointerId);
+  drag = d;
+};
+canvas.onpointermove = (e) => {
+  if (from) {
+    const a = doc.parts
+        .flatMap((p) => terminals(p, componentPercent(doc)))
+        .find((v) => v.ref === from),
+      [x, y] = point(e);
+    $("#ghost").setAttribute("d", `M${a.x} ${a.y}H${20 * x}V${20 * y}`);
+  }
+  if (!drag) return;
+  const dx = (e.clientX - drag.x) / scale,
+    dy = (e.clientY - drag.y) / scale;
+  if (drag.jump) {
+    if (Math.hypot(dx, dy) * scale > 3 || drag.moved) {
+      drag.moved = true;
+      const hit = jumpAt(
+        pathFor(drag.wire),
+        pointerWorld(e),
+        jumpRadius(doc.jumps, drag.jump.size, doc.jumpBase, drag.jump.base),
+      );
+      if (hit && !drag.wire[3].some((j) => j !== drag.jump && j.t === hit.t))
+        drag.jump.t = hit.t;
+    }
+  } else if (drag.mark) {
+    if (Math.abs(dx) + Math.abs(dy) > 4)
+      resizeMark(drag.mark, drag.ax, drag.ay, ...point(e));
+  } else if (drag.pan) {
+    cx = drag.cx - dx;
+    cy = drag.cy - dy;
+  } else if (drag.box) {
+    const { x, y } = drag.origin,
+      left = x + Math.min(0, dx),
+      top = y + Math.min(0, dy),
+      width = Math.abs(dx),
+      height = Math.abs(dy);
+    drag.box = { left, top, width, height };
+    group.clear();
+    drag.base.forEach((id) => group.add(id));
+    for (const p of doc.parts)
+      if (
+        p.x * 20 >= left &&
+        p.x * 20 <= left + width &&
+        p.y * 20 >= top &&
+        p.y * 20 <= top + height
+      )
+        group.add(p.id);
+    selected = group.values().next().value;
+  } else if (drag.wire && drag.axis) {
+    const axis = drag.axis,
+      delta = Math.round((axis === "x" ? dx : dy) / 20);
+    if (delta) {
+      lastWire = null;
+      const [x, y] = point(e);
+      drag.wire[2] = { axis, at: axis === "x" ? x : y };
+    } else if (drag.initial) drag.wire[2] = drag.initial;
+    else {
+      drag.wire[2] = null;
+      trimWire(drag.wire);
+    }
+  } else drag.move?.(Math.round(dx / 20), Math.round(dy / 20));
+  render();
+};
+canvas.onpointerup = () => {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  if (d.mark) {
+    setTool("select");
+    choose([d.mark.id]);
+    if (d.creating) inspector(true);
+  }
+  if (d.jump) {
+    d.wire[3] = sortJumps(d.wire[3]);
+    if (mode !== "select") setTool("select");
+    choose(["@" + d.index], d.jump);
+  }
+  if (d.box) inspector();
+  change(d.before);
+};
+canvas.onpointercancel = () => {
+  if (!drag) return;
+  doc = parse(drag.before);
+  drag = null;
+  setTool("select");
+};
+function zoom(mult) {
+  scale = Math.max(0.01, Math.min(4, scale * mult));
+  render();
+}
+canvas.onwheel = (e) => {
+  e.preventDefault();
+  zoom(Math.exp(-e.deltaY * 0.002));
+};
+$("#plus").onclick = () => zoom(1.2);
+$("#minus").onclick = () => zoom(1 / 1.2);
+$("#percent").onclick = () => zoom(1 / scale);
+$("#fit").onclick = fit;
+for (const k of ["academic", "technical"])
+  $("#" + k).onclick = () => {
+    tech = k === "technical";
+    library();
+    change();
+  };
+function tab(code) {
+  $("#library").hidden = code;
+  $("#source").hidden = !code;
+  $("#partsTab").classList.toggle("active", !code);
+  $("#codeTab").classList.toggle("active", code);
+  if (!code && dirty) {
+    dirty = false;
+    source.value = serialize(doc);
+    $("#error").textContent = "";
+  }
+  fit();
+}
+$("#partsTab").onclick = () => {
+  if (!dirty || confirm("Discard unapplied code?")) tab(false);
+};
+$("#codeTab").onclick = () => tab(true);
+$("#menu").onclick = () => $("aside").classList.toggle("open");
+source.oninput = () => {
+  dirty = true;
+  $("#error").textContent = "Draft · Apply to update the canvas";
+};
+$("#apply").onclick = () => {
+  try {
+    const blocks = [
+      ...source.value.matchAll(/^```[^\n]*\n([\s\S]*?)^```[ \t]*$/gm),
+    ];
+    if (blocks.length > 1) throw Error("Paste just one circuit block");
+    const next = parse(blocks[0]?.[1] ?? source.value);
+    if (!next.parts.length)
+      throw Error("Paste a circuit with at least one component");
+    dirty = false;
+    mutate(() => (doc = next));
+    $("#error").textContent = "";
+    setTool("select");
+    fit();
+    notify("Circuit updated");
+  } catch (e) {
+    $("#error").textContent = e.message;
+  }
+};
+function modal(title, html) {
+  $("h2").textContent = title;
+  $("#content").innerHTML = html;
+  dialog.showModal();
+}
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    notify("Copied to clipboard");
+  } catch {
+    modal("Select and copy", "<textarea readonly>" + esc(text) + "</textarea>");
+    $("#content textarea").select();
+  }
+}
+$("#prompt").onclick = () => copy(guide);
+$("#copy").onclick = () => copy(source.value);
+$("#syntax").onclick = () =>
+  modal("FluxScript guide", "<pre>" + esc(guide) + "</pre>");
+$("#help").onclick = () =>
+  modal(
+    "Drawing in Flux",
+    `<strong>Annotations</strong> · B dotted box, O dotted oval, K highlight, N sticky note. Drag to draw; click an edge to select, then drag a corner to resize. Use the colour swatch or type a caption. Notes support multiple lines. Click outside to finish. Annotations export with the drawing.<hr>Drag a component onto the grid or click it, then click to place. Hold Shift to repeat. Select a symbol to edit its label and value. Click Ω Math to insert symbols and preview equations in a label or value. Use R_1, V_{out}, I_{rms}^2, \\frac{V}{R}, \\sqrt{2}, \\alpha or Ω. Braces group longer expressions. This is typesetting, not a calculator. Press T, click an empty spot and type to place a free text note. Press Enter to finish. Label a wire by selecting a junction and typing its name.<hr>Drawing scale changes components, labels, jumps and line thickness independently, including exports. Select a symbol or wire for its own Line thickness slider. Select a symbol to adjust its Size relative to the global setting. Select a text note to resize just that note. Normalise makes the current sizes the new 100% without moving anything. Use it in an item’s inspector to normalise only that item, or under Drawing scale to normalise all sizes and thicknesses. Zoom is never saved. Press F to fit.<hr>Connect A in series and V in parallel. On the round wattmeter (WM), left/right carry current; top/bottom sense voltage. On the coil wattmeter (WMC), the upper winding goes in series and the lower winding goes across the load. Each winding is numbered left to right: upper .1/.2, lower .3/.4.<hr>Press W, then click two highlighted pins. Double-click a wire in Select mode to branch from it, then click a pin. Drag a wire sideways to change its route, or select it and click an endpoint circle, then its replacement pin. Auto route clears the offset. In code, wire A B @y=4 routes along row 4; @x=3 uses column 3.<hr>Drag on empty space to select components. Shift-click to toggle, Cmd/Ctrl+A to select all, arrows to nudge. Hold Space to pan. Crossings alone do not connect. Drag Jump onto a wire (or press U and click). Select the wire, then click a jump handle to resize it or drag a manual handle to move it. Clicking an automatic handle makes it manual. The underpassing wire stays continuous. Auto jump bridges eligible crossings, never junctions.<pre>/   Search     V   Select\nH   Pan        F   Fit drawing\nR   Rotate     D   Duplicate\nT   Label      J   Junction\nG   Grid       Esc Cancel</pre>In Code, copy AI instructions, paste into a chat with your request, then paste the response back and apply. Review connections before use. This is a drawing tool, not a simulator.`,
+  );
+$("#project").onclick = () => {
+  modal(
+    "Circuit",
+    `<input id="name" aria-label="Circuit title" value="${esc(doc.title)}"><button class="primary" id="rename">Rename</button><button id="new">New blank circuit</button><button id="sample">Load example filter</button>`,
+  );
+  $("#rename").onclick = () => {
+    mutate(() => (doc.title = $("#name").value.trim() || doc.title));
+    dialog.close();
+  };
+  for (const k of ["new", "sample"])
+    $("#" + k).onclick = () => {
+      dialog.close();
+      dirty = false;
+      mutate(() => (doc = parse(k === "new" ? "" : example)));
+      setTool("select");
+      tab(false);
+    };
+};
+require("./export").installExport({
+  $,
+  modal,
+  dialog,
+  bounds,
+  art,
+  getDocument: () => doc,
+});
+document.onkeydown = (e) => {
+  if (dialog.open) return;
+  if (e.key === "Escape") {
+    canvas.onpointercancel();
+    e.target.blur();
+    setTool("select");
+    return;
+  }
+  if (e.target.matches("input,textarea")) return;
+  const key = e.key.toLowerCase();
+  if (drag) return;
+  if (e.metaKey || e.ctrlKey) {
+    if (key === "a") {
+      e.preventDefault();
+      setTool("select");
+      choose(doc.parts.map((p) => p.id));
+      return;
+    }
+    if (key === "z") {
+      e.preventDefault();
+      $(e.shiftKey ? "#redo" : "#undo").click();
+    }
+    return;
+  }
+  if (selected && !isWire(selected) && key.startsWith("arrow")) {
+    e.preventDefault();
+    const step = e.shiftKey ? 5 : 1;
+    mutate(() =>
+      moving(new Set([...group, selected]))(
+        (key === "arrowright" ? 1 : key === "arrowleft" ? -1 : 0) * step,
+        (key === "arrowdown" ? 1 : key === "arrowup" ? -1 : 0) * step,
+      ),
+    );
+    return;
+  }
+  if (key === " ") {
+    e.preventDefault();
+    space = true;
+    return;
+  }
+  if (key === "/") {
+    e.preventDefault();
+    $("#partsTab").click();
+    $("aside").classList.add("open");
+    $("#search").focus();
+    return;
+  }
+  const id =
+    Object.keys(styles).find((t) => styles[t].key.toLowerCase() === key) ||
+    {
+      v: "select",
+      w: "wire",
+      u: "jump",
+      h: "hand",
+      j: "node",
+      t: "text",
+      f: "fit",
+      g: "grid",
+    }[key] ||
+    (selected &&
+      { r: "rotate", d: "duplicate", delete: "delete", backspace: "delete" }[
+        key
+      ]);
+  if (id) $("#" + id)?.click();
+};
+document.onkeyup = () => (space = false);
+window.onblur = () => (space = false);
+window.onresize = fit;
+library();
+change();
+fit();
+
+},
+"./jumps":function(module,require){
+// Wire bridges are rendering details. They never add a pin or change a net.
+const { wirePoints } = require("./geometry");
+
+function jumpRadius(global = 100, local = 100, base = 8, localBase = 1) {
+  return base * (global / 100) * localBase * (local / 100);
+}
+function sortJumps(jumps) {
+  return [...new Map(jumps.map((jump) => [jump.t, jump])).values()].sort(
+    (a, b) => a.t - b.t,
+  );
+}
+function segments(points) {
+  let length = 0;
+  const list = points.slice(1).map((b, i) => {
+    const a = points[i],
+      axis = a.x === b.x ? "y" : "x",
+      dir = Math.sign(b[axis] - a[axis]);
+    const size = Math.abs(b[axis] - a[axis]);
+    const seg = { a, axis, dir, size, start: length };
+    length += size;
+    return seg;
+  });
+  return { list, length };
+}
+function at(s, n) {
+  return { ...s.a, [s.axis]: s.a[s.axis] + n * s.dir };
+}
+function along(s, p) {
+  return (p[s.axis] - s.a[s.axis]) * s.dir;
+}
+function fits(s, n, radius) {
+  const margin = radius + 3;
+  return n >= margin && n <= s.size - margin;
+}
+
+// Snap to the closest eligible part of the selected wire, in millionths of path length.
+function jumpAt(points, p, radius = jumpRadius()) {
+  const { list, length } = segments(points);
+  const inset = radius + 3.01;
+  let best = null;
+  for (const s of list) {
+    if (s.size < 2 * inset) continue;
+    const n = Math.max(inset, Math.min(s.size - inset, along(s, p)));
+    const q = at(s, n),
+      dist = Math.hypot(p.x - q.x, p.y - q.y);
+    if (!best || dist < best.dist)
+      best = { dist, t: Math.round(((s.start + n) * 1e6) / length) };
+  }
+  return best;
+}
+function layoutJumps(wires, pinMap, auto, global = 100, base = 8) {
+  const plans = wires.map((w) => {
+    const points = wirePoints(w, pinMap),
+      track = segments(points);
+    return {
+      ...track,
+      points,
+      bridges: track.list.map(() => []),
+      handles: [],
+    };
+  });
+  const h = [],
+    v = [];
+  const overlaps = (bridges, n, radius) =>
+    bridges.some((b) => Math.abs(b.n - n) < b.radius + radius + 2);
+  plans.forEach((p, i) => {
+    if (auto)
+      p.list.forEach((s, j) => (s.axis === "x" ? h : v).push({ i, j, s, p }));
+    for (const [k, { t, size, base: localBase }] of (
+      wires[i][3] ?? []
+    ).entries()) {
+      const n = (p.length * t) / 1e6;
+      const j = p.list.findIndex((s) => s.size && n <= s.start + s.size);
+      if (j < 0) continue;
+      const s = p.list[j],
+        d = n - s.start,
+        radius = jumpRadius(global, size, base, localBase);
+      const visible = fits(s, d, radius) && !overlaps(p.bridges[j], d, radius);
+      p.handles.push({ ...at(s, d), k, visible });
+      if (visible) p.bridges[j].push({ n: d, radius });
+    }
+  });
+  const pins = [...pinMap.values()],
+    radius = jumpRadius(global, 100, base);
+  for (const a of h)
+    for (const b of v) {
+      if (a.i === b.i) continue;
+      const pt = { x: b.s.a.x, y: a.s.a.y };
+      const da = along(a.s, pt),
+        db = along(b.s, pt);
+      if (!fits(a.s, da, radius) || !fits(b.s, db, radius)) continue;
+      // A crossing near a pin should not be mistaken for an insulated crossing.
+      if (pins.some((p) => Math.hypot(p.x - pt.x, p.y - pt.y) < radius + 3))
+        continue;
+      if (
+        overlaps(a.p.bridges[a.j], da, radius) ||
+        overlaps(b.p.bridges[b.j], db, radius)
+      )
+        continue;
+      a.p.bridges[a.j].push({ n: da, radius });
+      a.p.handles.push({
+        ...pt,
+        t: Math.round(((a.s.start + da) * 1e6) / a.p.length),
+        visible: true,
+      });
+    }
+  return plans;
+}
+function jumpPath(plan) {
+  const coord = (p) => `${p.x} ${p.y}`;
+  let d = "M" + coord(plan.points[0]);
+  plan.list.forEach((s, j) => {
+    // Only the overpass detours. The wire underneath retains its original path.
+    for (const { n, radius } of [...plan.bridges[j]].sort(
+      (a, b) => a.n - b.n,
+    )) {
+      d += `L${coord(at(s, n - radius))}A${radius} ${radius} 0 0 ${s.dir > 0 ? 1 : 0} ${coord(at(s, n + radius))}`;
+    }
+    d += "L" + coord(at(s, s.size));
+  });
+  return d;
+}
+module.exports = { jumpAt, jumpRadius, layoutJumps, jumpPath, sortJumps };
+
+},
+"./geometry":function(module,require){
+const { pins } = require("./components");
+const { isMark } = require("./annotations");
+// Absolute drawing units: standard part span and academic label font height.
+const componentPercent = (d) => (d.components * d.span) / 80;
+const labelPercent = (d) => (d.labels * d.font) / 27;
+// Bake slider values into bases as one atomic edit.
+function rebase(entries) {
+  const changes = entries.flatMap(([obj, baseKey, slider, fallback]) => {
+    const percent = obj[slider] ?? 100;
+    if (percent === 100) return [];
+    return [
+      [obj, baseKey, slider, ((obj[baseKey] ?? fallback) * percent) / 100],
+    ];
+  });
+  if (
+    changes.some(([, , , v]) => !Number.isFinite(v) || v < 0.000001 || v > 1e7)
+  )
+    return false;
+  for (const [obj, baseKey, slider, value] of changes) {
+    obj[baseKey] = Number(value.toPrecision(14));
+    obj[slider] = 100;
+  }
+  return true;
+}
+function normalise(d, only = null) {
+  const entries = only
+    ? []
+    : [
+        [d, "span", "components", 80],
+        [d, "font", "labels", 27],
+        [d, "jumpBase", "jumps", 8],
+        [d, "lineBase", "lines", 1],
+      ];
+  for (const p of only ? [only] : d.parts) {
+    entries.push([p, "span", "size", 80], [p, "strokeBase", "stroke", 1]);
+  }
+  if (!only)
+    for (const wire of d.wires) {
+      entries.push([wire, 5, 4, 1]);
+      for (const jump of wire[3] ?? []) entries.push([jump, "base", "size", 1]);
+    }
+  return rebase(entries);
+}
+function normaliseWire(wire) {
+  return rebase([[wire, 5, 4, 1]]);
+}
+function normaliseJump(jump) {
+  return rebase([[jump, "base", "size", 1]]);
+}
+function symbolScale(p, components) {
+  return (
+    (((p.t === "TEXT" ? 1 : components / 100) * (p.size ?? 100)) / 100) *
+    ((p.span ?? 80) / 80)
+  );
+}
+function terminals(p, components = 100) {
+  if (isMark(p.t)) return [];
+  const factor = symbolScale(p, components);
+  return Object.entries(pins(p.t)).map(([key, [x, y]]) => {
+    for (let a = 0; a < p.rot; a += 90) [x, y] = [-y, x];
+    return {
+      ref: key === "p" ? p.id : p.id + "." + key,
+      x: p.x * 20 + x * factor,
+      y: p.y * 20 + y * factor,
+    };
+  });
+}
+function wirePoints([a, b, r], map) {
+  const u = map.get(a),
+    v = map.get(b),
+    m = r ? r.at * 20 : v.x;
+  const bends =
+    r?.axis === "y"
+      ? [
+          { x: u.x, y: m },
+          { x: v.x, y: m },
+        ]
+      : [
+          { x: m, y: u.y },
+          { x: m, y: v.y },
+        ];
+  return [u, ...bends, v].filter(
+    (pt, i, list) => !i || pt.x !== list[i - 1].x || pt.y !== list[i - 1].y,
+  );
+}
+
+module.exports = {
+  componentPercent,
+  labelPercent,
+  normalise,
+  normaliseWire,
+  normaliseJump,
+  symbolScale,
+  terminals,
+  wirePoints,
+};
+
+},
+"./components":function(module,require){
+const { path, circle } = require("./svg");
+const groups = {
+  Passive: ["R", "C", "L", "POT", "CP", "CRY"],
+  Sources: ["V", "AC", "I", "BAT", "GND", "VCC"],
+  Meters: ["AM", "VM", "WM"],
+  Semiconductors: ["D", "LED", "ZD", "OP", "NPN", "PNP"],
+  Connections: ["IN", "OUT", "NODE", "SW", "FUSE", "TEXT"],
+};
+const names = {
+  AM: "Ammeter",
+  VM: "Voltmeter",
+  WM: "Wattmeter",
+  R: "Resistor",
+  C: "Capacitor",
+  L: "Inductor",
+  POT: "Variable R",
+  CP: "Polarized",
+  CRY: "Crystal",
+  V: "DC voltage",
+  AC: "AC voltage",
+  I: "Current",
+  BAT: "Battery",
+  GND: "Ground",
+  VCC: "Supply",
+  D: "Diode",
+  LED: "LED",
+  ZD: "Zener",
+  OP: "Op-amp",
+  NPN: "NPN",
+  PNP: "PNP",
+  IN: "Input",
+  OUT: "Output",
+  NODE: "Junction",
+  SW: "Switch",
+  FUSE: "Fuse",
+  TEXT: "Label",
+};
+// Extension point for new parts. Keep the built-in type IDs stable.
+const custom = new Map();
+function register({ type, name, group, pins, draw }) {
+  if (
+    !/^[A-Z][A-Z0-9]*$/.test(type) ||
+    Object.hasOwn(names, type) ||
+    ["BOX", "OVAL", "NOTE", "HIGHLIGHT"].includes(type)
+  )
+    throw Error("Invalid or reserved component type " + type);
+  if (
+    !name ||
+    !group ||
+    typeof draw !== "function" ||
+    !pins ||
+    Object.values(pins).some(
+      (pt) =>
+        !Array.isArray(pt) || pt.length !== 2 || !pt.every(Number.isFinite),
+    )
+  )
+    throw Error("Invalid component definition " + type);
+  if (!Object.hasOwn(groups, group))
+    Object.defineProperty(groups, group, { value: [], enumerable: true });
+  groups[group].push(type);
+  names[type] = name;
+  custom.set(type, { pins, draw });
+}
+function pins(t) {
+  if (custom.has(t)) return custom.get(t).pins;
+  switch (t) {
+    case "WM":
+      return { 1: [-40, 0], 2: [40, 0], 3: [0, -40], 4: [0, 40] };
+    case "OP":
+      return { neg: [-80, -40], pos: [-80, 40], out: [80, 0] };
+    case "NPN":
+    case "PNP":
+      return { b: [-40, 0], c: [20, -40], e: [20, 40] };
+    case "TEXT":
+      return {};
+    case "GND":
+    case "IN":
+    case "OUT":
+    case "NODE":
+    case "VCC":
+      return { p: [0, 0] };
+    default:
+      return { 1: [-40, 0], 2: [40, 0] };
+  }
+}
+function symbol(t, tech = false, rotation = 0) {
+  if (custom.has(t)) return custom.get(t).draw(tech, rotation);
+  if (["AM", "VM", "WM"].includes(t)) {
+    const leads = t === "WM" ? "M-40 0H40 M0 -40V40" : "M-40 0H40";
+    return (
+      path(leads) +
+      circle(0, 0, 24) +
+      `<text transform="rotate(${-rotation})" y="8" text-anchor="middle" stroke="none" fill="currentColor" font-family="${tech ? "Arial, sans-serif" : "Times New Roman, serif"}" font-size="24">${t[0]}</text>`
+    );
+  }
+  const resistor = tech
+    ? "M-40 0H-27V-10H27V10H-27V0M27 0H40"
+    : "M-40 0H-30l5 -11 10 22 10 -22 10 22 10 -22 10 22 5 -11H40";
+  const diode = "M-40 0H-14V-16L14 0 -14 16V0M14 -16V16M14 0H40";
+  if (["AC", "V", "I"].includes(t))
+    return (
+      path("M-40 0H40") +
+      circle(0, 0, 24) +
+      path(
+        {
+          AC: "M-16 0q8 -20 16 0t16 0",
+          V: "M-16 0h11m-5.5 -5.5v11M11 -5v10",
+          I: "M-14 0H14L5 -6M14 0L5 6",
+        }[t],
+      )
+    );
+  if (["IN", "OUT"].includes(t)) return circle(0, 0, 5);
+  if (t === "NODE") return circle(0, 0, 4, "currentColor");
+  if (t === "OP")
+    return (
+      '<path d="M-80 -80L80 0 -80 80Z" fill="white"/>' +
+      path("M-66 -40h16M-66 40h16m-8 -8v16")
+    );
+  if (t === "NPN" || t === "PNP")
+    return (
+      path("M-40 0H-10M-10 -25V25M-10 -10L20 -30V-40M-10 10L20 30V40") +
+      `<path fill="currentColor" d="${t === "NPN" ? "M16 27L3 25 9 16Z" : "M-6 13L7 15 1 24Z"}"/>`
+    );
+  return (
+    path(
+      {
+        R: resistor,
+        POT: resistor + "M-22 26L21 -26H9M21 -26L22 -14",
+        C: "M-40 0H-6M-6 -21V21M6 -21V21M6 0H40",
+        CP: "M-40 0H-6M-6 -21V21M12 -21Q0 0 12 21M6 0H40M-26 -15h12m-6 -6v12",
+        L: "M-40 0H-32" + "a8 13 0 0 1 16 0".repeat(4) + "H40",
+        CRY: "M-40 0H-16M-16 -20V20M-9 -16H9V16H-9ZM16 -20V20M16 0H40",
+        BAT: "M-40 0H-15M-15 -22V22M-5 -11V11M5 -22V22M15 -11V11M15 0H40",
+        GND: "M0 0V10M-20 10H20M-13 18H13M-6 26H6",
+        VCC: "M0 0V-20M-17 -20H17",
+        D: diode,
+        ZD: diode + "M14 -16h-7M14 16h7",
+        LED: diode + "M-9 -21l13 -13v8M4 -34h-8M6 -21l13 -13v8M19 -34h-8",
+        SW: "M-40 0H-20L17 -21M20 0H40",
+        FUSE: "M-40 0H40M-26 -10H26V10H-26Z",
+        TEXT: "M-15 -20H15M0 -20V20M-8 20H8",
+      }[t],
+    ) + (t === "SW" ? circle(-20, 0, 3) + circle(20, 0, 3) : "")
+  );
+}
+
+// Separate current and voltage windings of an electrodynamic wattmeter.
+register({
+  type: "WMC",
+  name: "Coil wattmeter",
+  group: "Meters",
+  pins: { 1: [-40, -20], 2: [40, -20], 3: [-40, 20], 4: [40, 20] },
+  draw(tech, rotation) {
+    const winding = (y) =>
+      path(`M-40 ${y}H-24${`a6 9 0 0 ${y < 0 ? 1 : 0} 12 0`.repeat(4)}H40`);
+    return (
+      winding(-20) +
+      winding(20) +
+      `<text transform="rotate(${-rotation})" y="4.5" text-anchor="middle" stroke="none" fill="currentColor" font-family="${tech ? "Arial, sans-serif" : "Times New Roman, serif"}" font-size="14">W</text>`
+    );
+  },
+});
+
+// Add register({...}) calls above the export. See DEVELOPMENT.md.
+module.exports = { groups, names, pins, symbol, register };
+
+},
+"./svg":function(module,require){
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const path = (d) => `<path d="${d}"/>`,
+  circle = (x, y, r, fill = "white") =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+
+module.exports = { esc, path, circle };
+
+},
+"./annotations":function(module,require){
+const { esc } = require("./svg");
+const styles = {
+  BOX: {
+    name: "Dotted box",
+    color: "#455771",
+    key: "B",
+    icon: "M4 3h16v18H4Z",
+  },
+  OVAL: {
+    name: "Dotted oval",
+    color: "#455771",
+    key: "O",
+    icon: "M22 12a10 8 0 1 1-20 0 10 8 0 1 1 20 0",
+  },
+  HIGHLIGHT: {
+    name: "Highlight",
+    color: "#ffcd32",
+    key: "K",
+    icon: "M5 16L16 3l5 4-11 13zM2 21h16",
+  },
+  NOTE: {
+    name: "Sticky note",
+    color: "#ffec90",
+    key: "N",
+    icon: "M4 3h16v12l-6 6H4ZM14 21v-6h6M8 8h8M8 12h4",
+  },
+};
+const isMark = (t) => Object.hasOwn(styles, t);
+function createMark(t, id, x, y) {
+  return {
+    t,
+    id,
+    x,
+    y,
+    w: 10,
+    h: 6,
+    color: styles[t].color,
+    label: t === "NOTE" ? "New note" : "",
+    rot: 0,
+    size: 100,
+    span: 80,
+    value: "",
+  };
+}
+function readMark(line, fail) {
+  const match = line.match(
+    /^(\w+)\s+([A-Za-z]\w*)\s+(-?\d+)\s+(-?\d+)\s+(\d+)\s+(\d+)\s+(#[0-9a-fA-F]{6})(?:\s+(.*))?$/,
+  );
+  if (!match) fail("Expected TYPE id left top width height #RRGGBB [text]");
+  const [, t, id, x, y, w, h, color, raw = ""] = match;
+  if (
+    Math.abs(x) > 1000 ||
+    Math.abs(y) > 1000 ||
+    +w < 1 ||
+    +h < 1 ||
+    +w > 2000 ||
+    +h > 2000
+  )
+    fail("Use coordinates ±1000 and sizes 1–2000");
+  return {
+    ...createMark(t, id, +x, +y),
+    w: +w,
+    h: +h,
+    color,
+    label: raw.replace(/\\(\\|n)/g, (_, c) => (c === "n" ? "\n" : "\\")),
+  };
+}
+function writeMark({ t, id, x, y, w, h, color, label }) {
+  const raw = label.replaceAll("\\", "\\\\").replaceAll("\n", "\\n");
+  return `${t} ${id} ${x} ${y} ${w} ${h} ${color}${raw ? " " + raw : ""}`;
+}
+function resizeMark(p, ax, ay, bx, by) {
+  p.x = Math.max(-1000, Math.min(ax, bx, 1000));
+  p.y = Math.max(-1000, Math.min(ay, by, 1000));
+  p.w = Math.min(2000, Math.max(1, Math.abs(bx - ax)));
+  p.h = Math.min(2000, Math.max(1, Math.abs(by - ay)));
+}
+function noteLines(text, w) {
+  const cols = Math.max(2, Math.floor((w - 18) / 10));
+  const lines = [];
+  for (const row of text.split("\n")) {
+    let line = "";
+    for (const word of row.split(/\s+/)) {
+      if (line && line.length + 1 + word.length > cols) {
+        lines.push(line);
+        line = "";
+      }
+      if (line) line += " ";
+      line += word;
+      while (line.length > cols) {
+        lines.push(line.slice(0, cols));
+        line = line.slice(cols);
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+function noteText(text, w, color) {
+  const lines = noteLines(text, w);
+  const rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  const ink =
+    rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114 > 145
+      ? "#202831"
+      : "white";
+  return `<g fill="${ink}" stroke="none" font-family="Arial,sans-serif" font-size="16">${lines.map((l, i) => `<text x="10" y="${23 + i * 21}">${esc(l)}</text>`).join("")}</g>`;
+}
+function markSVG(p, edit, active, zoom) {
+  const { t, id, color, label } = p,
+    w = p.w * 20,
+    h = p.h * 20;
+  const note = t === "NOTE",
+    highlight = t === "HIGHLIGHT",
+    oval = t === "OVAL";
+  const shape = oval
+    ? `ellipse cx="${w / 2}" cy="${h / 2}" rx="${w / 2}" ry="${h / 2}"`
+    : `rect width="${w}" height="${h}" rx="6"`;
+  let content = `<${shape} fill="${note || highlight ? color : "none"}" fill-opacity="${highlight ? 0.25 : 1}" stroke="${color}" ${note || highlight ? 'stroke-width="1" stroke-opacity=".55"' : 'stroke-width="2.6" stroke-dasharray="1 7"'}/>`;
+  if (note) {
+    const body = noteText(label, w, color);
+    content += `<svg width="${w}" height="${h}" overflow="hidden">${body}</svg><path d="M${w - 16} ${h}v-16h16Z" stroke="none" fill="#000" opacity=".14"/>`;
+  } else if (label)
+    content += `<text x="4" y="-8" stroke="none" fill="${color}" font-family="Arial,sans-serif" font-size="16" font-weight="600">${esc(label)}</text>`;
+  if (edit)
+    content += `<${shape} fill="${note || highlight ? "transparent" : "none"}" stroke="transparent" stroke-width="${12 / zoom}"/>`;
+  const at = `translate(${p.x * 20} ${p.y * 20})`;
+  const body = `<g transform="${at}" ${edit ? `data-id="${id}" style="cursor:move"` : ""}>${content}</g>`;
+  let handles = "";
+  if (edit && active) {
+    handles = `<g transform="${at}" stroke="#00876c" stroke-width="${1.5 / zoom}"><rect width="${w}" height="${h}" stroke-dasharray="5 5" pointer-events="none"/>`;
+    for (const [corner, x, y] of [
+      ["nw", 0, 0],
+      ["ne", w, 0],
+      ["sw", 0, h],
+      ["se", w, h],
+    ])
+      handles += `<circle data-id="${id}" data-corner="${corner}" cx="${x}" cy="${y}" r="${6 / zoom}" fill="white" style="cursor:${corner}-resize"/>`;
+    handles += "</g>";
+  }
+  return { body, handles };
+}
+function editMark(p, { box, mutate, duplicate, remove, autoEdit }) {
+  const note = p.t === "NOTE";
+  box.innerHTML = `<strong>${styles[p.t].name}</strong><input type="color" aria-label="Annotation colour" id="markColor" value="${p.color}">${note ? `<textarea aria-label="Note text" id="markText" rows="3">${esc(p.label)}</textarea>` : `<input id="markText" aria-label="Caption" placeholder="Caption" value="${esc(p.label)}">`}<button id="duplicate">Duplicate</button><button id="delete">Delete</button>`;
+  const text = box.querySelector("#markText");
+  text.onchange = () =>
+    mutate(() => {
+      p.label = text.value.trim();
+      if (note) {
+        p.w = Math.max(6, p.w);
+        p.h = Math.min(
+          2000,
+          Math.max(
+            p.h,
+            Math.ceil((16 + 21 * noteLines(p.label, p.w * 20).length) / 20),
+          ),
+        );
+      }
+    });
+  text.onkeydown = (e) => {
+    if (e.key === "Enter" && (!note || e.ctrlKey || e.metaKey)) text.blur();
+  };
+  box.querySelector("#markColor").onchange = (e) =>
+    mutate(() => (p.color = e.target.value));
+  box.querySelector("#duplicate").onclick = duplicate;
+  box.querySelector("#delete").onclick = remove;
+  if (autoEdit && note) text.select();
+}
+module.exports = {
+  styles,
+  isMark,
+  createMark,
+  readMark,
+  writeMark,
+  resizeMark,
+  markSVG,
+  editMark,
+};
+
+},
+"./circuit":function(module,require){
+const { sortJumps } = require("./jumps");
+const { names } = require("./components");
+const { terminals } = require("./geometry");
+const { isMark, readMark, writeMark } = require("./annotations");
+const example = `title Active low-pass filter
+IN in -15 2 0 V_{in}
+R R1 -10 2 0 R_1 | 10 kΩ
+NODE a -5 2
+OP U1 2 4 0 U_1
+NODE b 9 4
+OUT out 14 4 0 V_{out}
+GND g -5 9
+NODE l -5 -5
+NODE r 9 -5
+R R2 2 -5 0 R_f | 100 kΩ
+C C1 2 -11 0 C_f | 100 pF
+wire in R1.1
+wire R1.2 a U1.neg
+wire a l R2.1
+NODE corner -5 -11
+wire l corner C1.1
+wire C1.2 r
+wire R2.2 r b
+wire U1.out b out
+wire U1.pos g`;
+function readDimension(raw, fail) {
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0.000001 || value > 1e7)
+    fail("Invalid drawing dimension");
+  return value;
+}
+function parse(src) {
+  const doc = {
+      title: "Untitled circuit",
+      parts: [],
+      wires: [],
+      autoJump: false,
+      span: 80,
+      font: 27,
+      components: 100,
+      labels: 100,
+      jumps: 100,
+      lines: 100,
+      jumpBase: 8,
+      lineBase: 1,
+    },
+    refs = new Set(),
+    ids = new Set(),
+    lines = [];
+  src.split(/\r?\n/).forEach((raw, i) => {
+    const s = raw.trim();
+    if (!s || s.startsWith("#") || s.startsWith("```")) return;
+    const fail = (m) => {
+      throw Error(`Line ${i + 1}: ${m}`);
+    };
+    if (s.startsWith("title ")) {
+      doc.title = s.slice(6);
+      return;
+    }
+    if (s.startsWith("dimension ")) {
+      const [, target, amount, ...extra] = s.split(/\s+/);
+      if (extra.length) fail("Invalid drawing dimension");
+      const value = readDimension(amount, fail);
+      if (target === "span" || target === "font") doc[target] = value;
+      else if (target === "jump") doc.jumpBase = value;
+      else if (target === "line") doc.lineBase = value;
+      else {
+        const [kind, id] = target.split(":");
+        const part = doc.parts.find(
+          (p) => p.id === id && target === kind + ":" + id,
+        );
+        if (
+          !part ||
+          isMark(part.t) ||
+          !(kind === "part" || (kind === "stroke" && part.t !== "TEXT"))
+        )
+          fail(
+            "Expected span, font, jump, line, part:ID or stroke:ID after its declaration",
+          );
+        if (kind === "part") part.span = value;
+        else if (value === 1) delete part.strokeBase;
+        else part.strokeBase = value;
+      }
+      return;
+    }
+    if (s.startsWith("stroke ")) {
+      const [, id, amount, ...extra] = s.split(/\s+/);
+      const part = doc.parts.find((p) => id === "part:" + p.id);
+      if (
+        !part ||
+        isMark(part.t) ||
+        part.t === "TEXT" ||
+        extra.length ||
+        !/^\d+$/.test(amount) ||
+        +amount < 50 ||
+        +amount > 200
+      )
+        fail(
+          "Expected stroke part:ID followed by 50–200 after a symbol declaration",
+        );
+      if (+amount === 100) delete part.stroke;
+      else part.stroke = +amount;
+      return;
+    }
+    if (s.startsWith("scale ")) {
+      const [, target, amount, ...extra] = s.split(/\s+/);
+      if (
+        extra.length ||
+        !/^\d+$/.test(amount) ||
+        +amount < 50 ||
+        +amount > 200
+      )
+        fail(
+          "Expected scale components, labels, jumps, lines or part ID followed by 50–200",
+        );
+      if (["components", "labels", "jumps", "lines"].includes(target))
+        doc[target] = +amount;
+      else {
+        const part = doc.parts.find(
+          (p) => p.id === target.replace(/^part:/, ""),
+        );
+        if (!part || isMark(part.t))
+          fail("Declare the component before scaling it");
+        part.size = +amount;
+      }
+      return;
+    }
+    if (s.startsWith("auto-jump ")) {
+      if (!/^auto-jump (on|off)$/.test(s)) fail("Expected auto-jump on or off");
+      doc.autoJump = s.endsWith(" on");
+      return;
+    }
+    if (s.startsWith("wire ")) {
+      lines.push([s.split(/\s+/).slice(1), fail]);
+      return;
+    }
+    if (isMark(s.split(/\s+/, 1)[0])) {
+      const p = readMark(s, fail);
+      if (ids.has(p.id)) fail("Duplicate ID " + p.id);
+      ids.add(p.id);
+      doc.parts.push(p);
+      return;
+    }
+    const match = s.match(
+      /^(\w+)\s+([A-Za-z]\w*)\s+(-?\d+)\s+(-?\d+)(?:\s+(0|90|180|270)(?:\s+([^|]*?)(?:\s*\|\s*(.*))?)?)?$/,
+    );
+    if (!match) fail("Expected TYPE id x y [rotation label | value]");
+    let [, t, id, x, y, rot = 0, label = "", value = ""] = match;
+    if (!Object.hasOwn(names, t)) fail("Unknown symbol " + t);
+    if (ids.has(id)) fail("Duplicate ID " + id);
+    if (Math.max(Math.abs(x), Math.abs(y)) > 1000)
+      fail("Use coordinates between −1000 and 1000");
+    ids.add(id);
+    const p = {
+      t,
+      id,
+      span: 80,
+      size: 100,
+      x: +x,
+      y: +y,
+      rot: +rot,
+      label: label.trim(),
+      value,
+    };
+    doc.parts.push(p);
+    terminals(p).forEach((pt) => refs.add(pt.ref));
+  });
+  for (const [chain, fail] of lines) {
+    let route, jumps, stroke, strokeBase;
+    while (chain.at(-1)?.startsWith("@")) {
+      const token = chain.pop();
+      if (!route && /^@[xy]=-?\d+$/.test(token)) {
+        route = { axis: token[1], at: Number(token.slice(3)) };
+        if (Math.abs(route.at) > 2000) fail("Route outside grid");
+      } else if (!jumps && token.startsWith("@jump=")) {
+        const entries = token
+          .slice(6)
+          .split(",")
+          .map((entry) => {
+            const [position, percent = "100", factor = "1", ...extra] =
+              entry.split(":");
+            const t = Number(position),
+              size = Number(percent);
+            if (!/^\d+$/.test(position) || t < 1 || t > 999999)
+              fail("Jump position must be 1–999999");
+            if (
+              extra.length ||
+              !/^\d+$/.test(percent) ||
+              size < 50 ||
+              size > 200
+            )
+              fail("Jump size must be 50–200");
+            const base = readDimension(factor, fail);
+            return base === 1 ? { t, size } : { t, size, base };
+          });
+        jumps = sortJumps(entries);
+      } else if (stroke === undefined && /^@stroke=\d+$/.test(token)) {
+        stroke = Number(token.slice(8));
+        if (stroke < 50 || stroke > 200) fail("Wire stroke must be 50–200");
+      } else if (
+        strokeBase === undefined &&
+        token.startsWith("@stroke-base=")
+      ) {
+        strokeBase = readDimension(token.slice(13), fail);
+      } else fail("Invalid or repeated wire suffix");
+    }
+    if ((route || jumps || stroke || strokeBase) && chain.length !== 2)
+      fail("Wire suffixes need exactly two pins");
+    if (chain.length < 2) fail("Wire needs two pins");
+    chain.forEach((a, i) => {
+      if (!refs.has(a)) fail("Unknown pin " + a);
+      if (i) {
+        const b = chain[i - 1];
+        if (a === b) fail("Same pin twice");
+        doc.wires.push(
+          strokeBase && strokeBase !== 1
+            ? [
+                b,
+                a,
+                route ?? null,
+                jumps ?? null,
+                stroke && stroke !== 100 ? stroke : null,
+                strokeBase,
+              ]
+            : stroke && stroke !== 100
+              ? [b, a, route ?? null, jumps ?? null, stroke]
+              : jumps
+                ? [b, a, route ?? null, jumps]
+                : route
+                  ? [b, a, route]
+                  : [b, a],
+        );
+      }
+    });
+  }
+  return doc;
+}
+function serialize(d) {
+  return [
+    "title " + d.title,
+    ...d.parts.map((p) =>
+      isMark(p.t)
+        ? writeMark(p)
+        : `${p.t} ${p.id} ${p.x} ${p.y} ${p.rot} ${p.label}${p.value ? " | " + p.value : ""}`.trim(),
+    ),
+    ...(d.span === 80 ? [] : [`dimension span ${d.span}`]),
+    ...(d.font === 27 ? [] : [`dimension font ${d.font}`]),
+    ...(d.jumpBase === 8 ? [] : [`dimension jump ${d.jumpBase}`]),
+    ...(d.lineBase === 1 ? [] : [`dimension line ${d.lineBase}`]),
+    ...d.parts
+      .filter((p) => p.strokeBase && p.strokeBase !== 1)
+      .map((p) => `dimension stroke:${p.id} ${p.strokeBase}`),
+    ...d.parts
+      .filter((p) => p.span !== 80)
+      .map((p) => `dimension part:${p.id} ${p.span}`),
+    ...["components", "labels", "jumps", "lines"]
+      .filter((k) => d[k] !== 100)
+      .map((k) => `scale ${k} ${d[k]}`),
+    ...d.parts
+      .filter((p) => p.size != null && p.size !== 100)
+      .map((p) => `scale part:${p.id} ${p.size}`),
+    ...d.parts
+      .filter((p) => p.stroke && p.stroke !== 100)
+      .map((p) => `stroke part:${p.id} ${p.stroke}`),
+    ...(d.autoJump ? ["auto-jump on"] : []),
+    ...d.wires.map(
+      ([a, b, r, jumps, stroke, strokeBase]) =>
+        `wire ${a} ${b}${r ? " @" + r.axis + "=" + r.at : ""}${
+          jumps?.length
+            ? " @jump=" +
+              sortJumps(jumps)
+                .map(({ t, size, base = 1 }) =>
+                  base !== 1
+                    ? `${t}:${size}:${base}`
+                    : size === 100
+                      ? t
+                      : `${t}:${size}`,
+                )
+                .join(",")
+            : ""
+        }${stroke && stroke !== 100 ? ` @stroke=${stroke}` : ""}${strokeBase && strokeBase !== 1 ? ` @stroke-base=${strokeBase}` : ""}`,
+    ),
+  ].join("\n");
+}
+
+module.exports = { example, parse, serialize };
+
+},
+"./prompt":function(module,require){
+const guide =
+  String.raw`You are a FluxScript schematic generator. Draw the circuit I request. If I have not described one yet, ask which circuit to draw. Once given a circuit, return ONLY ONE fenced plain-text code block containing a complete, runnable FluxScript drawing. No introduction, explanations, comments, alternatives, JSON, SPICE, SVG or Python. I will paste the block directly into Flux.
+
+Follow this exact output pattern (example only; do not copy this circuit unless requested):
+~~~text
+title Voltage divider
+IN input 0 0 0 V_{in}
+R R1 6 0 0 R_1 | 10 kΩ
+NODE mid 12 0 0
+R R2 12 6 90 R_2 | 4.7 kΩ
+GND g 12 12 0
+OUT output 18 0 0 V_{out}
+TEXT note 9 -5 0 V_{out} = V_{in} \frac{R_2}{R_1 + R_2}
+BOX stage 2 -3 8 6 #245d85 Input resistor
+wire input R1.1
+wire R1.2 mid
+wire mid R2.1
+wire R2.2 g
+wire mid output
+~~~
+
+First line: title followed by the circuit name.
+Then one part per line: TYPE id x y rotation followed optionally by a label and then | value. Use literal spaces, not commas or quotes. Labels like V_{out} and R_1 are display text only. IDs are unique, case-sensitive, start with a letter and use only letters, digits and underscores.
+Labels move with their parts. Example: R R1 6 0 0 R_{load} | 10 kΩ shows a subscripted name and a separate value. Labels, values and TEXT accept Unicode and these math shortcuts. Use R_1, V_{out}, 10^{-3}, I_{rms}^2, P = I^2 R. Use braces for groups. Write Greek letters directly (α β θ π μ ω Δ Φ Ω) or use backslash names such as \alpha, \omega and \Omega. Use Ω for ohms, kΩ, MΩ, μF, °, ±, ×, ∠, ∥ and ∣Z∣. ASCII | separates label from value; do not use it as an absolute value sign. Stacked fractions: \frac{a}{b}. Roots: \sqrt{x}. Other commands: \ohm \times \cdot \pm \div \infty \approx \le \ge \neq \angle \sum \int \partial \parallel \rightarrow \degree \vert. Single backslashes only. No dollar signs, align environments or arbitrary LaTeX. Equations display only, not evaluated. Prefer TEXT for long equations, with extra space above and below. For a wire name put the label on a NODE and wire both sides to that node. For independent notes use TEXT uniqueID x y 0 Your words here. Each note is one centered line with no pins; never wire TEXT. Keep notes clear of wires and labels.
+Prefer compact layouts, typically 6–10 cells between small parts. Avoid long empty wire runs. After parts and before wires, optional lines scale components 125, scale labels 115, scale jumps 125 and scale lines 120 set independent percentages; scale part:R1 120 multiplies one symbol's size. Each percentage must be an integer 50–200, default 100. Pin offsets scale with the symbol; leave space for larger parts. Line thickness changes strokes only. Set a symbol’s local thickness after its declaration with stroke part:R1 150, or append @stroke=150 to a two-pin wire alongside any route and jump suffixes. Local thickness multiplies scale lines; default 100. Preserve existing settings unless asked to change them.
+If editing an existing drawing, preserve dimension lines after the parts. These set baselines, not percentages: dimension span 80, dimension font 27, dimension part:R1 80, dimension jump 8 (base jump radius), dimension line 1 (global stroke factor), and dimension stroke:R1 1 (local stroke factor) are defaults. Preserve @stroke-base=VALUE and position:percent:base entries inside @jump lists, too. These are local baseline factors written by Normalise; the factor is 1 if omitted, and the middle field is still the slider percentage.
+Last: prefer one connection per line: wire sourcePin destinationPin. Multiple consecutive pins on one line form a chain. Optional routing on a two-pin wire: append @y=4 to route via row 4, or @x=-3 via column -3. Use integer routes between -2000 and 2000. Preserve existing routes when editing. No arrows. Use only declared IDs and these exact pin suffixes:
+- R C L POT CP CRY V AC I BAT D LED ZD SW FUSE: .1 left (-2,0), .2 right (2,0). V is DC, CP polarized capacitor, POT two-terminal variable resistor. Positive/anode at .1; current toward .2.
+- AM ammeter: .1 left, .2 right, insert in series. VM voltmeter: .1 left, .2 right, connect in parallel across two different nodes. Both use the same offsets as R. Never use V as a voltmeter.
+- WM wattmeter: .1 left (-2,0) current in, .2 right (2,0) current out in series with the load; .3 top (0,-2) voltage + and .4 bottom (0,2) voltage − across the load. Explicitly connect all four pins. These are schematic symbols, not simulated readings.
+- WMC coil wattmeter: upper current winding .1 (-2,-1) in and .2 (2,-1) out, in series with load; lower voltage winding .3 (-2,1) positive and .4 (2,1) negative, across load. Use WMC when asked to show coils; it has different pin positions from WM. Do not join the windings inside the symbol.
+- OP: .neg (-4,-2), .pos (-4,2), .out (4,0).
+- NPN PNP: .b (-2,0), .c (1,-2), .e (1,2).
+- IN OUT GND VCC NODE: bare ID only, no suffix. TEXT: no pins.
+Use integer center coordinates from -1000 to 1000, x right, y down. Clockwise rotation 0/90/180/270. At 90 degrees .1 is top and .2 bottom. Wires go horizontal first, then vertical. Use NODE for bends and branches. Crossing or touching is NOT a connection. Wire every connection explicitly. Never invent parts or pins.
+Wire jumps are visual, not connections. If requested, add one line auto-jump on before the wires to bridge perpendicular crossings that are not at junctions. Default off. To place manual jumps append @jump=500000 to a two-pin wire (halfway along its routed length from the first pin). Integer positions 1–999999, comma-separated for multiple jumps; can follow @x or @y. Use @jump=250000:150,750000 for two manual jumps, the first at 150% of the global jump size and the second at the default 100%. The optional size is an integer 50–200. The other wire stays continuous; do not break or split it to draw a bridge. Preserve existing jump settings unless asked to change them. Avoid manual jumps at bends, pins or junctions.
+Academic/Technical appearance, grid, zoom, selection, editing controls, SVG and PNG export are editor features, NOT code directives. Do not output UI steps. For edits return the entire updated drawing, not a patch.
+To annotate only if requested: BOX (dotted rectangle), OVAL (dotted ellipse), HIGHLIGHT (translucent), NOTE (sticky note). Format: TYPE uniqueID left top width height #RRGGBB optional plain text. Top-left grid coordinates, not centers. Integer width/height 1–2000 grid cells. For example: HIGHLIGHT band 0 -3 10 6 #75d7b1 Input stage. Use literal \n between sticky-note lines. No math commands or pins on annotations; do not wire, rotate or scale them. Put annotations among parts. Keep note rectangles large enough for text. For equations use TEXT instead.
+Before replying silently verify all IDs, pin names, polarity and connections; keep wires clear of labels and bodies. Return only the single code block in the format shown above for MY circuit.`.replaceAll(
+    "~~~",
+    "\x60\x60\x60",
+  );
+
+module.exports = { guide };
+
+},
+"./math-editor":function(module,require){
+const { labelText } = require("./labels");
+function editEquation(p, field, { $, modal, dialog, mutate, inspector, tech }) {
+  const sets = {
+    Electrical: "ΩμΔφωπθ∠°±×·÷∥∣≈≠≤≥∞√∑∫∂→",
+    Greek: lowerGreek + "ςϕϵ",
+    Capitals: upperGreek,
+  };
+  modal(
+    "Symbols & equations",
+    `<div id="mathTabs"><button data-field="label">Label</button><button data-field="value">Value</button></div>
+  <input id="expression" aria-label="Equation" placeholder="V_{out} = I R" autocomplete="off" spellcheck="false">
+  <svg id="mathPreview" width="100%" height="84" aria-label="Equation preview"></svg>
+  <div id="templates"><button data-template="_{?}">x₂ Sub</button><button data-template="^{?}">x² Super</button><button data-template="\\frac{?}{b}">a ⁄ b</button><button data-template="\\sqrt{?}">√x</button></div>
+  <div id="symbolTabs">${Object.keys(sets)
+    .map((k) => `<button data-set="${k}">${k}</button>`)
+    .join("")}</div><div id="characters"></div>
+  <small>Type directly or select text to format it. Try I_{rms}^2 R, \\omega or \\frac{1}{2πRC}.</small>
+  <button class="primary" id="saveMath">Apply</button>`,
+  );
+  const input = $("#expression"),
+    preview = $("#mathPreview"),
+    draft = { label: p.label, value: p.value };
+  function update() {
+    draft[field] = input.value;
+    preview.innerHTML = labelText(input.value, 0, 0, tech, field === "value");
+    const b = preview.getBBox(),
+      w = Math.max(210, b.width + 20),
+      h = Math.max(54, b.height + 14);
+    preview.setAttribute(
+      "viewBox",
+      `${b.x + b.width / 2 - w / 2} ${b.y + b.height / 2 - h / 2} ${w} ${h}`,
+    );
+  }
+  function switchTo(k) {
+    field = k;
+    input.value = draft[k];
+    update();
+    input.focus();
+    for (const el of document.querySelectorAll("[data-field]"))
+      el.classList.toggle("active", el.dataset.field === k);
+  }
+  function insert(text) {
+    const a = input.selectionStart,
+      b = input.selectionEnd,
+      sel = input.value.slice(a, b),
+      i = text.indexOf("?");
+    input.setRangeText(
+      text.replace("?", () => sel || "x"),
+      a,
+      b,
+      "end",
+    );
+    input.focus();
+    if (i >= 0 && !sel) input.setSelectionRange(a + i, a + i + 1);
+    update();
+  }
+  function show(k) {
+    for (const el of document.querySelectorAll("[data-set]"))
+      el.classList.toggle("active", el.dataset.set === k);
+    $("#characters").innerHTML = Array.from(
+      sets[k],
+      (c) => `<button>${c}</button>`,
+    ).join("");
+    for (const el of document.querySelectorAll("#characters button"))
+      el.onclick = () => insert(el.textContent);
+  }
+  for (const el of document.querySelectorAll("[data-set]"))
+    el.onclick = () => show(el.dataset.set);
+  for (const el of document.querySelectorAll("[data-template]"))
+    el.onclick = () => insert(el.dataset.template);
+  for (const el of document.querySelectorAll("[data-field]"))
+    el.onclick = () => switchTo(el.dataset.field);
+  input.oninput = update;
+  input.onkeydown = (e) => {
+    if (e.key === "Enter") $("#saveMath").click();
+  };
+  $("#saveMath").onclick = () => {
+    mutate(() => {
+      for (const k of ["label", "value"])
+        p[k] = draft[k].replaceAll("|", "∣").trim();
+    });
+    dialog.close();
+    inspector();
+  };
+  show("Electrical");
+  switchTo(field);
+  input.select();
+}
+
+module.exports = { editEquation };
+
+},
+"./labels":function(module,require){
+const { esc } = require("./svg");
+const { symbol } = require("./components");
+const { symbolScale } = require("./geometry");
+const { equationSVG } = require("./math");
+function labelText(s, x, y, tech, value = false, anchor = "middle") {
+  if (!s) return "";
+  if (/[_^\\]/.test(s)) return equationSVG(s, x, y, tech, value, anchor);
+  const body = esc(s);
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" stroke="none" fill="currentColor" font-family="${tech ? "Arial, sans-serif" : "Times New Roman, serif"}" font-size="${tech ? 18 : value ? 21 : 27}" font-style="${tech || value ? "normal" : "italic"}">${body}</text>`;
+}
+function drawPart(p, tech, components = 100, labels = 100, lines = 100) {
+  const size = symbolScale(p, components),
+    textScale = (labels / 100) * (p.t === "TEXT" ? size : 1);
+  const { t, rot, label, value } = p,
+    vertical = rot % 180;
+  let x = 0,
+    y = -24,
+    vy = 36,
+    anchor = "middle";
+  if (t === "WMC") {
+    y = -44;
+    vy = 60;
+  } else if (t === "WM") {
+    x = 32;
+    y = -26;
+    vy = 36;
+    anchor = "start";
+  } else if (t === "OP") {
+    x = -21;
+    y = 8;
+    vy = 32;
+  } else if (t === "TEXT") {
+    y = 7;
+  } else if (t === "IN" || t === "OUT") {
+    y = -19;
+  } else if (t === "VCC") {
+    y = -33;
+  } else if (t === "GND") {
+    y = 52;
+    vy = 78;
+  } else if (vertical || ["NPN", "PNP"].includes(t)) {
+    x = 36;
+    y = value ? -5 : 7;
+    vy = 22;
+    anchor = "start";
+  } else if (!["R", "L", "FUSE"].includes(t)) {
+    y = -36;
+    vy = 48;
+  }
+  // Move labels clear of growing symbols without changing their font size.
+  const outside = Math.max(size, textScale);
+  if (t === "TEXT") {
+    y *= textScale;
+    vy *= textScale;
+  } else if (
+    t === "OP" &&
+    (textScale > size * 1.25 || rot || label.length > 6)
+  ) {
+    x = 0;
+    y = -94 * outside;
+    vy = 107 * outside;
+  } else if (t === "OP") {
+    x *= size;
+    y *= textScale;
+    vy *= textScale;
+  } else if (anchor === "start") {
+    x *= size;
+    if (t === "WM") {
+      y *= outside;
+      vy *= outside;
+    } else {
+      y *= textScale;
+      vy *= textScale;
+    }
+  } else {
+    y *= outside;
+    vy *= outside;
+  }
+  return `<g transform="translate(${p.x * 20} ${p.y * 20})"><g transform="rotate(${rot}) scale(${size})" stroke-width="${((tech ? 3 : 2.6) * (lines / 100) * (p.strokeBase ?? 1) * ((p.stroke ?? 100) / 100)) / size}">${t === "TEXT" ? "" : symbol(t, tech, rot)}</g><g transform="scale(${textScale})">${labelText(label, x / textScale, y / textScale, tech, false, anchor)}${labelText(value, x / textScale, vy / textScale, tech, true, anchor)}</g></g>`;
+}
+
+module.exports = { drawPart, labelText };
+
+},
+"./math":function(module,require){
+const { esc } = require("./svg");
+// Small offline expression typesetter. All output uses native SVG text and lines.
+const lowerGreek = "αβγδεζηθικλμνξοπρστυφχψω";
+const upperGreek = lowerGreek.toUpperCase();
+const mathSymbols = {
+  ohm: "Ω",
+  ohms: "Ω",
+  times: "×",
+  cdot: "·",
+  pm: "±",
+  div: "÷",
+  infty: "∞",
+  approx: "≈",
+  le: "≤",
+  ge: "≥",
+  neq: "≠",
+  angle: "∠",
+  sum: "∑",
+  int: "∫",
+  partial: "∂",
+  parallel: "∥",
+  rightarrow: "→",
+  degree: "°",
+  vert: "∣",
+  varepsilon: "ϵ",
+  varphi: "ϕ",
+};
+"alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega"
+  .split(" ")
+  .forEach((name, i) => {
+    mathSymbols[name] = lowerGreek[i];
+    mathSymbols[name[0].toUpperCase() + name.slice(1)] = upperGreek[i];
+  });
+let measureContext;
+function equationSVG(raw, x, y, tech, value, anchor) {
+  const family = tech ? "Arial, sans-serif" : "Times New Roman, serif";
+  const base = tech ? 18 : value ? 21 : 27;
+  const s = raw.replace(/\\([A-Za-z]+)/g, (all, k) =>
+    Object.hasOwn(mathSymbols, k) ? mathSymbols[k] : all,
+  );
+  const ctx = (measureContext ??= document
+    .createElement("canvas")
+    .getContext("2d"));
+  const at = (box, x, y) =>
+    `<g transform="translate(${x} ${y})">${box.svg}</g>`;
+  function literal(text, size, script) {
+    const style = tech || value || script ? "normal" : "italic";
+    ctx.font = `${style} ${size}px ${family}`;
+    return {
+      width: ctx.measureText(text).width,
+      up: size * 0.8,
+      down: size * 0.22,
+      svg: `<text xml:space="preserve" font-size="${size}" font-style="${style}">${esc(text)}</text>`,
+    };
+  }
+  let pos = 0;
+  function row(size, depth = 0) {
+    if (depth > 12) throw new Error("Equation nested too deeply");
+    let width = 0,
+      up = size * 0.8,
+      down = size * 0.22,
+      svg = "";
+    function add(box, dy = 0) {
+      svg += at(box, width, dy);
+      width += box.width;
+      up = Math.max(up, box.up - dy);
+      down = Math.max(down, box.down + dy);
+    }
+    function argument(f) {
+      if (s[pos] === "{") {
+        pos++;
+        return row(f, depth + 1);
+      }
+      const token = s.slice(pos).match(/^(?:[a-zA-Z0-9]+|.)/u)?.[0];
+      if (!token) throw new Error("Missing argument");
+      pos += token.length;
+      return literal(token, f, true);
+    }
+    while (pos < s.length) {
+      if (depth && s[pos] === "}") {
+        pos++;
+        return { width, up, down, svg };
+      }
+      if (s[pos] === "_" || s[pos] === "^") {
+        let sub, sup;
+        for (let i = 0; i < 2; i++) {
+          if (s[pos] === "_" && !sub) {
+            pos++;
+            sub = argument(size * 0.7);
+          } else if (s[pos] === "^" && !sup) {
+            pos++;
+            sup = argument(size * 0.7);
+          } else break;
+        }
+        const start = width;
+        if (sub) add(sub, size * 0.31);
+        const end = width;
+        if (sup) {
+          width = start;
+          add(sup, -size * 0.52);
+          width = Math.max(width, end);
+        }
+      } else if (s.startsWith("\\frac{", pos)) {
+        pos += 5;
+        const a = argument(size * 0.82),
+          b = argument(size * 0.82),
+          w = Math.max(a.width, b.width) + size * 0.34;
+        const mid = -size * 0.25,
+          top = mid - a.down - size * 0.14,
+          bottom = mid + b.up + size * 0.14;
+        add({
+          width: w,
+          up: a.up - top,
+          down: b.down + bottom,
+          svg:
+            at(a, (w - a.width) / 2, top) +
+            at(b, (w - b.width) / 2, bottom) +
+            `<path d="M0 ${mid}h${w}" stroke="currentColor" stroke-width="${size * 0.05}"/>`,
+        });
+      } else if (s.startsWith("\\sqrt{", pos)) {
+        pos += 5;
+        const arg = argument(size),
+          h = arg.up + size * 0.1,
+          w = size * 0.7;
+        add({
+          width: w + arg.width + 2,
+          up: h,
+          down: arg.down,
+          svg:
+            `<path fill="none" stroke="currentColor" stroke-width="${size * 0.05}" d="M0 ${-size * 0.3}l${size * 0.14} ${-size * 0.06}L${size * 0.33} ${arg.down * 0.5}L${w} ${-h}h${arg.width + 2}"/>` +
+            at(arg, w + 1, 0),
+        });
+      } else {
+        const start = pos++;
+        while (pos < s.length && !["_", "^", "\\", "}"].includes(s[pos])) pos++;
+        add(literal(s.slice(start, pos), size, depth > 0));
+      }
+    }
+    if (depth) throw new Error("Missing brace");
+    return { width, up, down, svg };
+  }
+  let box;
+  try {
+    box = row(base);
+  } catch {
+    box = literal(raw, base, false);
+  }
+  const baseline =
+    y +
+    (y < 0
+      ? -Math.max(0, box.down - base * 0.22)
+      : Math.max(0, box.up - base * 0.8));
+  return `<g transform="translate(${x - (anchor === "middle" ? box.width / 2 : 0)} ${baseline})" font-family="${family}" stroke="none" fill="currentColor">${box.svg}</g>`;
+}
+
+module.exports = { equationSVG };
+
+},
+"./renderer":function(module,require){
+const { layoutJumps, jumpPath } = require("./jumps");
+const { path } = require("./svg");
+const { drawPart } = require("./labels");
+const {
+  componentPercent,
+  labelPercent,
+  symbolScale,
+  terminals,
+} = require("./geometry");
+const { isMark, markSVG } = require("./annotations");
+function renderDrawing({
+  doc,
+  tech,
+  edit,
+  scale,
+  selected,
+  selectedJump,
+  mode,
+  chosen,
+  drag,
+  from,
+}) {
+  const pts = doc.parts.flatMap((p) => terminals(p, componentPercent(doc))),
+    map = new Map(pts.map((p) => [p.ref, p]));
+  let body = "",
+    handles = "";
+  const marks = doc.parts
+    .filter((p) => isMark(p.t))
+    .map((p) => ({
+      ...markSVG(p, edit, chosen(p.id), scale),
+      note: p.t === "NOTE",
+    }));
+  for (const m of marks) if (!m.note) body += m.body;
+  const baseStroke = tech ? 3 : 2.6;
+  const lines = (doc.lineBase ?? 1) * (doc.lines ?? 100);
+  const plans = layoutJumps(
+    doc.wires,
+    map,
+    doc.autoJump,
+    doc.jumps,
+    doc.jumpBase,
+  );
+  doc.wires.forEach((wire, i) => {
+    const points = plans[i].points,
+      id = "@" + i,
+      active = edit && selected === id;
+    const d = jumpPath(plans[i]);
+    const width =
+      baseStroke * (lines / 100) * (wire[5] ?? 1) * ((wire[4] ?? 100) / 100);
+    body += `<g ${edit ? `data-id="${id}"` : ""} ${active ? 'stroke="#009b80"' : ""} stroke-width="${width}">${path(d)}`;
+    if (edit)
+      points.slice(1).forEach((b, j) => {
+        const a = points[j],
+          axis = a.x === b.x ? "x" : "y";
+        body += `<path data-axis="${axis}" data-seg="${j}" d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="transparent" stroke-width="${14 / scale}" style="cursor:${axis === "x" ? "ew" : "ns"}-resize"/>`;
+        if (active && Math.hypot(a.x - b.x, a.y - b.y) * scale > 34)
+          handles += `<rect pointer-events="none" x="${(a.x + b.x) / 2 - 5 / scale}" y="${(a.y + b.y) / 2 - 5 / scale}" width="${10 / scale}" height="${10 / scale}" rx="2" fill="white" stroke="#009b80"/>`;
+      });
+    if (active)
+      for (const k of [0, 1]) {
+        const pt = map.get(wire[k]);
+        handles += `<circle data-end="${k}" cx="${pt.x}" cy="${pt.y}" r="${7 / scale}" stroke="#00826d" fill="white" style="cursor:crosshair"><title>Click to reconnect ${wire[k]}</title></circle>`;
+      }
+    if (edit && (active || mode === "jump"))
+      for (const { x, y, k, t, visible } of plans[i].handles) {
+        const manual = k !== undefined;
+        const tip = !visible
+          ? "Jump does not fit · click to resize or drag to move"
+          : manual
+            ? "Click to resize · drag to move"
+            : "Click to make this automatic jump individually editable";
+        handles += `<circle data-jump="${i}:${manual ? k : `auto:${t}`}" cx="${x}" cy="${y}" r="${5 / scale}" fill="${manual && selectedJump === wire[3][k] ? "#00826d" : manual ? "white" : "#c2f0e5"}" stroke="#00826d" ${visible ? "" : 'stroke-dasharray="2 2"'} style="cursor:${manual ? "grab" : "pointer"}"><title>${tip}</title></circle>`;
+      }
+    body += "</g>";
+  });
+  for (const p of doc.parts) {
+    if (isMark(p.t)) continue;
+    let item = drawPart(
+      p,
+      tech,
+      componentPercent(doc),
+      labelPercent(doc),
+      lines,
+    );
+    if (
+      p.t === "NODE" &&
+      doc.wires.filter((w) => w.includes(p.id)).length === 2
+    )
+      item = item.replace(/<circle[^>]*\/>/, "");
+    const size =
+      p.t === "OP"
+        ? 168
+        : ["GND", "NODE", "IN", "OUT", "VCC"].includes(p.t)
+          ? 30
+          : 86;
+    const height =
+      size === 86 ? (p.t === "WM" ? 86 : p.t === "WMC" ? 64 : 47) : size;
+    body += `<g ${edit ? `data-id="${p.id}" ${chosen(p.id) ? 'color="#00967e" stroke="#00967e"' : ""}` : ""}>${item}${edit ? `<rect transform="translate(${p.x * 20} ${p.y * 20}) rotate(${p.rot}) scale(${symbolScale(p, componentPercent(doc))})" x="${-size / 2}" y="${-height / 2}" width="${size}" height="${height}" ${chosen(p.id) ? 'stroke="#00ac91" stroke-dasharray="5 4" fill="#00bd9410"' : 'stroke="none" fill="transparent"'}/>` : ""}</g>`;
+  }
+  for (const m of marks) if (m.note) body += m.body;
+  if (edit && (mode === "select" || mode === "jump"))
+    body += handles + marks.map((m) => m.handles).join("");
+  if (edit && drag?.box) {
+    const { left, top, width, height } = drag.box;
+    body += `<rect x="${left}" y="${top}" width="${width}" height="${height}" stroke-width="${1 / scale}" stroke="#00a487" fill="#00bc991a"/>`;
+  }
+  if (edit && mode === "wire") {
+    body +=
+      '<path id="ghost" stroke="#00a686" stroke-dasharray="6 4" pointer-events="none"/>';
+    for (const pt of pts)
+      body += `<circle data-pin="${pt.ref}" cx="${pt.x}" cy="${pt.y}" r="7" fill="${pt.ref === from ? "#00bc98" : "white"}" stroke="#00a686"/>`;
+  }
+  return `<g color="${tech ? "#153b59" : "#151e2a"}" fill="none" stroke="currentColor" stroke-width="${baseStroke}" stroke-linejoin="round" stroke-linecap="round">${body}</g>`;
+}
+
+module.exports = { renderDrawing };
+
+},
+"./export":function(module,require){
+const { serialize } = require("./circuit");
+function installExport({ $, modal, dialog, bounds, art, getDocument }) {
+  function download(blob, ext) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = getDocument().title + "." + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  $("#export").onclick = () => {
+    modal(
+      "Export circuit",
+      '<button id="svg">SVG — scalable vector</button><button id="png">PNG — high resolution, white background</button><button id="txt">FluxScript — editable text</button>',
+    );
+    $("#txt").onclick = () => {
+      download(
+        new Blob([serialize(getDocument())], { type: "text/plain" }),
+        "txt",
+      );
+      dialog.close();
+    };
+    for (const ext of ["svg", "png"])
+      $("#" + ext).onclick = () => {
+        dialog.close();
+        const b = bounds(),
+          w = Math.ceil(b.width + 80),
+          h = Math.ceil(b.height + 80),
+          blob = new Blob(
+            [
+              `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${b.x - 40} ${b.y - 40} ${w} ${h}">${art(false)}</svg>`,
+            ],
+            { type: "image/svg+xml" },
+          );
+        if (ext === "svg") return download(blob, ext);
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas"),
+            s = Math.min(4, 6000 / Math.max(w, h));
+          c.width = Math.ceil(w * s);
+          c.height = Math.ceil(h * s);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "white";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob((b) => download(b, ext));
+          URL.revokeObjectURL(img.src);
+        };
+        img.src = URL.createObjectURL(blob);
+      };
+  };
+}
+module.exports = { installExport };
+
+}};const cache=new Map();function require(id){if(!cache.has(id)){const m={exports:{}};cache.set(id,m);factories[id](m,require)}return cache.get(id).exports}require('./app')})();</script>
+  </body>
+</html>
