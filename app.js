@@ -8,7 +8,6 @@ const {
   colors,
   wireColor,
   wireNamePattern,
-  suggestedRoute,
 } = require("./routes");
 const { jumpAt, jumpRadius, sortJumps, previewWirePath } = require("./jumps");
 const { esc, path } = require("./svg");
@@ -19,7 +18,6 @@ const { aiPackage } = require("./ai-package");
 const { diagrams, connectivity } = require("./diagrams");
 const {
   componentPercent,
-  symbolScale,
   normalise,
   normaliseWire,
   normaliseJump,
@@ -27,6 +25,7 @@ const {
   wirePoints,
 } = require("./geometry");
 const { editEquation } = require("./math-editor");
+const { spacedWires } = require("./clearance");
 const { renderDrawing } = require("./renderer");
 const {
   styles,
@@ -112,7 +111,9 @@ let doc = parse(example),
 const historyStack = [],
   future = [];
 try {
-  const saved = JSON.parse(localStorage.fluxV2 || localStorage.flux);
+  const saved = JSON.parse(
+    localStorage.fluxV3 || localStorage.fluxV2 || localStorage.flux,
+  );
   doc = parse(saved.code);
   view = ["academic", "technical", "practical"].includes(saved.view)
     ? saved.view
@@ -138,7 +139,7 @@ let cableDraft = [],
   lockedDraft = false;
 const themeButtons = [...document.querySelectorAll("[data-theme-choice]")];
 function setTheme(theme) {
-  const active = theme === "bookish" ? "bookish" : "classic";
+  const active = ["bookish", "classic"].includes(theme) ? theme : "studio";
   document.body.dataset.theme = active;
   for (const button of themeButtons)
     button.setAttribute(
@@ -146,13 +147,13 @@ function setTheme(theme) {
       String(button.dataset.themeChoice === active),
     );
   try {
-    localStorage.fluxTheme = active;
+    localStorage.fluxThemeV3 = active;
   } catch {}
 }
 try {
-  setTheme(localStorage.fluxTheme);
+  setTheme(localStorage.fluxThemeV3);
 } catch {
-  setTheme("classic");
+  setTheme("studio");
 }
 for (const button of themeButtons)
   button.onclick = () => {
@@ -205,7 +206,8 @@ $("#parts").addEventListener(
   true,
 );
 const group = new Set();
-let reconnect = null,
+let hoverNet,
+  reconnect = null,
   selectedJump = null;
 const isWire = (id) => id?.startsWith("@");
 const chosen = (id) => selected === id || group.has(id);
@@ -217,9 +219,10 @@ function choose(ids, jump = null) {
   inspector();
   render();
 }
-function art(edit) {
+function art(edit, drawing = doc, railLayout) {
   return renderDrawing({
-    doc,
+    doc: drawing,
+    railLayout,
     tech: view !== "academic",
     practical: view === "practical",
     advanced: perpendicularWiring(),
@@ -235,11 +238,11 @@ function art(edit) {
     from,
   });
 }
-function bindScale(input, target, key) {
+function bindScale(input, target, key, styled) {
   let before;
   input.oninput = () => {
     before ??= serialize(doc);
-    target()[key] = input.valueAsNumber;
+    for (const obj of styled ?? [target()]) obj[key] = input.valueAsNumber;
     input.nextElementSibling.textContent = input.value + "%";
     render();
   };
@@ -248,7 +251,7 @@ function bindScale(input, target, key) {
     before = undefined;
   };
 }
-const scaleKeys = ["components", "labels", "jumps", "lines"];
+const scaleKeys = ["components", "labels", "wireLabelsSize", "jumps", "lines"];
 for (const key of scaleKeys) bindScale($("#" + key), () => doc, key);
 function commitSize(bake = () => normalise(doc)) {
   if (dirty) return notify("Apply or discard your code draft first");
@@ -262,8 +265,46 @@ $("#normalise").onclick = () => commitSize();
 $("#resetSize").onclick = () =>
   mutate(() => {
     for (const key of scaleKeys) doc[key] = 100;
+    delete doc.wireGap;
+  });
+let lastGap = 12;
+function bindGap(input, wire) {
+  let before;
+  input.oninput = () => {
+    before ??= serialize(doc);
+    const value = input.valueAsNumber;
+    if (wire) wire[11] = value;
+    else if (value) doc.wireGap = lastGap = value;
+    else delete doc.wireGap;
+    render();
+  };
+  input.onchange = () => {
+    change(before);
+    before = undefined;
+  };
+}
+bindGap($("#wireGap"));
+$("#wireSpacing").onclick = () =>
+  mutate(() => {
+    if (doc.wireGap) {
+      lastGap = doc.wireGap;
+      delete doc.wireGap;
+    } else doc.wireGap = lastGap;
   });
 function render() {
+  const gap = doc.wireGap || 0;
+  $("#wireGap").value = gap;
+  $("#wireGap").nextElementSibling.textContent = gap || "Off";
+  $("#wireSpacing").setAttribute("aria-pressed", String(!!gap));
+  if ($("#localGap") && isWire(selected)) {
+    const w = doc.wires[+selected.slice(1)];
+    if (w) {
+      const local = w[11] ?? gap;
+      $("#localGap").value = local;
+      $("#localGap").nextElementSibling.textContent = local || "Off";
+      $("#inheritGap").setAttribute("aria-pressed", String(w[11] == null));
+    }
+  }
   for (const key of scaleKeys) {
     const slider = $("#" + key);
     slider.value = doc[key];
@@ -286,10 +327,19 @@ function render() {
         ? "default"
         : "crosshair";
   canvas.innerHTML = art(true);
+  hoverNet = undefined;
   updateGhost();
   $("#wiringMode").value = perpendicularWiring() ? "perpendicular" : "simple";
   $("#roundedWires").hidden = view !== "practical";
   $("#roundedWires").setAttribute("aria-pressed", String(roundedWiring()));
+  $("#showWireLabels").setAttribute(
+    "aria-pressed",
+    String(
+      !!(view === "practical"
+        ? (doc.practicalLabels ?? doc.wireup)
+        : doc.wireLabels),
+    ),
+  );
   $("#wireLabelsToggle").hidden = view === "practical";
   $("#wireLabelsToggle").setAttribute("aria-pressed", String(!!doc.wireLabels));
   $("#wireupToggle").hidden = view !== "practical";
@@ -316,6 +366,13 @@ function render() {
             : selected
               ? "Arrow keys to nudge · Shift-click to add"
               : "Drag to select · Space to pan · W to wire";
+  if (
+    mode === "select" &&
+    isWire(selected) &&
+    doc.wires[+selected.slice(1)]?.[12]
+  )
+    $("#hint").textContent =
+      "Drag a rail or branch · Alt-click a branch for automatic placement";
   if (mode === "bend")
     $("#hint").textContent = isWire(selected)
       ? "Click to place · Shift aligns · Alt-click a handle to remove"
@@ -378,7 +435,7 @@ function change(before) {
     future.length = 0;
   }
   try {
-    localStorage.fluxV2 = JSON.stringify({ code, view });
+    localStorage.fluxV3 = JSON.stringify({ code, view });
   } catch {
     $("#saved").textContent = "Not saved";
   }
@@ -445,17 +502,27 @@ function duplicateGroup() {
   const ref = (s) => s.replace(/^[^.]+/, (id) => ids.get(id));
   const wires = doc.wires
     .filter((w) => internal(w, group))
-    .map(([a, b, route, jumps, stroke, strokeBase, color, name]) =>
-      trimWire([
-        ref(a),
-        ref(b),
-        route ? { ...route } : null,
-        jumps?.map((jump) => ({ ...jump })) ?? null,
-        stroke ?? null,
-        strokeBase ?? null,
-        color ?? null,
-        name ?? null,
-      ]),
+    .map(
+      ([a, b, route, jumps, stroke, strokeBase, color, name, ...labelStyle]) =>
+        trimWire([
+          ref(a),
+          ref(b),
+          route ? { ...route } : null,
+          jumps?.map((jump) => ({ ...jump })) ?? null,
+          stroke ?? null,
+          strokeBase ?? null,
+          color ?? null,
+          name ?? null,
+          ...labelStyle.slice(0, 4),
+          ...(labelStyle[4]
+            ? [
+                {
+                  ...labelStyle[4],
+                  at: labelStyle[4].at + (labelStyle[4].axis === "x" ? 60 : 80),
+                },
+              ]
+            : []),
+        ]),
     );
   mutate(() => {
     doc.parts.push(...copies);
@@ -494,7 +561,7 @@ function inspector(autoEdit = false) {
   let content;
   if (many) content = `<strong>${group.size} selected</strong>${duplicate}`;
   else if (p)
-    content = `<input id="label" placeholder="Label: R_1" aria-label="Label" value="${esc(p.label)}"><input id="value" placeholder="Value" aria-label="Value" value="${esc(p.value)}"><button id="mathButton" title="Greek letters, units and equations">Ω Math</button><label class="partScale">Size<input id="partSize" type="range" min="50" max="200" value="${p.size}"><output for="partSize">${p.size}%</output></label>${p.t === "TEXT" ? "" : thicknessSlider(p.stroke)}<button id="normalisePart" title="Make this item’s size and thickness the new 100%">Normalise</button><button title="Rotate (R)" id="rotate">${icon("rotate")}</button>${duplicate}`;
+    content = `<input id="label" placeholder="Label: R_1" aria-label="Label" value="${esc(p.label)}"><input id="value" placeholder="Value" aria-label="Value" value="${esc(p.value)}"><button id="mathButton" title="Greek letters, units and equations">Ω Math</button><label class="partScale">Size<input id="partSize" type="range" min="50" max="200" value="${p.size}"><output for="partSize">${p.size}%</output></label>${p.t === "TEXT" ? "" : thicknessSlider(p.stroke)}${canSpace(p) ? `<button id="bufferPart">Space components…</button>` : ""}<button id="normalisePart" title="Make this item’s size and thickness the new 100%">Normalise</button><button title="Rotate (R)" id="rotate">${icon("rotate")}</button>${duplicate}`;
   else if (selectedJump)
     content = `<label class="partScale">Jump size<input id="jumpSize" type="range" min="50" max="200" value="${selectedJump.size}"><output for="jumpSize">${selectedJump.size}%</output></label><button id="normaliseJump" title="Make this jump’s size the new 100%">Normalise</button><button id="removeJump">Remove jump</button><button id="backToWire">Wire options</button>`;
   else
@@ -507,10 +574,17 @@ function inspector(autoEdit = false) {
       )
       .join(
         "",
-      )}</select></label>${thicknessSlider(wire[4] ?? 100)}<button id="normaliseWire" title="Make this wire’s thickness the new 100%">Normalise</button><button id="flip">Flip bend</button><button id="resetRoute">Auto route</button>${wire[3]?.length ? '<button id="clearJumps">Clear manual jumps</button>' : ""}`;
+      )}</select></label><label>Label <select id="wireVisibility"><option value="">Follow global</option><option value="on">Show</option><option value="off">Hide</option></select></label><label class="partScale">Label size<input type="range" id="wireSize" min="50" max="200" value="${wire[8] ?? 100}"><output for="wireSize">${wire[8] ?? 100}%</output></label><label class="partScale">Wire spacing<input id="localGap" type="range" min="0" max="60" value="${wire[11] ?? doc.wireGap ?? 0}"><output for="localGap">${wire[11] ?? doc.wireGap ?? "Off"}</output></label><button id="inheritGap" title="Remove local spacing override">Use global gap</button>${thicknessSlider(wire[4] ?? 100)}<button id="normaliseWire" title="Make this wire’s label size and thickness the new 100%">Normalise</button><button id="flip">Flip bend</button><button id="resetRoute">Auto route</button>${wire[3]?.length ? '<button id="clearJumps">Clear manual jumps</button>' : ""}`;
   box.innerHTML = selectedJump
     ? content
     : content + `<button title="Delete" id="delete">${icon("delete")}</button>`;
+  if (!selectedJump && !isMark(p?.t)) {
+    const button = document.createElement("button");
+    button.textContent = wire?.[12] ? "Edit rail…" : "Signal rails…";
+    button.id = "editRails";
+    button.onclick = openRails;
+    box.prepend(button);
+  }
   if (selectedJump) {
     const w = doc.wires[+selected.slice(1)];
     const jump = selectedJump;
@@ -554,6 +628,7 @@ function inspector(autoEdit = false) {
         tech: view !== "academic",
       });
     $("#normalisePart").onclick = () => commitSize(() => normalise(doc, p));
+    if ($("#bufferPart")) $("#bufferPart").onclick = () => previewSpacing(p.id);
     bindScale($("#partSize"), () => p, "size");
     if ($("#lineThickness")) bindScale($("#lineThickness"), () => p, "stroke");
     for (const k of ["label", "value"])
@@ -567,7 +642,63 @@ function inspector(autoEdit = false) {
     $("#duplicate").onclick = () => place(p.t, p.x + 3, p.y + 4, p);
   } else {
     const w = wire;
-    bindScale($("#lineThickness"), () => w, 4);
+    if (w[12]) {
+      const ids = railMembers(+selected.slice(1)),
+        r = w[12];
+      box.insertAdjacentHTML(
+        "afterbegin",
+        `<strong>${r.axis.toUpperCase()} ${r.at} · ${ids.length} wires</strong><button id="lockRail">${r.locked ? "Unlock" : "Lock"}</button><button id="detachRail">Detach wire</button><button id="releaseRail">Remove rail</button>`,
+      );
+      $("#lockRail").onclick = () => {
+        mutate(() => {
+          for (const i of ids)
+            doc.wires[i][12] = { ...doc.wires[i][12], locked: !r.locked };
+        });
+        inspector();
+      };
+      const detach = (which) => {
+        mutate(() => {
+          for (const i of which) {
+            doc.wires[i].splice(12);
+            trimWire(doc.wires[i]);
+          }
+        });
+        inspector();
+      };
+      $("#detachRail").onclick = () => detach([+selected.slice(1)]);
+      $("#releaseRail").onclick = () => detach(ids);
+      for (const id of [
+        "flip",
+        "resetRoute",
+        "inheritGap",
+        "editRails",
+        "detachRail",
+        "releaseRail",
+      ])
+        $("#" + id).disabled =
+          id === "flip" ||
+          id === "resetRoute" ||
+          id === "inheritGap" ||
+          r.locked;
+      $("#localGap").disabled = true;
+    }
+    const styled = w[12]
+      ? railMembers(+selected.slice(1)).map((i) => doc.wires[i])
+      : [w];
+    bindScale($("#lineThickness"), () => w, 4, styled);
+    bindGap($("#localGap"), w);
+    $("#inheritGap").onclick = () =>
+      mutate(() => {
+        w[11] = null;
+        trimWire(w);
+      });
+    bindScale($("#wireSize"), () => w, 8, styled);
+    $("#wireVisibility").value = w[9] ?? "";
+    $("#wireVisibility").onchange = (e) =>
+      mutate(() => {
+        for (const v of styled) v[9] = e.target.value || null;
+        trimWire(w);
+      });
     $("#normaliseWire").onclick = () => commitSize(() => normaliseWire(w));
     const name = $("#wireName");
     name.onchange = () => {
@@ -578,14 +709,14 @@ function inspector(autoEdit = false) {
       }
       name.value = value;
       mutate(() => {
-        w[7] = value || null;
+        for (const v of styled) v[7] = value || null;
         trimWire(w);
       });
     };
     if ($("#wireColor"))
       $("#wireColor").onchange = (e) =>
         mutate(() => {
-          w[6] = e.target.value || null;
+          for (const v of styled) v[6] = e.target.value || null;
           trimWire(w);
         });
     $("#flip").onclick = () =>
@@ -625,6 +756,8 @@ function inspector(autoEdit = false) {
         doc.wires = doc.wires.filter(
           (w) => !w.slice(0, 2).some((a) => chosen(a.split(".")[0])),
         );
+        if (doc.reserved)
+          doc.reserved = doc.reserved.filter((r) => !chosen(r.split(".")[0]));
         doc.parts = doc.parts.filter((v) => !chosen(v.id));
       } else doc.wires.splice(+selected.slice(1), 1);
       group.clear();
@@ -726,7 +859,16 @@ function pointerWorld(e) {
     canvas.getScreenCTM().inverse(),
   );
 }
+function visibleWire(w) {
+  return spacedWires(doc)[doc.wires.indexOf(w)] ?? w;
+}
+function manualRoute(w, route) {
+  if (doc.wireGap || w[11]) w[11] = 0;
+  w[2] = route;
+  trimWire(w);
+}
 function pathFor(wire) {
+  wire = visibleWire(wire);
   return wirePoints(
     wire,
     new Map(
@@ -741,6 +883,7 @@ function placeJump(e, id) {
   const candidates = isWire(id) ? [+id.slice(1)] : doc.wires.map((_, i) => i);
   let best;
   for (const i of candidates) {
+    if (doc.wires[i][12]) continue;
     const hit = jumpAt(
       pathFor(doc.wires[i]),
       p,
@@ -781,6 +924,7 @@ function splitWire(index, x, y, seg) {
         .flatMap((p) => terminals(p, componentPercent(doc)))
         .map((pt) => [pt.ref, pt]),
     );
+  if (visibleWire(w) !== w) return notify("Use Bend to edit a spaced route");
   const line = wirePoints(w, pts),
     u = line[seg],
     v = line[seg + 1];
@@ -866,6 +1010,7 @@ function splitWire(index, x, y, seg) {
         if (w[5] != null) side[5] = w[5];
       }
     for (const side of [left, right]) {
+      for (let k = 8; k < w.length; k++) side[k] = w[k];
       if (w[6]) side[6] = w[6];
       if (w[7]) {
         side[6] ??= null;
@@ -912,6 +1057,8 @@ function updateGhost() {
   ghost.setAttribute("d", previewWirePath(line, roundedWiring() ? 10 : 0));
 }
 function connect(pin, e) {
+  if (pin && doc.reserved?.includes(pin))
+    return notify("Reserved hole · release it in Build");
   if (!pin) {
     if (
       from &&
@@ -1046,9 +1193,12 @@ canvas.onpointerdown = (e) => {
       k = Number(e.target.dataset.bend);
     if (e.altKey) {
       mutate(() => {
-        const points = wire[2].points.filter((_, i) => i !== k);
-        wire[2] =
-          points.length || wire[2].cable ? { ...wire[2], points } : null;
+        const route = visibleWire(wire)[2];
+        const points = route.points.filter((_, i) => i !== k);
+        manualRoute(
+          wire,
+          points.length || route.cable ? { ...route, points } : null,
+        );
         trimWire(wire);
       });
       return;
@@ -1057,7 +1207,9 @@ canvas.onpointerdown = (e) => {
     drag = {
       bend: k,
       wire,
-      initial: wire[2],
+      initial: visibleWire(wire)[2],
+      original: wire[2],
+      originalGap: wire[11],
       before: serialize(doc),
       x: e.clientX,
       y: e.clientY,
@@ -1068,6 +1220,7 @@ canvas.onpointerdown = (e) => {
     const target = isWire(id) ? id : isWire(selected) ? selected : null;
     if (!target) return notify("Click a wire to add a bend");
     const wire = doc.wires[+target.slice(1)];
+    if (wire[12]) return notify("Detach the wire before adding bends");
     const points = bendAt(
       pathFor(wire),
       pointerWorld(e),
@@ -1075,17 +1228,45 @@ canvas.onpointerdown = (e) => {
       e.shiftKey,
     );
     if (points)
-      mutate(
-        () =>
-          (wire[2] = {
-            points,
-            cable: !e.shiftKey && (wire[2]?.cable ?? freeWire()),
-          }),
+      mutate(() =>
+        manualRoute(wire, {
+          points,
+          cable: !e.shiftKey && (wire[2]?.cable ?? freeWire()),
+        }),
       );
     choose([target]);
     return;
   }
   const d = { x: e.clientX, y: e.clientY, cx, cy, pan, before: serialize(doc) };
+  if (!pan && isWire(id) && doc.wires[+id.slice(1)][12]) {
+    const i = +id.slice(1),
+      r = doc.wires[i][12],
+      trunk = e.target.closest("[data-trunk]");
+    const branch = e.target.closest("[data-branch]")?.dataset;
+    choose([id]);
+    if (branch && !r.locked) {
+      const rail = railMembers(i);
+      if (e.altKey) {
+        mutate(() => setTap(rail, branch.branch, null));
+        return;
+      }
+      canvas.setPointerCapture(e.pointerId);
+      drag = {
+        ...d,
+        rail,
+        axis: r.axis === "x" ? "y" : "x",
+        at: +branch.tap,
+        originalTap:
+          r.taps?.[doc.wires[i][0] === branch.branch ? 0 : 1] ?? null,
+        ref: branch.branch,
+      };
+    }
+    if (trunk && !r.locked) {
+      canvas.setPointerCapture(e.pointerId);
+      drag = { ...d, rail: railMembers(i), axis: r.axis, at: r.at };
+    }
+    return;
+  }
   if (!pan && isWire(id)) {
     const now = performance.now(),
       index = +id.slice(1);
@@ -1103,7 +1284,9 @@ canvas.onpointerdown = (e) => {
     choose([id]);
     d.wire = doc.wires[index];
     d.axis = e.target.dataset.axis;
-    d.initial = d.wire[2];
+    d.original = d.wire[2];
+    d.originalGap = d.wire[11];
+    d.initial = visibleWire(d.wire)[2];
     if (perpendicularWiring() || roundedWiring() || d.initial?.points) {
       d.line = pathFor(d.wire);
       d.segment = Number(e.target.dataset.seg);
@@ -1130,7 +1313,7 @@ canvas.onpointerdown = (e) => {
           waypoint({ x: u.x + t * vx, y: u.y + t * vy }),
         );
         if (t <= 0 || t >= 1) return;
-        mutate(() => (d.wire[2] = { points, cable: false }));
+        mutate(() => manualRoute(d.wire, { points, cable: false }));
         return;
       }
     }
@@ -1167,6 +1350,19 @@ canvas.onpointermove = (e) => {
   if (!drag) return;
   const dx = (e.clientX - drag.x) / scale,
     dy = (e.clientY - drag.y) / scale;
+  if (drag.rail) {
+    const at = Math.round(drag.at + (drag.axis === "x" ? dx : dy));
+    const shifted = Math.abs(at - drag.at) * scale > 1;
+    if (Math.abs(at) <= 40000 && (shifted || drag.moved)) {
+      drag.moved = shifted;
+      if (drag.ref)
+        setTap(drag.rail, drag.ref, shifted ? at : drag.originalTap);
+      else
+        for (const i of drag.rail) doc.wires[i][12].at = shifted ? at : drag.at;
+      render();
+    }
+    return;
+  }
   if (drag.jump) {
     if (Math.hypot(dx, dy) * scale > 3 || drag.moved) {
       drag.moved = true;
@@ -1227,8 +1423,14 @@ canvas.onpointermove = (e) => {
               i === drag.bend ? waypoint({ x: p.x + sx, y: p.y + sy }) : p,
             )
           : offsetSegment(drag.line, drag.segment, sx, sy, cable);
-      drag.wire[2] = points.length || cable ? { points, cable } : drag.initial;
-    } else drag.wire[2] = drag.initial;
+      manualRoute(
+        drag.wire,
+        points.length || cable ? { points, cable } : drag.initial,
+      );
+    } else {
+      drag.wire[2] = drag.original ?? null;
+      drag.wire[11] = drag.originalGap ?? null;
+    }
     trimWire(drag.wire);
   } else if (drag.wire && drag.axis) {
     const axis = drag.axis,
@@ -1236,10 +1438,10 @@ canvas.onpointermove = (e) => {
     if (delta) {
       lastWire = null;
       const [x, y] = point(e);
-      drag.wire[2] = { axis, at: axis === "x" ? x : y };
-    } else if (drag.initial) drag.wire[2] = drag.initial;
-    else {
-      drag.wire[2] = null;
+      manualRoute(drag.wire, { axis, at: axis === "x" ? x : y });
+    } else {
+      drag.wire[2] = drag.original ?? null;
+      drag.wire[11] = drag.originalGap ?? null;
       trimWire(drag.wire);
     }
   } else drag.move?.(Math.round(dx / 20), Math.round(dy / 20));
@@ -1259,7 +1461,7 @@ canvas.onpointerup = () => {
     if (mode !== "select") setTool("select");
     choose(["@" + d.index], d.jump);
   }
-  if (d.box) inspector();
+  if (d.box || d.rail) inspector();
   change(d.before);
 };
 canvas.onpointercancel = () => {
@@ -1302,6 +1504,12 @@ $("#roundedWires").onclick = () => {
     else doc.roundedWires = true;
   });
 };
+$("#showWireLabels").onclick = () => {
+  if (view !== "practical") return $("#wireLabelsToggle").click();
+  mutate(() => {
+    doc.practicalLabels = !(doc.practicalLabels ?? doc.wireup);
+  });
+};
 $("#wireLabelsToggle").onclick = () =>
   mutate(() => {
     if (doc.wireLabels) delete doc.wireLabels;
@@ -1335,56 +1543,155 @@ $("#wireList").onclick = (e) => {
     $("aside").classList.add("open");
   }
 };
-$("#spaceRoutes").onclick = () => {
-  const map = pinMap();
-  const bodies = doc.parts
-    .filter(
-      (p) =>
-        !isMark(p.t) &&
-        !details(p.t).underlay &&
-        !["NODE", "TEXT"].includes(p.t),
-    )
-    .map((p) => {
-      const [x, y, w, h] = details(p.t).bounds,
-        angle = p.rot / 90,
-        factor = symbolScale(p, componentPercent(doc));
-      const corners = [
-        [x, y],
-        [x + w, y],
-        [x, y + h],
-        [x + w, y + h],
-      ].map(([u, v]) => {
-        for (let i = 0; i < angle; i++) [u, v] = [-v, u];
-        return [p.x * 20 + u * factor, p.y * 20 + v * factor];
-      });
-      const xs = corners.map((p) => p[0]),
-        ys = corners.map((p) => p[1]);
-      return {
-        id: p.id,
-        x1: Math.min(...xs) - 12,
-        x2: Math.max(...xs) + 12,
-        y1: Math.min(...ys) - 12,
-        y2: Math.max(...ys) + 12,
-      };
-    });
-  mutate(() =>
-    doc.wires.forEach((w, i) => {
-      if (!w[2])
-        w[2] = {
-          points: suggestedRoute(
-            map.get(w[0]),
-            map.get(w[1]),
-            i,
-            bodies.filter(
-              (r) => !w.slice(0, 2).some((ref) => ref.split(".")[0] === r.id),
-            ),
-          ),
-          cable: false,
-        };
-    }),
+function canSpace(p) {
+  return !isMark(p.t) && p.t !== "NODE" && !details(p.t).underlay;
+}
+function setTap(ids, ref, at) {
+  for (const i of ids) {
+    const wire = doc.wires[i],
+      end = wire.slice(0, 2).indexOf(ref);
+    if (end < 0) continue;
+    const r = wire[12];
+    r.taps = [...(r.taps ?? [null, null])];
+    r.taps[end] = at;
+    if (r.taps.every((x) => x == null)) delete r.taps;
+  }
+}
+function railMembers(i) {
+  return (
+    require("./rails")
+      .groups(doc)
+      .find((ids) => ids.includes(i)) ?? [i]
   );
-  notify("Spaced unrouted wires · Drag to refine");
-};
+}
+function openRails() {
+  if (dirty) return notify("Apply or discard your Code draft first");
+  require("./rail-editor").previewRails({
+    doc,
+    map: pinMap(),
+    selection: group,
+    $,
+    modal,
+    dialog,
+    art,
+    commit: (wires) => {
+      mutate(() => {
+        doc.wires = wires;
+      });
+      setTool("select");
+    },
+  });
+}
+$("#signalRails").onclick = openRails;
+
+function traceHover(e) {
+  const net =
+    mode === "select" &&
+    !drag &&
+    !isWire(selected) &&
+    e?.target.closest("[data-net]")?.dataset.net;
+  if (hoverNet === net) return;
+  hoverNet = net;
+  for (const el of canvas.querySelectorAll("[data-net]"))
+    el.classList.toggle("dimSignal", !!net && el.dataset.net !== net);
+}
+canvas.addEventListener("pointermove", traceHover);
+canvas.addEventListener("pointerleave", () => traceHover(null));
+$("#bufferAll").onclick = () => previewSpacing();
+function previewSpacing(only) {
+  if (dirty) return notify("Apply or discard your code draft first");
+  const parts = doc.parts.filter(canSpace);
+  if (parts.length < 2)
+    return notify("Add two symbols or text labels to space them");
+  const elements = new Map(
+    [...canvas.querySelectorAll("[data-id]")].map((el) => [el.dataset.id, el]),
+  );
+  const boxes = parts.map(({ id, x, y }) => {
+    const b = elements.get(id).getBBox();
+    return {
+      id,
+      x,
+      y,
+      left: b.x,
+      top: b.y,
+      right: b.x + b.width,
+      bottom: b.y + b.height,
+    };
+  });
+  const map = pinMap();
+  const lanes = doc.wires.flatMap((w) => {
+    const pts = wirePoints(visibleWire(w), map),
+      ends = w.slice(0, 2).map((ref) => ref.split(".")[0]);
+    return pts.slice(1).flatMap((b, i) => {
+      const a = pts[i];
+      if (a.x !== b.x && a.y !== b.y) return [];
+      return [
+        {
+          ends,
+          padding: 4,
+          left: Math.min(a.x, b.x),
+          right: Math.max(a.x, b.x),
+          top: Math.min(a.y, b.y),
+          bottom: Math.max(a.y, b.y),
+        },
+      ];
+    });
+  });
+  modal(
+    only ? "Space components · " + only : "Space components · drawing",
+    `<div id="bufferPanel">
+  <svg id="bufferPreview" aria-label="Spacing preview"></svg>
+  <label><input id="bufferEnabled" type="checkbox" checked> Preview spacing</label>
+  <label class="partScale">Minimum gap<input id="bufferGap" type="range" min="0" max="12" value="1"><output for="bufferGap"></output></label>
+  <small>${only ? "Only the selected item moves." : "Spaces symbols and text, including their captions."} Boards, junctions, annotations and manual bends stay fixed. Check wire paths before applying.</small>
+  <div class="row"><span id="bufferCount" role="status"></span><button id="cancelBuffer">Cancel</button><button class="primary" id="applyBuffer">Apply</button></div></div>`,
+  );
+  const svg = $("#bufferPreview"),
+    gap = $("#bufferGap"),
+    enabled = $("#bufferEnabled"),
+    apply = $("#applyBuffer");
+  let moves;
+  function update() {
+    gap.disabled = !enabled.checked;
+    gap.nextElementSibling.textContent =
+      gap.value + (gap.value === "1" ? " cell" : " cells");
+    try {
+      moves = enabled.checked
+        ? require("./spacing").spacedPositions(boxes, +gap.value, only, lanes)
+        : new Map();
+      const preview = {
+        ...doc,
+        parts: doc.parts.map((p) =>
+          moves.has(p.id) ? { ...p, ...moves.get(p.id) } : p,
+        ),
+      };
+      svg.innerHTML = art(false, preview);
+      const b = svg.getBBox();
+      svg.setAttribute(
+        "viewBox",
+        `${b.x - 30} ${b.y - 30} ${b.width + 60} ${b.height + 60}`,
+      );
+      $("#bufferCount").textContent = enabled.checked
+        ? `${moves.size} to move`
+        : "Original";
+      apply.disabled = !moves.size;
+    } catch (e) {
+      apply.disabled = true;
+      $("#bufferCount").textContent = e.message;
+    }
+  }
+  gap.oninput = enabled.onchange = update;
+  $("#cancelBuffer").onclick = () => dialog.close();
+  apply.onclick = () => {
+    mutate(() => {
+      for (const p of parts)
+        if (moves.has(p.id)) Object.assign(p, moves.get(p.id));
+    });
+    dialog.close();
+    fit();
+  };
+  update();
+}
 function tab(panel) {
   for (const [id, button] of [
     ["library", "partsTab"],
@@ -1436,8 +1743,14 @@ $("#apply").onclick = () => {
     ];
     if (blocks.length > 1) throw Error("Paste just one circuit block");
     const next = parse(blocks[0]?.[1] ?? source.value);
-    if (!next.parts.length)
+    if (!next.parts.length && !next.equations?.length)
       throw Error("Paste a circuit with at least one component");
+    if (next.equations)
+      require("./logic").compile(
+        next.equations.join("\n"),
+        next.synthesis,
+        next.inventory?.LS11 !== 0,
+      );
     dirty = false;
     mutate(() => (doc = next));
     $("#error").textContent = "";
@@ -1452,6 +1765,7 @@ function modal(title, html) {
   $("h2").textContent = title;
   $("#content").innerHTML = html;
   dialog.showModal();
+  dialog.scrollTop = 0;
 }
 async function copy(text) {
   try {
@@ -1533,7 +1847,7 @@ $("#syntax").onclick = () =>
 $("#help").onclick = () =>
   modal(
     "Drawing in Flux",
-    `<strong>Wiring</strong> · Simple retains the original two-click orthogonal wire. Use Bend (E) to click a wire and add a handle, or select a wire and click anywhere to route it through that point. Drag handles or Alt-click to remove them. Perpendicular lets you place right-angle waypoints while drawing a new wire. Hold Shift to align a bend or lock a Rounded jumper to right angles.<hr><strong>Practical view</strong> · Toggle Rounded for soft corners and click-to-route jumpers. Toggle Wire-up for numbered wires and a pin-to-pin list in Diagrams. Space unrouted wires suggests lanes without changing custom routes. Components and Diagrams stay available in every view. Use Code → Go crazy for a searchable pin directory and JSON exports.<hr><strong>Annotations</strong> · B dotted box, O dotted oval, K highlight, N sticky note. Drag to draw; click an edge to select, then drag a corner to resize. Use the colour swatch or type a caption. Notes support multiple lines. Click outside to finish. Annotations export with the drawing.<hr>Drag a component onto the grid or click it, then click to place. Hold Shift to repeat. Select a symbol to edit its label and value. Click Ω Math to insert symbols and preview equations in a label or value. Use R_1, V_{out}, I_{rms}^2, \\frac{V}{R}, \\sqrt{2}, \\alpha or Ω. Braces group longer expressions. This is typesetting, not a calculator. Press T, click an empty spot and type to place a free text note. Press Enter to finish. Label a wire by selecting a junction and typing its name.<hr>Drawing scale changes components, labels, jumps and line thickness independently, including exports. Select a symbol or wire for its own Line thickness slider. Select a symbol to adjust its Size relative to the global setting. Select a text note to resize just that note. Normalise makes the current sizes the new 100% without moving anything. Use it in an item’s inspector to normalise only that item, or under Drawing scale to normalise all sizes and thicknesses. Zoom is never saved. Press F to fit.<hr>Connect A in series and V in parallel. On the round wattmeter (WM), left/right carry current; top/bottom sense voltage. On the coil wattmeter (WMC), the upper winding goes in series and the lower winding goes across the load. Each winding is numbered left to right: upper .1/.2, lower .3/.4.<hr>Press W, then click two highlighted pins. Double-click a wire in Select mode to branch from it, then click a pin. Drag a wire sideways to change its route, or select it and click an endpoint circle, then its replacement pin. Auto route clears the offset. In code, wire A B @y=4 routes along row 4; @x=3 uses column 3.<hr>Drag on empty space to select components. Shift-click to toggle, Cmd/Ctrl+A to select all, arrows to nudge. Hold Space to pan. Crossings alone do not connect. Drag Jump onto a wire (or press U and click). Select the wire, then click a jump handle to resize it or drag a manual handle to move it. Clicking an automatic handle makes it manual. The underpassing wire stays continuous. Auto jump bridges eligible crossings, never junctions.<pre>/   Search     V   Select\nH   Pan        F   Fit drawing\nR   Rotate     D   Duplicate\nT   Label      J   Junction\nG   Grid       Esc Cancel</pre>In Code, copy AI instructions, paste into a chat with your request, then paste the response back and apply. Review connections before use. This is a drawing tool, not a simulator.`,
+    `<strong>Logic</strong> · Choose a starter or enter equations, tick available ICs and set quantities. Analyse, then add editable gates or ICs. Stock only limits IC generation. <hr><strong>Build</strong> · Open wire-up for any drawing. Add a board and click sockets to reserve or release them, or select a part pin first. DIP planning adds pin-to-hole wires. Check the physical board and datasheets before assembly.<hr><strong>Wiring</strong> · Use Drawing scale → Signal rails to preview shared conductors. Drag a rail or branch, Alt-click a branch to reset its tap, or detach to restore its original path. Hover or select a wire to trace the entire signal.<br>Simple retains the original two-click orthogonal wire. Use Bend (E) to click a wire and add a handle, or select a wire and click anywhere to route it through that point. Drag handles or Alt-click to remove them. Perpendicular lets you place right-angle waypoints while drawing a new wire. Hold Shift to align a bend or lock a Rounded jumper to right angles.<hr><strong>Practical view</strong> · Toggle Rounded for soft corners and click-to-route jumpers. Toggle Wire-up for numbered wires and a pin-to-pin list in Diagrams. Drawing scale → Wire spacing separates parallel runs and routes around parts. Toggle off to restore original paths. Select a wire for its own gap; dragging a bend or segment locks its path until Use global gap. Components and Diagrams stay available in every view. Use Code → Go crazy for a searchable pin directory and JSON exports.<hr><strong>Annotations</strong> · B dotted box, O dotted oval, K highlight, N sticky note. Drag to draw; click an edge to select, then drag a corner to resize. Use the colour swatch or type a caption. Notes support multiple lines. Click outside to finish. Annotations export with the drawing.<hr>Drag a component onto the grid or click it, then click to place. Hold Shift to repeat. Select a symbol to edit its label and value. Click Ω Math to insert symbols and preview equations in a label or value. Use R_1, V_{out}, I_{rms}^2, \\frac{V}{R}, \\sqrt{2}, \\alpha or Ω. Braces group longer expressions. This is typesetting, not a calculator. Press T, click an empty spot and type to place a free text note. Press Enter to finish. Label a wire by selecting a junction and typing its name.<hr>Drawing scale → Space components previews a minimum gap in grid cells. Select a part first and use its own Buffer spacing to move only that item. Apply commits coordinates; Undo restores them. Click Wire labels under Drawing scale to toggle them, or drag its slider to resize them separately from part labels. Select a wire for Follow global, Show or Hide and local label size. Normalise includes wire labels. Select a symbol or wire for its own Line thickness slider. Select a symbol to adjust its Size relative to the global setting. Select a text note to resize just that note. Normalise makes the current sizes the new 100% without moving anything. Use it in an item’s inspector to normalise only that item, or under Drawing scale to normalise all sizes and thicknesses. Zoom is never saved. Press F to fit.<hr>Connect A in series and V in parallel. On the round wattmeter (WM), left/right carry current; top/bottom sense voltage. On the coil wattmeter (WMC), the upper winding goes in series and the lower winding goes across the load. Each winding is numbered left to right: upper .1/.2, lower .3/.4.<hr>Press W, then click two highlighted pins. Double-click a wire in Select mode to branch from it, then click a pin. Drag a wire sideways to change its route, or select it and click an endpoint circle, then its replacement pin. Auto route clears the offset. In code, wire A B @y=4 routes along row 4; @x=3 uses column 3.<hr>Drag on empty space to select components. Shift-click to toggle, Cmd/Ctrl+A to select all, arrows to nudge. Hold Space to pan. Crossings alone do not connect. Drag Jump onto a wire (or press U and click). Select the wire, then click a jump handle to resize it or drag a manual handle to move it. Clicking an automatic handle makes it manual. The underpassing wire stays continuous. Auto jump bridges eligible crossings, never junctions.<pre>/   Search     V   Select\nH   Pan        F   Fit drawing\nR   Rotate     D   Duplicate\nT   Label      J   Junction\nG   Grid       Esc Cancel</pre>In Code, copy AI instructions, paste into a chat with your request, then paste the response back and apply. Review connections before use. Logic tests equations, not the physical circuit.`,
   );
 $("#project").onclick = () => {
   modal(
@@ -1560,6 +1874,32 @@ require("./export").installExport({
   bounds,
   art,
   getDocument: () => doc,
+});
+require("./workspaces").install({
+  $,
+  modal,
+  dialog,
+  read: () => doc,
+  apply: (next, style) => {
+    if (dirty) throw Error("Apply your Code draft first");
+    const checked = parse(serialize(next));
+    if (style) view = style;
+    mutate(() => {
+      doc = checked;
+    });
+    setTool("select");
+    library();
+    fit();
+  },
+  highlight: (i) => {
+    dialog.close();
+    view = "practical";
+    setTool("select");
+    choose(["@" + i]);
+    library();
+    change();
+    fit();
+  },
 });
 document.onkeydown = (e) => {
   if (dialog.open) return;

@@ -22,6 +22,7 @@ function roundtrip(src) {
   return doc;
 }
 roundtrip(example);
+roundtrip(block(read("README.md"), "fluxscript"));
 roundtrip(block(guide, "text"));
 const demo = roundtrip(block(read("README.md"), "text"));
 assert.equal(demo.parts.filter((p) => isMark(p.t)).length, 4);
@@ -411,3 +412,317 @@ assert(standalone().includes("function renderDrawing"));
 console.log(
   "PASS: documentation, prompt, legacy circuit, symbols, registry, annotation validation, export markup, scaling, wire bridges, practical parts, net export and package syntax",
 );
+
+{
+  const { compile, examples, simplify } = require("./logic");
+  const { stock, allocate, captions } = require("./packages");
+  const { insertBlock } = require("./synthesis");
+  const { holes, planDip, connectHole } = require("./board-plan");
+  for (const source of [
+    "",
+    "A=B\nB=A",
+    "Y=CLK",
+    "F=A &",
+    "state Z\nJZ=1",
+    "F=A+B+C+D+E+F1+G+H+I+J+K",
+    "A".repeat(4001),
+  ])
+    assert.throws(() => compile(source));
+  for (const text of Object.values(examples)) {
+    const model = compile(text);
+    for (const mode of ["NAND", "NOR"]) {
+      const alt = compile(text, mode);
+      assert(alt.gates.every((g) => g.type === mode));
+      assert.deepEqual(alt.rows, model.rows);
+    }
+    for (const name of model.values.keys()) {
+      const form = simplify(
+        model.columns,
+        model.rows.filter((r) => r.results[name]).map((r) => r.bits),
+      );
+      const reduced = compile("Reduced = " + form);
+      for (const r of model.rows)
+        assert.equal(
+          reduced.evaluate(
+            reduced.inputs
+              .map((k) => r.bits[model.columns.indexOf(k)])
+              .join(""),
+          ).results.Reduced,
+          r.results[name],
+        );
+    }
+    const base = parse("R R1 0 0\nR R2 6 0\nwire R1.1 R2.1 @y=4");
+    const gates = insertBlock(base, model, {}, false),
+      chips = insertBlock(gates, model, stock, true);
+    assert.deepEqual(chips.wires[0], base.wires[0]);
+    assert.deepEqual(chips.parts.slice(0, gates.parts.length), gates.parts);
+    const nets = connectivity(chips).nets,
+      expected = new Map();
+    for (const c of allocate(model, stock).chips) {
+      const n = captions(c.type).length;
+      assert.equal(c.pins[n], "1");
+      assert.equal(c.pins[n / 2], "0");
+      for (let i = 1; i <= n; i++) {
+        const signal = c.pins[i];
+        assert.equal(c.nc.includes(i), signal === undefined);
+        if (signal === undefined) continue;
+        const net = nets.findIndex((g) => g.includes("L1_" + c.id + "." + i));
+        assert(net >= 0);
+        if (expected.has(signal)) assert.equal(expected.get(signal), net);
+        expected.set(signal, net);
+      }
+    }
+    assert.equal(new Set(expected.values()).size, expected.size);
+  }
+  const adder = compile(examples["Full adder"]);
+  for (const r of adder.rows)
+    assert.equal(
+      r.results.SUM + 2 * r.results.Cout,
+      [...r.bits].map(Number).reduce((a, b) => a + b),
+    );
+  assert.throws(() => allocate(adder, { ...stock, LS86: 0 }), /LS86/);
+  assert.equal(compile("Y=A&B&C", "direct", false).gates.length, 2);
+  const parity = compile(examples["Parity checker"]);
+  assert.equal(allocate(parity, stock).chips.length, 10);
+  for (let i = 0; i < 16; i++) {
+    let state = "000",
+      result;
+    const bits = i.toString(2).padStart(4, "0");
+    for (const bit of bits) {
+      result = parity.evaluate(state + bit);
+      state = result.next;
+    }
+    assert.equal(state, "000");
+    assert.equal(result.results.OUT, 1 - (bits.replace(/0/g, "").length % 2));
+  }
+  const boardDoc = parse(
+    "logic F=A & B\ninventory LS08 0\nsynthesis NOR\nBB31 B 0 0\nLS08 U 0 22\nR R1 0 30\nreserve B.a1",
+  );
+  assert.deepEqual(parse(serialize(boardDoc)), boardDoc);
+  const [board, chip] = boardDoc.parts;
+  const pairs = planDip(boardDoc, board, chip);
+  assert.deepEqual(pairs[0], ["U.1", "B.f2"]);
+  assert.deepEqual(pairs[13], ["U.14", "B.e2"]);
+  assert.equal(pairs[6][1], "B.f8");
+  boardDoc.wires.push(...pairs);
+  assert.equal(holes(boardDoc, board).size, 15);
+  assert.throws(() => connectHole(boardDoc, board, "a1", "R1.1"));
+  assert.throws(
+    () => connectHole(boardDoc, board, "a2", "R1.1"),
+    /different net/,
+  );
+  connectHole(boardDoc, board, "a9", "R1.1");
+  assert.equal(holes(boardDoc, board).size, 16);
+  assert.throws(() => parse(serialize(boardDoc) + "\nreserve B.a9"));
+  assert.throws(() => parse("BB31 B 0 0\nreserve B.tp16"));
+  assert.throws(() =>
+    planDip(
+      {
+        ...boardDoc,
+        reserved: Array.from({ length: 31 }, (_, i) => "B.a" + (i + 1)),
+      },
+      board,
+      chip,
+    ),
+  );
+  assert(
+    require("./ai-package").aiPackage(boardDoc).includes('\"a9\": \"R1.1\"'),
+  );
+  console.log(
+    "PASS: logic modes, truth tables, parity, package nets, mixed projects, stock and breadboards",
+  );
+}
+
+{
+  const { spacedPositions } = require("./spacing");
+  const boxes = [0, 1, 7].map((x, i) => ({
+    id: "ABC"[i],
+    x,
+    y: 0,
+    left: x * 20 - 35,
+    right: x * 20 + 35,
+    top: -20,
+    bottom: 20,
+  }));
+  const original = JSON.stringify(boxes);
+  const moves = spacedPositions(boxes, 2);
+  const spaced = boxes.map((b) => {
+    const p = moves.get(b.id) ?? b;
+    return {
+      ...b,
+      ...p,
+      left: b.left + (p.x - b.x) * 20,
+      right: b.right + (p.x - b.x) * 20,
+      top: b.top + p.y * 20,
+      bottom: b.bottom + p.y * 20,
+    };
+  });
+  assert.equal(spacedPositions(spaced, 2).size, 0);
+  const local = spacedPositions(boxes, 3, "A");
+  assert.deepEqual([...local.keys()], ["A"]);
+  assert.equal(JSON.stringify(boxes), original);
+  const lane = {
+    ends: ["A", "C"],
+    padding: 4,
+    left: -200,
+    right: 200,
+    top: 0,
+    bottom: 0,
+  };
+  assert.notEqual(spacedPositions(boxes, 1, "B", [lane]).get("B").y, 0);
+  const doc = roundtrip(
+    `${crossing}\nscale wire-labels 150\npractical-labels off\nwire a b @name=OUT @label-size=80 @label=on\nwire c d @label=off`,
+  );
+  const draw = () =>
+    renderDrawing({
+      doc,
+      tech: true,
+      practical: true,
+      wireup: true,
+      edit: false,
+    });
+  assert(
+    draw().includes('font-size="13.200000000000001"') ||
+      draw().includes('font-size="13.2"'),
+  );
+  assert(!draw().includes('data-wire-number="2"'));
+  const font = () =>
+    Number(draw().match(/data-wire-number="1"[^>]*font-size="([^"]+)"/)[1]);
+  assert(normaliseWire(doc.wires[0]));
+  assert(normalise(doc));
+  assert(Math.abs(font() - 13.2) < 1e-8);
+  assert.equal(doc.wireLabelsSize, 100);
+  roundtrip(serialize(doc));
+  for (const suffix of [
+    "@label=maybe",
+    "@label-size=201",
+    "@label-base=-1",
+    "@label=on @label=off",
+  ])
+    assert.throws(() => parse(`${crossing}\nwire a b ${suffix}`));
+  assert.throws(() => parse("scale wire-labels 49"));
+  console.log(
+    "PASS: buffer spacing, visibility, scaled wire text, normalisation and export",
+  );
+}
+
+{
+  const { spacedWires } = require("./clearance");
+  const src =
+    "NODE A -12 0\nNODE B 12 0\nNODE C -6 0\nNODE D 6 0\nwire A B\nwire C D";
+  const d = roundtrip(src + "\nwire-gap 12");
+  const before = serialize(d),
+    r = spacedWires(d);
+  assert(r[0][2].points.some((p) => Math.abs(p.y) >= 12));
+  assert.equal(r[1], d.wires[1]);
+  assert.equal(serialize(d), before);
+  assert.deepEqual(connectivity(d), connectivity({ ...d, wires: r }));
+  assert.equal(spacedWires({ ...d, wireGap: 0 }), d.wires);
+  const locked = roundtrip(
+    src.replace("wire A B", "wire A B @gap=0") + " @gap=22",
+  );
+  assert.equal(spacedWires(locked)[0], locked.wires[0]);
+  assert.equal(Math.abs(spacedWires(locked)[1][2].points[0].y), 22 + 3); // Gap beyond the junction radius
+  const body = roundtrip(
+    "IN A -12 0\nOUT B 12 0\nR R1 0 0 90\nscale part:R1 150\nwire-gap 16\nwire A B @via=0,0 @name=DATA @color=red",
+  );
+  const path = spacedWires(body)[0];
+  assert(path[2].points.some((p) => Math.abs(p.y) >= 85));
+  assert.equal(path[7], "DATA");
+  assert.equal(body.wires[0][2].points[0].y, 0);
+  for (const practical of [true, false])
+    assert.notEqual(
+      renderDrawing({ doc: body, tech: true, practical, edit: false }),
+      renderDrawing({
+        doc: { ...body, wireGap: 0 },
+        tech: true,
+        practical,
+        edit: false,
+      }),
+    );
+  const cross = roundtrip(
+    "NODE A -10 0\nNODE B 10 0\nNODE C 0 -10\nNODE D 0 10\nwire A B\nwire C D\nwire-gap 10",
+  );
+  assert.deepEqual(spacedWires(cross), cross.wires);
+  const vertical = roundtrip(
+    "NODE A 0 -10\nNODE B 0 10\nwire A B @gap=0\nwire A B @gap=18",
+  );
+  assert.equal(Math.abs(spacedWires(vertical)[1][2].points[0].x), 18 + 3);
+  for (const bad of [
+    "wire-gap 61",
+    "wire-gap -1",
+    "wire A B @gap=61",
+    "wire A B @gap=0 @gap=5",
+    "wire A B C @gap=0",
+  ])
+    assert.throws(() => parse(src + "\n" + bad));
+  console.log(
+    "PASS: wire clearance, vertical and horizontal runs, component detours, crossings, local locks and export",
+  );
+}
+
+{
+  const rails = require("./rails");
+  const { componentPercent, terminals } = require("./geometry");
+  const src = `IN A -15 -5
+IN B -15 5
+AND G1 3 -6
+AND G2 3 6
+wire-labels on
+practical-labels on
+auto-jump on
+wire A G1.a @y=-10 @name=X @rail=x:-20:24:4:lock
+wire A G2.a @name=X @rail=x:-20:24:4:lock @tap=auto,140
+wire B G1.b @name=X @rail=x:-48
+wire B G2.b @name=X @rail=x:-48`;
+  const doc = parse(src),
+    snapshot = serialize(doc),
+    map = new Map(
+      doc.parts
+        .flatMap((p) => terminals(p, componentPercent(doc)))
+        .map((p) => [p.ref, p]),
+    );
+  assert.equal(serialize(parse(snapshot)), snapshot);
+  assert.deepEqual(rails.signals(doc), [
+    [0, 1],
+    [2, 3],
+  ]);
+  const drawing = rails.layout(doc, map);
+  assert.equal(drawing.rows.filter((r) => r.trunk).length, 2);
+  assert.equal(drawing.rows.filter((r) => r.ref === "A").length, 1);
+  assert.equal(drawing.rows.find((r) => r.ref === "G2.a").points.at(-1).y, 140);
+  assert.equal(drawing.dots.length, 2);
+  assert.equal(doc.wires[0][2].at, -10);
+  assert(doc.wires[0][12].locked);
+  const plain = parse(src.replace(/ @(rail|tap)=\S+/g, ""));
+  assert.deepEqual(
+    require("./diagrams").connectivity(doc),
+    require("./diagrams").connectivity(plain),
+  );
+  for (const practical of [true, false]) {
+    const svg = renderDrawing({ doc, tech: true, edit: false, practical });
+    assert(!/NaN|data-trunk|data-net/.test(svg));
+    assert.equal((svg.match(/data-wire-number=/g) || []).length, 2);
+  }
+  assert.equal(serialize(doc), snapshot);
+  assert.equal(rails.groups(parse(src.replaceAll("x:-48", "x:-20"))).length, 2);
+  assert.equal(
+    rails
+      .layout(parse(src.replaceAll("x:", "y:")), map)
+      .rows.filter((r) => r.trunk && r.points[0].y === r.points[1].y).length,
+    2,
+  );
+  for (const suffix of [
+    "@rail=z:0",
+    "@rail=x:40001",
+    "@rail=y:0:1:4",
+    "@rail=x:0 @jump=300000",
+    "@rail=x:0 @cable=",
+    "@tap=auto,30",
+    "@rail=x:12 @tap=1",
+  ])
+    assert.throws(() => parse("IN A 0 0\nOUT B 10 5\nwire A B " + suffix));
+  console.log(
+    "PASS: rail geometry, taps, locks, independent nets, export and FluxScript",
+  );
+}

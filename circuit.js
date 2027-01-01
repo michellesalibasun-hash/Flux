@@ -40,6 +40,8 @@ function parse(src) {
       font: 27,
       components: 100,
       labels: 100,
+      wireLabelsSize: 100,
+      wireFont: 11,
       jumps: 100,
       lines: 100,
       jumpBase: 8,
@@ -54,11 +56,50 @@ function parse(src) {
     const fail = (m) => {
       throw Error(`Line ${i + 1}: ${m}`);
     };
+    if (s.startsWith("logic ")) {
+      (doc.equations ??= []).push(s.slice(6));
+      return;
+    }
+    if (s.startsWith("inventory ")) {
+      const { stock } = require("./packages");
+      const [, type, count, ...rest] = s.split(/\s+/);
+      if (
+        !Object.hasOwn(stock, type) ||
+        !/^\d{1,2}$/.test(count) ||
+        rest.length
+      )
+        fail("Expected inventory LS08 2 (0–99)");
+      (doc.inventory ??= {})[type] = Number(count);
+      return;
+    }
+    if (s.startsWith("synthesis ")) {
+      if (!/^synthesis (direct|NAND|NOR)$/.test(s))
+        fail("Expected direct, NAND or NOR");
+      doc.synthesis = s.slice(10);
+      return;
+    }
+    if (s.startsWith("reserve ")) {
+      (doc.reserved ??= []).push(...s.split(/\s+/).slice(1));
+      return;
+    }
     if (s.startsWith("wire-style ")) {
       if (!/^wire-style (square|rounded)$/.test(s))
         fail("Expected wire-style square or rounded");
       if (s.endsWith(" rounded")) doc.roundedWires = true;
       else delete doc.roundedWires;
+      return;
+    }
+    if (s.startsWith("practical-labels ")) {
+      if (!/^practical-labels (on|off)$/.test(s))
+        fail("Expected practical-labels on or off");
+      doc.practicalLabels = s.endsWith(" on");
+      return;
+    }
+    if (s.startsWith("wire-gap ")) {
+      const n = s.slice(9);
+      if (!/^\d+$/.test(n) || +n > 60) fail("Expected wire-gap 0–60");
+      if (+n) doc.wireGap = +n;
+      else delete doc.wireGap;
       return;
     }
     if (s.startsWith("wire-labels ")) {
@@ -88,6 +129,7 @@ function parse(src) {
       if (extra.length) fail("Invalid drawing dimension");
       const value = readDimension(amount, fail);
       if (target === "span" || target === "font") doc[target] = value;
+      else if (target === "wire-font") doc.wireFont = value;
       else if (target === "jump") doc.jumpBase = value;
       else if (target === "line") doc.lineBase = value;
       else {
@@ -139,7 +181,8 @@ function parse(src) {
         fail(
           "Expected scale components, labels, jumps, lines or part ID followed by 50–200",
         );
-      if (["components", "labels", "jumps", "lines"].includes(target))
+      if (target === "wire-labels") doc.wireLabelsSize = +amount;
+      else if (["components", "labels", "jumps", "lines"].includes(target))
         doc[target] = +amount;
       else {
         const part = doc.parts.find(
@@ -192,10 +235,54 @@ function parse(src) {
     terminals(p).forEach((pt) => refs.add(pt.ref));
   });
   for (const [chain, fail] of lines) {
-    let route, jumps, stroke, strokeBase, color, name;
+    let route,
+      jumps,
+      stroke,
+      strokeBase,
+      color,
+      name,
+      labelSize,
+      visibility,
+      labelBase,
+      gap,
+      rail,
+      taps;
     while (chain.at(-1)?.startsWith("@")) {
       const token = chain.pop();
-      if (!route && /^@[xy]=-?\d+$/.test(token)) {
+      if (!taps && token.startsWith("@tap=")) {
+        taps = token
+          .slice(5)
+          .split(",")
+          .map((s) => {
+            if (s === "auto") return null;
+            if (!/^-?\d+$/.test(s) || Math.abs(+s) > LIMIT)
+              fail("Invalid tap position");
+            return +s;
+          });
+        if (taps.length !== 2) fail("Expected @tap=auto,120");
+      } else if (!rail && token.startsWith("@rail=")) {
+        const m = token.match(
+          /^@rail=([xy]):(-?\d+)(?::(\d+):(\d+))?(:lock)?$/,
+        );
+        if (!m || Math.abs(+m[2]) > LIMIT)
+          fail("Expected @rail=x:-320 or @rail=y:200:24:4:lock");
+        const approach = +(m[3] ?? 24),
+          dot = +(m[4] ?? 4);
+        if (approach < 6 || approach > 120 || dot < 2 || dot > 10)
+          fail("Rail approach 6–120, junction radius 2–10");
+        rail = { axis: m[1], at: +m[2], approach, dot, locked: !!m[5] };
+      } else if (gap === undefined && /^@gap=\d+$/.test(token)) {
+        gap = Number(token.slice(5));
+        if (gap > 60) fail("Expected @gap=0–60");
+      } else if (labelSize === undefined && /^@label-size=\d+$/.test(token)) {
+        labelSize = Number(token.slice(12));
+        if (labelSize < 50 || labelSize > 200)
+          fail("Expected label size 50–200");
+      } else if (!visibility && /^@label=(on|off)$/.test(token))
+        visibility = token.slice(7);
+      else if (labelBase === undefined && token.startsWith("@label-base="))
+        labelBase = readDimension(token.slice(12), fail);
+      else if (!route && /^@[xy]=-?\d+$/.test(token)) {
         route = { axis: token[1], at: Number(token.slice(3)) };
         if (Math.abs(route.at) > 2000) fail("Route outside grid");
       } else if (!route && /^@(via|cable)=/.test(token)) {
@@ -253,8 +340,22 @@ function parse(src) {
         strokeBase = readDimension(token.slice(13), fail);
       } else fail("Invalid or repeated wire suffix");
     }
+    if (taps && !rail) fail("Tap positions require @rail");
+    if (taps && taps.some((x) => x != null)) rail.taps = taps;
+    if (rail && (jumps || route?.cable))
+      fail("Rails cannot use manual jumps or cables");
     if (
-      (route || jumps || stroke || strokeBase || color || name) &&
+      (rail ||
+        route ||
+        jumps ||
+        stroke ||
+        strokeBase ||
+        color ||
+        name ||
+        labelSize ||
+        visibility ||
+        labelBase ||
+        gap !== undefined) &&
       chain.length !== 2
     )
       fail("Wire suffixes need exactly two pins");
@@ -273,17 +374,41 @@ function parse(src) {
           strokeBase && strokeBase !== 1 ? strokeBase : null,
           color ?? null,
           name ?? null,
+          labelSize && labelSize !== 100 ? labelSize : null,
+          visibility ?? null,
+          labelBase && labelBase !== 1 ? labelBase : null,
+          gap ?? null,
+          rail ?? null,
         ];
         while (wire.length > 2 && wire.at(-1) == null) wire.pop();
         doc.wires.push(wire);
       }
     });
   }
+  if (doc.reserved) {
+    const boards = new Set(
+      doc.parts.filter((p) => ["BB15", "BB31"].includes(p.t)).map((p) => p.id),
+    );
+    doc.reserved = [...new Set(doc.reserved)];
+    for (const ref of doc.reserved)
+      if (
+        !boards.has(ref.split(".")[0]) ||
+        !refs.has(ref) ||
+        doc.wires.some((w) => w[0] === ref || w[1] === ref)
+      )
+        throw Error("Invalid or occupied reserved hole: " + ref);
+  }
   return doc;
 }
 function serialize(d) {
   return [
     "title " + d.title,
+    ...(d.equations || []).map((line) => "logic " + line),
+    ...Object.entries(d.inventory || {}).map(
+      ([type, n]) => `inventory ${type} ${n}`,
+    ),
+    ...(d.synthesis ? ["synthesis " + d.synthesis] : []),
+    ...(d.reserved?.length ? ["reserve " + d.reserved.join(" ")] : []),
     ...d.parts.map((p) =>
       isMark(p.t)
         ? writeMark(p)
@@ -309,12 +434,36 @@ function serialize(d) {
       .filter((p) => p.stroke && p.stroke !== 100)
       .map((p) => `stroke part:${p.id} ${p.stroke}`),
     ...(d.roundedWires ? ["wire-style rounded"] : []),
+    ...(d.wireFont && d.wireFont !== 11
+      ? [`dimension wire-font ${d.wireFont}`]
+      : []),
+    ...(d.wireLabelsSize && d.wireLabelsSize !== 100
+      ? [`scale wire-labels ${d.wireLabelsSize}`]
+      : []),
+    ...(d.practicalLabels != null
+      ? [`practical-labels ${d.practicalLabels ? "on" : "off"}`]
+      : []),
+    ...(d.wireGap ? [`wire-gap ${d.wireGap}`] : []),
     ...(d.wireLabels ? ["wire-labels on"] : []),
     ...(d.wireup ? ["wireup on"] : []),
     ...(d.wiring ? [`wiring ${d.wiring}`] : []),
     ...(d.autoJump ? ["auto-jump on"] : []),
     ...d.wires.map(
-      ([a, b, r, jumps, stroke, strokeBase, color, name]) =>
+      ([
+        a,
+        b,
+        r,
+        jumps,
+        stroke,
+        strokeBase,
+        color,
+        name,
+        labelSize,
+        visibility,
+        labelBase,
+        gap,
+        rail,
+      ]) =>
         `wire ${a} ${b}${r?.points ? ` @${r.cable ? "cable" : "via"}=${r.points.map(({ x, y }) => `${x},${y}`).join(";")}` : r ? " @" + r.axis + "=" + r.at : ""}${
           jumps?.length
             ? " @jump=" +
@@ -328,7 +477,7 @@ function serialize(d) {
                 )
                 .join(",")
             : ""
-        }${stroke && stroke !== 100 ? ` @stroke=${stroke}` : ""}${strokeBase && strokeBase !== 1 ? ` @stroke-base=${strokeBase}` : ""}${color ? ` @color=${color}` : ""}${name ? ` @name=${name}` : ""}`,
+        }${stroke && stroke !== 100 ? ` @stroke=${stroke}` : ""}${strokeBase && strokeBase !== 1 ? ` @stroke-base=${strokeBase}` : ""}${color ? ` @color=${color}` : ""}${name ? ` @name=${name}` : ""}${labelSize && labelSize !== 100 ? ` @label-size=${labelSize}` : ""}${visibility ? ` @label=${visibility}` : ""}${labelBase && labelBase !== 1 ? ` @label-base=${labelBase}` : ""}${gap != null ? ` @gap=${gap}` : ""}${rail ? ` @rail=${rail.axis}:${rail.at}:${rail.approach}:${rail.dot}${rail.locked ? ":lock" : ""}` : ""}${rail?.taps ? ` @tap=${rail.taps.map((v) => v ?? "auto").join(",")}` : ""}`,
     ),
   ].join("\n");
 }

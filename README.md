@@ -11,6 +11,38 @@
 
 **Back up your drawing before switching projects.** Flux remembers one current drawing and its style in browser storage when available. It is not a project library or a cloud backup. A different browser, file location or local server may have separate storage. Private browsing and clearing storage may remove your work. Undo history and unapplied code are not saved across reloads. If you see “Not saved”, export immediately.
 
+## Flux 3.0 · Studio
+
+The default Studio theme uses white, grey and an orange-red logo. Classic and Bookish are still available. [V2](flux%20V2/Flux.html) and V1 are frozen. On the same browser origin, V3 first reads the latest available V3, V2 or V1 drawing, then saves separately. Export FluxScript before changing origins.
+
+### Logic: equations to editable hardware
+
+1. Open **Logic**. Pick Full adder, Multiplexer, JK counter or Parity checker, or enter one equation per line. Try `P = A ^ B` then `F = P & !C`. Use explicit AND (`&`), OR (`|`), XOR (`^`) and NOT (`!`); `AB` is one name. Declare `state X` and provide `JX` and `KX` for a falling-edge JK bit.
+2. Tick available ICs and set package counts. **Analyse** shows a truth table, per-unit allocation and pinout when feasible, greedy sum-of-products up to six variables and a read-only Karnaugh map for two to four. **Fit stock** compares direct, NAND-only and NOR-only plans and selects the feasible one using the fewest ICs among those candidates. Not a global optimiser. Limits: 10 inputs plus state bits combined, 160 gates, 4000 characters.
+3. Enter binary inputs in the displayed order. **Clock ↓** reports current state, inputs, output before the edge and next state. Reset starts at zero. This evaluates equations, not edited wires or timing.
+4. **Save setup** saves one project recipe. **Add gates** works even with no stock. **Add IC wire-up** requires sufficient selected stock. Each insertion adds normal parts and wires with unique IDs. It neither consumes stock nor rewrites earlier blocks. Check dense routing with Bend. Use Undo before regenerating if you want to replace the last insertion.
+
+### Build: any circuit, no logic setup needed
+
+Open **Build** to show the Practical wire-up, search wires by endpoint or name, or download a connections CSV. Add a 15- or 31-column board, select it, and click free holes to reserve them. Click grey holes again to release. Choose a lead before clicking to create a connection. Orange means connected; remove the wire to release it. Free counts measure sockets, not independent nets. Reservations do not describe the electrical behaviour of existing hardware.
+
+**Plan DIP across trench** uses consecutive empty column pairs, notch left, pin 1 on f, returning on e. It adds explicit links, not a physical move of the illustrated IC. Check the actual board, datasheet, levels, supply, unused inputs and decoupling before wiring. This is a plan, not electrical validation.
+
+FluxScript example (apply, then open Logic to generate):
+
+```fluxscript
+title Mixed project
+logic F = A & B
+inventory LS08 1
+synthesis direct
+reserve Board.a1 Board.f3
+BB15 Board 0 0
+R R1 0 14
+wire R1.1 Board.b6
+```
+
+One `logic` line per statement. Use `synthesis direct`, `synthesis NAND` or `synthesis NOR`. Unspecified inventory uses the displayed defaults; `inventory LS08 0` excludes that family. The AI package includes the project, IC unit maps, stock, board usage, catalog and connectivity.
+
 ## What’s new in Flux 2.0
 
 The frozen [Flux V1 release](flux%20V1/Flux.html) is in `flux V1/`. On the same browser origin, Flux 2.0 can read a V1 drawing on first launch but saves to a separate key, so changes in 2.0 do not overwrite V1. Export FluxScript before switching files or origins.
@@ -27,7 +59,7 @@ In **Practical**, switch on **Rounded** for gently curved corners and click-to-r
 
 In **Academic** and **Technical**, switch on **Wire labels** to show wire colors and names. Select a wire to name it (for example `V_OUT`) or choose a color. Unnamed wires get `W1`, `W2`, etc. Turning the overlay off leaves the saved names and colors intact. Labels and colors export when the overlay is enabled. Names are visual only and never join nets.
 
-**Wire-up** adds wire numbers and a clickable pin-to-pin list in **Diagrams**. **Space unrouted wires** suggests right-angle lanes and tries to avoid intervening parts, without overwriting wire routes. It is not a full autorouter or a rules checker.
+**Wire-up** adds wire numbers and a clickable pin-to-pin list in **Diagrams**. Use **Drawing scale → Wire spacing** in any view, with or without Wire-up.
 
 FluxScript controls all of this: `wiring perpendicular`, `wire-style rounded`, and `wireup on` are separate directives. `wire Uno.D9 U1.14 @via=-100,-80;240,-80 @color=blue` specifies right-angle waypoints. Use `@cable=-100,-80;240,-80` for free-angle jumpers, or `@cable=` for a direct jumper. Coordinates are SVG world units, 20 per grid cell, with up to 3 decimal places and 128 points per wire. Colors are `red`, `blue`, `green`, `amber`, `purple`, `teal`, and `black`.
 
@@ -37,7 +69,7 @@ FluxScript controls all of this: `wiring perpendicular`, `wire-style rounded`, a
 
 Place **UNO** (R3) or **NANO** (classic), a **BB15** or **BB31**, and components. Press **W** to select pins and holes; zoom in if needed. Or use `wire Uno.D9 Board.a5`. Arduino pins are named, e.g. `D9`, `A0`, `V5`, `V3V3`, `GND1`. DIP IC references are physical pin numbers (e.g. `Timer.3` on NE555 is OUT). Shapes are diagrammatic, not mechanical footprints. Check the exact package/module datasheet before building.
 
-For each board column, holes **a–e** are one connected strip and **f–j** are another. Power prefixes **tp**, **tn**, **bp**, **bn** identify top/bottom positive/negative rails (polarity markings only). BB15 rails are continuous; BB31 rails have a break and no power hole at column 16. The connectivity export includes these fixed links and defined board aliases, but not semiconductor behavior or power checks. A wire must explicitly name or click a hole. Overlapping parts, pins, and wires do not make a connection. Flux does not simulate circuits or produce a PCB layout.
+For each board column, holes **a–e** are one connected strip and **f–j** are another. Power prefixes **tp**, **tn**, **bp**, **bn** identify top/bottom positive/negative rails (polarity markings only). BB15 rails are continuous; BB31 rails have a break and no power hole at column 16. The connectivity export includes these fixed links and defined board aliases, but not semiconductor behavior or power checks. A wire must explicitly name or click a hole. Overlapping parts, pins, and wires do not make a connection. Flux does not simulate physical circuits or produce a PCB layout.
 
 ## Start a circuit from scratch
 
@@ -82,6 +114,36 @@ Select a part to edit its **Label** and **Value**. Enter commits. Use **T** and 
 | `V_p = \sqrt{2} V_{rms}` | Square root |
 
 Use braces to delimit groups. No dollar signs. The editor supports a subset of math notation, not arbitrary LaTeX or calculation. Give long formulas their own TEXT item. Use `∣` rather than `|` inside equations.
+
+### Signal rails
+
+Use **Drawing scale → Signal rails…** when one signal feeds several pins. Leave the canvas selection empty for the whole drawing, select components for the wires touching them, or select a wire for its signal. The list shows eligible wire counts; hover over a row for endpoints. Shared selects repeated connections. Cables, manual bridges and ordinary wires with a local gap of zero stay out. A locked rail cannot be rearranged in the preview.
+
+1. Pick signals. Choose left/right for vertical rails or above/below for horizontal ones. Auto uses the most common destination column/row per signal, so put sources first. Use the arrows to change order. Set **First position** to start all checked signals in one bank. Spacing, pin approach and junction radius are in drawing units (20 per cell).
+2. Compare with Preview off, zoom with the wheel, drag to pan, or Fit to see the sheet. Check warnings before applying. This is a best-effort layout, not a guarantee of clearance: check captions, narrow channels, crossings and locked paths visually. Apply is one undo step. No components move.
+3. In Select, hover over a wire to dim unrelated signals or click to keep it traced. Drag the trunk across the page or a branch along the trunk. Alt-click the branch to restore automatic placement. Select a branch for **Edit rail**, colour, label, lock, **Detach wire** (restore that wire’s original route for ordinary editing) or **Remove rail** (restore the group). Delete still deletes a connection. Trace highlighting is not exported.
+
+FluxScript keeps each electrical connection explicit. Matching names never join pins. This example uses a vertical trunk at world x = −80, not grid column −80:
+
+```fluxscript
+IN src -12 0
+AND upper 3 -5
+AND lower 3 5
+wire-labels on
+auto-jump on
+wire src upper.a @color=green @name=X @rail=x:-80:24:4
+wire src lower.a @color=green @name=X @rail=x:-80:24:4
+```
+
+`@rail=axis:position:approach:radius` accepts x or y, an integer world position ±40000, approach 6–120 and radius 2–10. Append `:lock` to lock position. `@rail=y:200` defaults to 24:4. `@tap=auto,120` optionally specifies tap positions along the trunk in endpoint order (auto or integer world coordinate ±40000). Original bends remain stored; an outside @y or @x can guide the feedback path. Manual jumps and cables cannot be combined with rails. Global Wire spacing is separate and does not displace a rail.
+
+**Wire spacing** sits beside Wire labels in Drawing scale. Click the button to switch it on or off, or drag the slider for a live gap of 0–60 drawing units (20 = one grid cell). This moves wire paths, not parts. It separates parallel runs and tries to detour around component bounds and unrelated junctions. Right-angle crossings are still allowed. Select a wire for its own gap; zero keeps that path as drawn. **Use global gap** removes the override. Switching off global spacing restores the original routes except for local overrides and manual edits. Moving a bend or segment makes that path manual. Undo is supported. Exports use the visible routes.
+
+Spacing tries a limited number of lanes. Shared pin stubs and crowded layouts may still overlap. Breadboard surfaces, captions and free text are not obstacles. Check the result; use Bend to adjust it. FluxScript saves the global setting as `wire-gap 12` and individual overrides as `wire A B @gap=24` alongside the original routes.
+
+**Space components** under Drawing scale opens a preview. Choose a minimum gap from 0 to 12 grid cells. Switch Preview spacing off to compare the original. Apply writes the new coordinates as one undoable edit; Cancel leaves everything alone. The global pass works in declaration order. For a local adjustment select a symbol or free text, then use **Space components** in its inspector. Only that item can move. Flux measures the symbol and captions in the current view, avoids other symbols and considers existing unrelated orthogonal wire segments. Boards, nodes, annotations and manual waypoints stay fixed. This is a one-time layout adjustment, not a continuous constraint or a full autorouter. Check rerouted connections, diagonal cables and wire text after spacing.
+
+**Wire labels** in Drawing scale is both a visibility button and a separate 50–200% slider. In Academic and Technical the button mirrors the bottom Wire labels control. In Practical it overrides the Wire-up label default without hiding the connection list. Select a wire for **Follow global / Show / Hide** across views and its own Label size multiplier. For example, 150% global × 80% local gives 120%. Normalise preserves appearance and rebases the sliders. SVG and PNG follow the preview.
 
 **Drawing scale** changes the printed drawing, unlike view zoom. Components changes symbol size and pin offsets; Labels changes component text, values and TEXT. Individual Size multiplies the selected symbol or TEXT. **Normalise** keeps the drawing looking the same but makes the current sizes and line thicknesses the new 100%, so you can keep adjusting from there. Use the sidebar button to normalise global and individual sliders together, or select a symbol, wire, or jump and use its inspector button to normalise only that item. **Reset** returns the four global sliders to their current 100% baselines without changing individual overrides. Annotations resize using handles, not scale sliders. Check for overlaps after enlargement.
 

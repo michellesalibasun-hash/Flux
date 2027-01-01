@@ -374,6 +374,7 @@ h2 {
   margin: 0;
 }
 #content {
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 14px;
   display: grid;
   gap: 9px;
@@ -1146,4 +1147,437 @@ body[data-theme="bookish"] {
 }
 [data-theme="bookish"] input[type="search"]::placeholder {
   color: #4f513f;
+}
+
+/* Flux 3: neutral drawing desk, vermilion controls. */
+body[data-theme="studio"] {
+  --green: #b43617;
+  --mint: #ffede7;
+  --line: #dedfe2;
+  color: #27292e;
+}
+[data-theme="studio"] header {
+  background: white;
+  color: #27292e;
+  border-bottom: 1px solid var(--line);
+}
+[data-theme="studio"] header i {
+  border-color: var(--line);
+}
+[data-theme="studio"] header button:hover {
+  background: #eeeef0;
+}
+[data-theme="studio"] :is(.version, #saved) {
+  color: #686a72;
+}
+[data-theme="studio"] button.primary {
+  background: #d63e1d;
+  color: white;
+}
+[data-theme="studio"] article {
+  background: #f5f5f6;
+}
+[data-theme="studio"]
+  :is(
+    #toolbar button.active,
+    #codeModes button[aria-pressed="true"],
+    #prompt,
+    #wireLabelsToggle[aria-pressed="true"],
+    #roundedWires[aria-pressed="true"],
+    #wireupToggle[aria-pressed="true"]
+  ) {
+  background: var(--mint);
+  color: var(--green);
+  border-color: #e4b7aa;
+}
+[data-theme="studio"] nav button.active {
+  color: var(--green);
+  border-color: #f34e29;
+}
+[data-theme="studio"] :is(#scales input, #inspector input[type="range"]) {
+  accent-color: #62656b;
+}
+[data-theme="studio"] :is(#scales output, #scales button, .partScale output) {
+  color: #4b5057;
+}
+[data-theme="studio"] .tiles button:hover {
+  background: #f3f3f4;
+  border-color: #aaa;
+}
+#workspaces {
+  display: flex;
+  gap: 7px;
+  padding: 12px 12px 0;
+}
+#workspaces button {
+  flex: 1;
+  background: #f2f2f4;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 650;
+}
+#workspaces button:hover {
+  color: var(--green);
+  background: var(--mint);
+}
+#themeSettings .segmented button {
+  padding-inline: 6px;
+  font-size: 11px;
+}
+[data-theme="bookish"] #workspaces button {
+  background: var(--key, #35464b);
+  color: var(--paper);
+}
+dialog:has(.desk),
+dialog:has(#buildBody) {
+  width: min(980px, 96vw);
+  max-height: 92dvh;
+  overflow: auto;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(265px, 0.75fr) minmax(0, 1.3fr);
+  gap: 24px;
+}
+.deskLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.deskLeft > label,
+#stock label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+#content :is(.desk, #buildBody) :is(input, textarea, select) {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+  background: #fafafa;
+  font: inherit;
+  color: #20242a;
+  min-width: 0;
+}
+#content #equations {
+  width: 100%;
+  height: 148px;
+  flex: none;
+  resize: vertical;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+}
+#stock label {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  justify-content: flex-start;
+}
+#stock input[type="checkbox"] {
+  width: auto;
+  accent-color: #d63e1d;
+}
+#stock input[type="number"] {
+  margin-left: auto;
+  width: 64px;
+}
+#content .actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 8px;
+}
+#content .actions button {
+  padding: 6px 12px;
+  height: auto;
+  font-size: 13px;
+}
+#content .actions input {
+  width: 100px;
+}
+#content :is(.desk, #buildBody) h3 {
+  margin: 10px 0 2px;
+  font-size: 15px;
+}
+#content :is(.desk, #buildBody) p,
+#capacity {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.scrollTable,
+#connections,
+#trace {
+  overflow: auto;
+  max-height: 225px;
+  margin-top: 8px;
+}
+.scrollTable table {
+  border-collapse: collapse;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  width: 100%;
+}
+.scrollTable :is(th, td) {
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.scrollTable th {
+  position: sticky;
+  top: 0;
+  background: #eceef0;
+  color: #282a2d;
+}
+#deskError,
+.warning {
+  color: #b43719;
+  font-weight: 600;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  z-index: 1;
+}
+#connections button {
+  width: 100%;
+  margin-bottom: 3px;
+}
+#socketMap {
+  overflow: auto;
+  padding: 10px 0;
+}
+#socketMap .strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  font: 10px monospace;
+}
+#socketMap .strip.gap {
+  margin-top: 15px;
+}
+#socketMap .strip > * {
+  flex: 0 0 20px;
+  text-align: center;
+}
+#content #socketMap button {
+  background: #fafafa;
+  border: 1px solid #b7bbc1;
+  border-radius: 50%;
+  min-height: 20px;
+  height: 20px;
+  padding: 0;
+  box-shadow: inset 0 1px 3px #0001;
+}
+#content #socketMap .busy {
+  background: #74787e;
+}
+#content #socketMap .linked {
+  background: #f34e29;
+}
+#content #socketMap button:hover {
+  outline: 2px solid #d63e1d;
+}
+@media (max-width: 680px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  dialog:has(.desk),
+  dialog:has(#buildBody) {
+    padding: 14px;
+  }
+  #content .actions select {
+    max-width: 100%;
+  }
+}
+
+#scales .wireScale {
+  display: grid;
+  grid-template-columns: 78px minmax(40px, 1fr) 36px;
+  gap: 6px;
+  align-items: center;
+  margin-top: 5px;
+  font-size: 12px;
+}
+#scales .wireScale button {
+  padding: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: inherit;
+}
+#inspector #inheritGap[aria-pressed="true"],
+#scales .wireScale button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--green);
+  border-color: currentColor;
+}
+#scales #signalRails,
+#scales #bufferAll {
+  margin-top: 5px;
+  width: 100%;
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+dialog:has(#bufferPanel) {
+  width: min(800px, 95vw);
+  max-height: 94dvh;
+  overflow: auto;
+}
+#bufferPanel {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+}
+#bufferPreview {
+  width: 100%;
+  height: min(48dvh, 450px);
+  border: 1px solid var(--line);
+  background: white;
+}
+#content #bufferEnabled {
+  width: auto;
+  accent-color: var(--green);
+  vertical-align: middle;
+}
+#bufferPanel .partScale {
+  grid-template-columns: auto 1fr 54px;
+  margin: 0;
+  color: inherit;
+}
+#content #bufferGap {
+  min-width: 40px;
+  padding: 0;
+  accent-color: var(--green);
+}
+#bufferCount {
+  margin-right: auto;
+}
+#inspector {
+  max-height: 45dvh;
+  overflow: auto;
+}
+
+.dimSignal {
+  opacity: 0.25;
+}
+dialog:has(#railDesk) {
+  width: min(1120px, 96vw);
+  max-width: 96vw;
+}
+#railDesk {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 14px;
+}
+.railControls,
+.railStage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.railControls > label,
+.railEntry,
+.railHeading,
+.railFooter {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#content #railDesk input[type="number"] {
+  width: 88px;
+  padding: 5px;
+}
+#content #railDesk input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: var(--green);
+}
+#railDesk small,
+#railReport {
+  font-size: 12px;
+  line-height: 1.45;
+}
+#railList {
+  overflow: auto;
+  max-height: 30vh;
+  border-block: 1px solid var(--line);
+}
+.railEntry {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+.railEntry label {
+  flex: 1;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.railEntry button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+#railPreview {
+  width: 100%;
+  height: 54vh;
+  min-height: 0;
+  flex: none;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.railFooter {
+  grid-column: 1/-1;
+  justify-content: flex-end;
+}
+@media (max-width: 620px) {
+  #railDesk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #railPreview {
+    min-height: 260px;
+  }
+  #railList {
+    max-height: 18vh;
+  }
+}
+
+#content .railEntry label,
+#content .railStage label {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 4px;
+}
+#content .railHeading button,
+#content .railEntry button {
+  min-height: 26px;
+  padding: 3px 6px;
+  font-size: 13px;
+}
+#content .railHeading strong {
+  margin-right: auto;
+}
+#content .railControls > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#content .railStage .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#railPreview {
+  overflow: hidden;
 }

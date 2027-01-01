@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flux 2.0 — Circuit editor</title>
+    <title>Flux 3.0 — Circuit editor</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -11,15 +11,15 @@
       <button id="menu" title="Toggle library">☰</button>
       <div class="brand">
         <svg width="33" height="33" viewBox="0 0 34 34">
-          <rect width="34" height="34" rx="9" fill="#55e1bd" />
+          <rect width="34" height="34" rx="9" fill="#f34e29" />
           <path
             d="M4 19h6l4-11 6 18 4-11h6"
             fill="none"
-            stroke="#13242a"
+            stroke="#ffffff"
             stroke-width="2.7"
             stroke-linejoin="round"
           /></svg
-        >Flux <small class="version">2.0</small>
+        >Flux <small class="version">3.0</small>
       </div>
       <i></i><button id="project"><span></span><b data-icon="down"></b></button
       ><span id="saved" title="Saved in this browser"
@@ -36,6 +36,10 @@
     </header>
     <main>
       <aside>
+        <div id="workspaces" aria-label="Workspaces">
+          <button id="logicDesk">Logic</button
+          ><button id="buildDesk">Build</button>
+        </div>
         <nav>
           <button id="partsTab" class="active">
             <b data-icon="blocks"></b>Components</button
@@ -52,6 +56,7 @@
         <div id="themeSettings" role="group" aria-label="Theme">
           <span>Theme</span>
           <div class="segmented">
+            <button type="button" data-theme-choice="studio">Studio</button>
             <button
               type="button"
               data-theme-choice="classic"
@@ -96,6 +101,38 @@
               max="200"
               value="100" /><output for="labels"></output
           ></label>
+          <div class="wireScale">
+            <button
+              id="showWireLabels"
+              aria-pressed="false"
+              title="Toggle wire labels in this view"
+            >
+              Wire labels</button
+            ><input
+              id="wireLabelsSize"
+              aria-label="Wire label size"
+              type="range"
+              min="50"
+              max="200"
+              value="100"
+            /><output for="wireLabelsSize"></output>
+          </div>
+          <div class="wireScale">
+            <button
+              id="wireSpacing"
+              aria-pressed="false"
+              title="Separate overlapping wires and route around parts"
+            >
+              Wire spacing</button
+            ><input
+              id="wireGap"
+              type="range"
+              min="0"
+              max="60"
+              step="1"
+              aria-label="Wire clearance in drawing units"
+            /><output for="wireGap"></output>
+          </div>
           <label
             >Jumps<input
               type="range"
@@ -112,6 +149,18 @@
               max="200"
               value="100" /><output for="lines"></output
           ></label>
+          <button
+            id="signalRails"
+            title="Organise shared signals into editable rails"
+          >
+            Signal rails…
+          </button>
+          <button
+            id="bufferAll"
+            title="Preview a minimum gap between symbols and captions"
+          >
+            Space components…
+          </button>
         </div>
         <section id="library">
           <label class="search"
@@ -132,7 +181,7 @@
           <div id="wireupSection" hidden>
             <h3>Wire-up connections</h3>
             <p>Click a row to select its wire on the drawing.</p>
-            <button id="spaceRoutes">Space unrouted wires</button>
+
             <div id="wireList"></div>
           </div>
         </section>

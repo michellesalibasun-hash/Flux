@@ -279,6 +279,56 @@ const quadGates = [
   "VCC",
 ];
 function installHardware(register) {
+  const { specs, captions } = require("./packages");
+  for (const [type, [op]] of Object.entries(specs))
+    register(
+      dip(
+        type,
+        `74${type}${type === "LS112" ? "A" : ""} · ${op} logic`,
+        captions(type),
+        "Logic · TTL",
+        "74LS DIP logic",
+      ),
+    );
+  register({
+    type: "AND3",
+    name: "Three-input AND",
+    group: "Logic gates",
+    pins: { a: [-40, -16], b: [-40, 0], c: [-40, 16], y: [40, 0] },
+    draw: (tech) =>
+      path(
+        "M-40 -16H-24M-40 0H-24M-40 16H-24M24 0H40" +
+          (tech ? "M-24 -24H24V24H-24Z" : "M-24 -24H0a24 24 0 0 1 0 48H-24Z"),
+      ) + (tech ? text("&", 0, 5, 16) : ""),
+  });
+  register({
+    type: "JKFF",
+    name: "JK flip-flop · falling edge",
+    group: "Logic gates",
+    pins: {
+      j: [-50, -24],
+      k: [-50, 24],
+      clk: [-50, 0],
+      pre: [0, -60],
+      clr: [0, 60],
+      q: [50, -24],
+    },
+    bounds: [-52, -62, 104, 124],
+    draw: () =>
+      rect(-34, -42, 68, 84, "white", "currentColor", 0) +
+      path(
+        "M-50 -24H-34M-50 24H-34M-50 0H-42M-34 -6L-25 0L-34 6M0 -60V-50M0 50V60M34 -24H50",
+      ) +
+      circle(-38, 0, 4) +
+      circle(0, -46, 4) +
+      circle(0, 46, 4) +
+      text("J", -23, -20, 12) +
+      text("K", -23, 28, 12) +
+      text("Q", 23, -20, 12) +
+      text("PRE", 0, -30) +
+      text("CLR", 0, 38),
+  });
+
   const logic = "ICs · digital";
   const analog = "ICs · analog & power";
   for (const [type, name, pins, group, aliases] of [

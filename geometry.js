@@ -29,6 +29,7 @@ function normalise(d, only = null) {
     : [
         [d, "span", "components", 80],
         [d, "font", "labels", 27],
+        [d, "wireFont", "wireLabelsSize", 11],
         [d, "jumpBase", "jumps", 8],
         [d, "lineBase", "lines", 1],
       ];
@@ -37,13 +38,16 @@ function normalise(d, only = null) {
   }
   if (!only)
     for (const wire of d.wires) {
-      entries.push([wire, 5, 4, 1]);
+      entries.push([wire, 5, 4, 1], [wire, 10, 8, 1]);
       for (const jump of wire[3] ?? []) entries.push([jump, "base", "size", 1]);
     }
   return rebase(entries);
 }
 function normaliseWire(wire) {
-  return rebase([[wire, 5, 4, 1]]);
+  return rebase([
+    [wire, 5, 4, 1],
+    [wire, 10, 8, 1],
+  ]);
 }
 function normaliseJump(jump) {
   return rebase([[jump, "base", "size", 1]]);

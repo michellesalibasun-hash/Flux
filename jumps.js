@@ -54,9 +54,9 @@ function jumpAt(points, p, radius = jumpRadius()) {
   }
   return best;
 }
-function layoutJumps(wires, pinMap, auto, global = 100, base = 8) {
-  const plans = wires.map((w) => {
-    const points = wirePoints(w, pinMap),
+function layoutJumps(wires, pinMap, auto, global = 100, base = 8, paths = []) {
+  const plans = wires.map((w, i) => {
+    const points = paths[i] ?? wirePoints(w, pinMap),
       track = segments(points);
     return {
       ...track,

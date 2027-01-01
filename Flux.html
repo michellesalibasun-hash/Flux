@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flux 2.0 — Circuit editor</title>
+    <title>Flux 3.0 — Circuit editor</title>
     <style>* {
   box-sizing: border-box;
 }
@@ -380,6 +380,7 @@ h2 {
   margin: 0;
 }
 #content {
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 14px;
   display: grid;
   gap: 9px;
@@ -1153,6 +1154,439 @@ body[data-theme="bookish"] {
 [data-theme="bookish"] input[type="search"]::placeholder {
   color: #4f513f;
 }
+
+/* Flux 3: neutral drawing desk, vermilion controls. */
+body[data-theme="studio"] {
+  --green: #b43617;
+  --mint: #ffede7;
+  --line: #dedfe2;
+  color: #27292e;
+}
+[data-theme="studio"] header {
+  background: white;
+  color: #27292e;
+  border-bottom: 1px solid var(--line);
+}
+[data-theme="studio"] header i {
+  border-color: var(--line);
+}
+[data-theme="studio"] header button:hover {
+  background: #eeeef0;
+}
+[data-theme="studio"] :is(.version, #saved) {
+  color: #686a72;
+}
+[data-theme="studio"] button.primary {
+  background: #d63e1d;
+  color: white;
+}
+[data-theme="studio"] article {
+  background: #f5f5f6;
+}
+[data-theme="studio"]
+  :is(
+    #toolbar button.active,
+    #codeModes button[aria-pressed="true"],
+    #prompt,
+    #wireLabelsToggle[aria-pressed="true"],
+    #roundedWires[aria-pressed="true"],
+    #wireupToggle[aria-pressed="true"]
+  ) {
+  background: var(--mint);
+  color: var(--green);
+  border-color: #e4b7aa;
+}
+[data-theme="studio"] nav button.active {
+  color: var(--green);
+  border-color: #f34e29;
+}
+[data-theme="studio"] :is(#scales input, #inspector input[type="range"]) {
+  accent-color: #62656b;
+}
+[data-theme="studio"] :is(#scales output, #scales button, .partScale output) {
+  color: #4b5057;
+}
+[data-theme="studio"] .tiles button:hover {
+  background: #f3f3f4;
+  border-color: #aaa;
+}
+#workspaces {
+  display: flex;
+  gap: 7px;
+  padding: 12px 12px 0;
+}
+#workspaces button {
+  flex: 1;
+  background: #f2f2f4;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 650;
+}
+#workspaces button:hover {
+  color: var(--green);
+  background: var(--mint);
+}
+#themeSettings .segmented button {
+  padding-inline: 6px;
+  font-size: 11px;
+}
+[data-theme="bookish"] #workspaces button {
+  background: var(--key, #35464b);
+  color: var(--paper);
+}
+dialog:has(.desk),
+dialog:has(#buildBody) {
+  width: min(980px, 96vw);
+  max-height: 92dvh;
+  overflow: auto;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(265px, 0.75fr) minmax(0, 1.3fr);
+  gap: 24px;
+}
+.deskLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.deskLeft > label,
+#stock label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+#content :is(.desk, #buildBody) :is(input, textarea, select) {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+  background: #fafafa;
+  font: inherit;
+  color: #20242a;
+  min-width: 0;
+}
+#content #equations {
+  width: 100%;
+  height: 148px;
+  flex: none;
+  resize: vertical;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+}
+#stock label {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  justify-content: flex-start;
+}
+#stock input[type="checkbox"] {
+  width: auto;
+  accent-color: #d63e1d;
+}
+#stock input[type="number"] {
+  margin-left: auto;
+  width: 64px;
+}
+#content .actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 8px;
+}
+#content .actions button {
+  padding: 6px 12px;
+  height: auto;
+  font-size: 13px;
+}
+#content .actions input {
+  width: 100px;
+}
+#content :is(.desk, #buildBody) h3 {
+  margin: 10px 0 2px;
+  font-size: 15px;
+}
+#content :is(.desk, #buildBody) p,
+#capacity {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.scrollTable,
+#connections,
+#trace {
+  overflow: auto;
+  max-height: 225px;
+  margin-top: 8px;
+}
+.scrollTable table {
+  border-collapse: collapse;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  width: 100%;
+}
+.scrollTable :is(th, td) {
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.scrollTable th {
+  position: sticky;
+  top: 0;
+  background: #eceef0;
+  color: #282a2d;
+}
+#deskError,
+.warning {
+  color: #b43719;
+  font-weight: 600;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  z-index: 1;
+}
+#connections button {
+  width: 100%;
+  margin-bottom: 3px;
+}
+#socketMap {
+  overflow: auto;
+  padding: 10px 0;
+}
+#socketMap .strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  font: 10px monospace;
+}
+#socketMap .strip.gap {
+  margin-top: 15px;
+}
+#socketMap .strip > * {
+  flex: 0 0 20px;
+  text-align: center;
+}
+#content #socketMap button {
+  background: #fafafa;
+  border: 1px solid #b7bbc1;
+  border-radius: 50%;
+  min-height: 20px;
+  height: 20px;
+  padding: 0;
+  box-shadow: inset 0 1px 3px #0001;
+}
+#content #socketMap .busy {
+  background: #74787e;
+}
+#content #socketMap .linked {
+  background: #f34e29;
+}
+#content #socketMap button:hover {
+  outline: 2px solid #d63e1d;
+}
+@media (max-width: 680px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  dialog:has(.desk),
+  dialog:has(#buildBody) {
+    padding: 14px;
+  }
+  #content .actions select {
+    max-width: 100%;
+  }
+}
+
+#scales .wireScale {
+  display: grid;
+  grid-template-columns: 78px minmax(40px, 1fr) 36px;
+  gap: 6px;
+  align-items: center;
+  margin-top: 5px;
+  font-size: 12px;
+}
+#scales .wireScale button {
+  padding: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: inherit;
+}
+#inspector #inheritGap[aria-pressed="true"],
+#scales .wireScale button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--green);
+  border-color: currentColor;
+}
+#scales #signalRails,
+#scales #bufferAll {
+  margin-top: 5px;
+  width: 100%;
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+dialog:has(#bufferPanel) {
+  width: min(800px, 95vw);
+  max-height: 94dvh;
+  overflow: auto;
+}
+#bufferPanel {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+}
+#bufferPreview {
+  width: 100%;
+  height: min(48dvh, 450px);
+  border: 1px solid var(--line);
+  background: white;
+}
+#content #bufferEnabled {
+  width: auto;
+  accent-color: var(--green);
+  vertical-align: middle;
+}
+#bufferPanel .partScale {
+  grid-template-columns: auto 1fr 54px;
+  margin: 0;
+  color: inherit;
+}
+#content #bufferGap {
+  min-width: 40px;
+  padding: 0;
+  accent-color: var(--green);
+}
+#bufferCount {
+  margin-right: auto;
+}
+#inspector {
+  max-height: 45dvh;
+  overflow: auto;
+}
+
+.dimSignal {
+  opacity: 0.25;
+}
+dialog:has(#railDesk) {
+  width: min(1120px, 96vw);
+  max-width: 96vw;
+}
+#railDesk {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 14px;
+}
+.railControls,
+.railStage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.railControls > label,
+.railEntry,
+.railHeading,
+.railFooter {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#content #railDesk input[type="number"] {
+  width: 88px;
+  padding: 5px;
+}
+#content #railDesk input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: var(--green);
+}
+#railDesk small,
+#railReport {
+  font-size: 12px;
+  line-height: 1.45;
+}
+#railList {
+  overflow: auto;
+  max-height: 30vh;
+  border-block: 1px solid var(--line);
+}
+.railEntry {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+.railEntry label {
+  flex: 1;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.railEntry button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+#railPreview {
+  width: 100%;
+  height: 54vh;
+  min-height: 0;
+  flex: none;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.railFooter {
+  grid-column: 1/-1;
+  justify-content: flex-end;
+}
+@media (max-width: 620px) {
+  #railDesk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #railPreview {
+    min-height: 260px;
+  }
+  #railList {
+    max-height: 18vh;
+  }
+}
+
+#content .railEntry label,
+#content .railStage label {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 4px;
+}
+#content .railHeading button,
+#content .railEntry button {
+  min-height: 26px;
+  padding: 3px 6px;
+  font-size: 13px;
+}
+#content .railHeading strong {
+  margin-right: auto;
+}
+#content .railControls > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#content .railStage .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#railPreview {
+  overflow: hidden;
+}
 </style>
   </head>
   <body>
@@ -1160,15 +1594,15 @@ body[data-theme="bookish"] {
       <button id="menu" title="Toggle library">☰</button>
       <div class="brand">
         <svg width="33" height="33" viewBox="0 0 34 34">
-          <rect width="34" height="34" rx="9" fill="#55e1bd" />
+          <rect width="34" height="34" rx="9" fill="#f34e29" />
           <path
             d="M4 19h6l4-11 6 18 4-11h6"
             fill="none"
-            stroke="#13242a"
+            stroke="#ffffff"
             stroke-width="2.7"
             stroke-linejoin="round"
           /></svg
-        >Flux <small class="version">2.0</small>
+        >Flux <small class="version">3.0</small>
       </div>
       <i></i><button id="project"><span></span><b data-icon="down"></b></button
       ><span id="saved" title="Saved in this browser"
@@ -1185,6 +1619,10 @@ body[data-theme="bookish"] {
     </header>
     <main>
       <aside>
+        <div id="workspaces" aria-label="Workspaces">
+          <button id="logicDesk">Logic</button
+          ><button id="buildDesk">Build</button>
+        </div>
         <nav>
           <button id="partsTab" class="active">
             <b data-icon="blocks"></b>Components</button
@@ -1201,6 +1639,7 @@ body[data-theme="bookish"] {
         <div id="themeSettings" role="group" aria-label="Theme">
           <span>Theme</span>
           <div class="segmented">
+            <button type="button" data-theme-choice="studio">Studio</button>
             <button
               type="button"
               data-theme-choice="classic"
@@ -1245,6 +1684,38 @@ body[data-theme="bookish"] {
               max="200"
               value="100" /><output for="labels"></output
           ></label>
+          <div class="wireScale">
+            <button
+              id="showWireLabels"
+              aria-pressed="false"
+              title="Toggle wire labels in this view"
+            >
+              Wire labels</button
+            ><input
+              id="wireLabelsSize"
+              aria-label="Wire label size"
+              type="range"
+              min="50"
+              max="200"
+              value="100"
+            /><output for="wireLabelsSize"></output>
+          </div>
+          <div class="wireScale">
+            <button
+              id="wireSpacing"
+              aria-pressed="false"
+              title="Separate overlapping wires and route around parts"
+            >
+              Wire spacing</button
+            ><input
+              id="wireGap"
+              type="range"
+              min="0"
+              max="60"
+              step="1"
+              aria-label="Wire clearance in drawing units"
+            /><output for="wireGap"></output>
+          </div>
           <label
             >Jumps<input
               type="range"
@@ -1261,6 +1732,18 @@ body[data-theme="bookish"] {
               max="200"
               value="100" /><output for="lines"></output
           ></label>
+          <button
+            id="signalRails"
+            title="Organise shared signals into editable rails"
+          >
+            Signal rails…
+          </button>
+          <button
+            id="bufferAll"
+            title="Preview a minimum gap between symbols and captions"
+          >
+            Space components…
+          </button>
         </div>
         <section id="library">
           <label class="search"
@@ -1281,7 +1764,7 @@ body[data-theme="bookish"] {
           <div id="wireupSection" hidden>
             <h3>Wire-up connections</h3>
             <p>Click a row to select its wire on the drawing.</p>
-            <button id="spaceRoutes">Space unrouted wires</button>
+
             <div id="wireList"></div>
           </div>
         </section>
@@ -1380,7 +1863,6 @@ const {
   colors,
   wireColor,
   wireNamePattern,
-  suggestedRoute,
 } = require("./routes");
 const { jumpAt, jumpRadius, sortJumps, previewWirePath } = require("./jumps");
 const { esc, path } = require("./svg");
@@ -1391,7 +1873,6 @@ const { aiPackage } = require("./ai-package");
 const { diagrams, connectivity } = require("./diagrams");
 const {
   componentPercent,
-  symbolScale,
   normalise,
   normaliseWire,
   normaliseJump,
@@ -1399,6 +1880,7 @@ const {
   wirePoints,
 } = require("./geometry");
 const { editEquation } = require("./math-editor");
+const { spacedWires } = require("./clearance");
 const { renderDrawing } = require("./renderer");
 const {
   styles,
@@ -1484,7 +1966,9 @@ let doc = parse(example),
 const historyStack = [],
   future = [];
 try {
-  const saved = JSON.parse(localStorage.fluxV2 || localStorage.flux);
+  const saved = JSON.parse(
+    localStorage.fluxV3 || localStorage.fluxV2 || localStorage.flux,
+  );
   doc = parse(saved.code);
   view = ["academic", "technical", "practical"].includes(saved.view)
     ? saved.view
@@ -1510,7 +1994,7 @@ let cableDraft = [],
   lockedDraft = false;
 const themeButtons = [...document.querySelectorAll("[data-theme-choice]")];
 function setTheme(theme) {
-  const active = theme === "bookish" ? "bookish" : "classic";
+  const active = ["bookish", "classic"].includes(theme) ? theme : "studio";
   document.body.dataset.theme = active;
   for (const button of themeButtons)
     button.setAttribute(
@@ -1518,13 +2002,13 @@ function setTheme(theme) {
       String(button.dataset.themeChoice === active),
     );
   try {
-    localStorage.fluxTheme = active;
+    localStorage.fluxThemeV3 = active;
   } catch {}
 }
 try {
-  setTheme(localStorage.fluxTheme);
+  setTheme(localStorage.fluxThemeV3);
 } catch {
-  setTheme("classic");
+  setTheme("studio");
 }
 for (const button of themeButtons)
   button.onclick = () => {
@@ -1577,7 +2061,8 @@ $("#parts").addEventListener(
   true,
 );
 const group = new Set();
-let reconnect = null,
+let hoverNet,
+  reconnect = null,
   selectedJump = null;
 const isWire = (id) => id?.startsWith("@");
 const chosen = (id) => selected === id || group.has(id);
@@ -1589,9 +2074,10 @@ function choose(ids, jump = null) {
   inspector();
   render();
 }
-function art(edit) {
+function art(edit, drawing = doc, railLayout) {
   return renderDrawing({
-    doc,
+    doc: drawing,
+    railLayout,
     tech: view !== "academic",
     practical: view === "practical",
     advanced: perpendicularWiring(),
@@ -1607,11 +2093,11 @@ function art(edit) {
     from,
   });
 }
-function bindScale(input, target, key) {
+function bindScale(input, target, key, styled) {
   let before;
   input.oninput = () => {
     before ??= serialize(doc);
-    target()[key] = input.valueAsNumber;
+    for (const obj of styled ?? [target()]) obj[key] = input.valueAsNumber;
     input.nextElementSibling.textContent = input.value + "%";
     render();
   };
@@ -1620,7 +2106,7 @@ function bindScale(input, target, key) {
     before = undefined;
   };
 }
-const scaleKeys = ["components", "labels", "jumps", "lines"];
+const scaleKeys = ["components", "labels", "wireLabelsSize", "jumps", "lines"];
 for (const key of scaleKeys) bindScale($("#" + key), () => doc, key);
 function commitSize(bake = () => normalise(doc)) {
   if (dirty) return notify("Apply or discard your code draft first");
@@ -1634,8 +2120,46 @@ $("#normalise").onclick = () => commitSize();
 $("#resetSize").onclick = () =>
   mutate(() => {
     for (const key of scaleKeys) doc[key] = 100;
+    delete doc.wireGap;
+  });
+let lastGap = 12;
+function bindGap(input, wire) {
+  let before;
+  input.oninput = () => {
+    before ??= serialize(doc);
+    const value = input.valueAsNumber;
+    if (wire) wire[11] = value;
+    else if (value) doc.wireGap = lastGap = value;
+    else delete doc.wireGap;
+    render();
+  };
+  input.onchange = () => {
+    change(before);
+    before = undefined;
+  };
+}
+bindGap($("#wireGap"));
+$("#wireSpacing").onclick = () =>
+  mutate(() => {
+    if (doc.wireGap) {
+      lastGap = doc.wireGap;
+      delete doc.wireGap;
+    } else doc.wireGap = lastGap;
   });
 function render() {
+  const gap = doc.wireGap || 0;
+  $("#wireGap").value = gap;
+  $("#wireGap").nextElementSibling.textContent = gap || "Off";
+  $("#wireSpacing").setAttribute("aria-pressed", String(!!gap));
+  if ($("#localGap") && isWire(selected)) {
+    const w = doc.wires[+selected.slice(1)];
+    if (w) {
+      const local = w[11] ?? gap;
+      $("#localGap").value = local;
+      $("#localGap").nextElementSibling.textContent = local || "Off";
+      $("#inheritGap").setAttribute("aria-pressed", String(w[11] == null));
+    }
+  }
   for (const key of scaleKeys) {
     const slider = $("#" + key);
     slider.value = doc[key];
@@ -1658,10 +2182,19 @@ function render() {
         ? "default"
         : "crosshair";
   canvas.innerHTML = art(true);
+  hoverNet = undefined;
   updateGhost();
   $("#wiringMode").value = perpendicularWiring() ? "perpendicular" : "simple";
   $("#roundedWires").hidden = view !== "practical";
   $("#roundedWires").setAttribute("aria-pressed", String(roundedWiring()));
+  $("#showWireLabels").setAttribute(
+    "aria-pressed",
+    String(
+      !!(view === "practical"
+        ? (doc.practicalLabels ?? doc.wireup)
+        : doc.wireLabels),
+    ),
+  );
   $("#wireLabelsToggle").hidden = view === "practical";
   $("#wireLabelsToggle").setAttribute("aria-pressed", String(!!doc.wireLabels));
   $("#wireupToggle").hidden = view !== "practical";
@@ -1688,6 +2221,13 @@ function render() {
             : selected
               ? "Arrow keys to nudge · Shift-click to add"
               : "Drag to select · Space to pan · W to wire";
+  if (
+    mode === "select" &&
+    isWire(selected) &&
+    doc.wires[+selected.slice(1)]?.[12]
+  )
+    $("#hint").textContent =
+      "Drag a rail or branch · Alt-click a branch for automatic placement";
   if (mode === "bend")
     $("#hint").textContent = isWire(selected)
       ? "Click to place · Shift aligns · Alt-click a handle to remove"
@@ -1750,7 +2290,7 @@ function change(before) {
     future.length = 0;
   }
   try {
-    localStorage.fluxV2 = JSON.stringify({ code, view });
+    localStorage.fluxV3 = JSON.stringify({ code, view });
   } catch {
     $("#saved").textContent = "Not saved";
   }
@@ -1817,17 +2357,27 @@ function duplicateGroup() {
   const ref = (s) => s.replace(/^[^.]+/, (id) => ids.get(id));
   const wires = doc.wires
     .filter((w) => internal(w, group))
-    .map(([a, b, route, jumps, stroke, strokeBase, color, name]) =>
-      trimWire([
-        ref(a),
-        ref(b),
-        route ? { ...route } : null,
-        jumps?.map((jump) => ({ ...jump })) ?? null,
-        stroke ?? null,
-        strokeBase ?? null,
-        color ?? null,
-        name ?? null,
-      ]),
+    .map(
+      ([a, b, route, jumps, stroke, strokeBase, color, name, ...labelStyle]) =>
+        trimWire([
+          ref(a),
+          ref(b),
+          route ? { ...route } : null,
+          jumps?.map((jump) => ({ ...jump })) ?? null,
+          stroke ?? null,
+          strokeBase ?? null,
+          color ?? null,
+          name ?? null,
+          ...labelStyle.slice(0, 4),
+          ...(labelStyle[4]
+            ? [
+                {
+                  ...labelStyle[4],
+                  at: labelStyle[4].at + (labelStyle[4].axis === "x" ? 60 : 80),
+                },
+              ]
+            : []),
+        ]),
     );
   mutate(() => {
     doc.parts.push(...copies);
@@ -1866,7 +2416,7 @@ function inspector(autoEdit = false) {
   let content;
   if (many) content = `<strong>${group.size} selected</strong>${duplicate}`;
   else if (p)
-    content = `<input id="label" placeholder="Label: R_1" aria-label="Label" value="${esc(p.label)}"><input id="value" placeholder="Value" aria-label="Value" value="${esc(p.value)}"><button id="mathButton" title="Greek letters, units and equations">Ω Math</button><label class="partScale">Size<input id="partSize" type="range" min="50" max="200" value="${p.size}"><output for="partSize">${p.size}%</output></label>${p.t === "TEXT" ? "" : thicknessSlider(p.stroke)}<button id="normalisePart" title="Make this item’s size and thickness the new 100%">Normalise</button><button title="Rotate (R)" id="rotate">${icon("rotate")}</button>${duplicate}`;
+    content = `<input id="label" placeholder="Label: R_1" aria-label="Label" value="${esc(p.label)}"><input id="value" placeholder="Value" aria-label="Value" value="${esc(p.value)}"><button id="mathButton" title="Greek letters, units and equations">Ω Math</button><label class="partScale">Size<input id="partSize" type="range" min="50" max="200" value="${p.size}"><output for="partSize">${p.size}%</output></label>${p.t === "TEXT" ? "" : thicknessSlider(p.stroke)}${canSpace(p) ? `<button id="bufferPart">Space components…</button>` : ""}<button id="normalisePart" title="Make this item’s size and thickness the new 100%">Normalise</button><button title="Rotate (R)" id="rotate">${icon("rotate")}</button>${duplicate}`;
   else if (selectedJump)
     content = `<label class="partScale">Jump size<input id="jumpSize" type="range" min="50" max="200" value="${selectedJump.size}"><output for="jumpSize">${selectedJump.size}%</output></label><button id="normaliseJump" title="Make this jump’s size the new 100%">Normalise</button><button id="removeJump">Remove jump</button><button id="backToWire">Wire options</button>`;
   else
@@ -1879,10 +2429,17 @@ function inspector(autoEdit = false) {
       )
       .join(
         "",
-      )}</select></label>${thicknessSlider(wire[4] ?? 100)}<button id="normaliseWire" title="Make this wire’s thickness the new 100%">Normalise</button><button id="flip">Flip bend</button><button id="resetRoute">Auto route</button>${wire[3]?.length ? '<button id="clearJumps">Clear manual jumps</button>' : ""}`;
+      )}</select></label><label>Label <select id="wireVisibility"><option value="">Follow global</option><option value="on">Show</option><option value="off">Hide</option></select></label><label class="partScale">Label size<input type="range" id="wireSize" min="50" max="200" value="${wire[8] ?? 100}"><output for="wireSize">${wire[8] ?? 100}%</output></label><label class="partScale">Wire spacing<input id="localGap" type="range" min="0" max="60" value="${wire[11] ?? doc.wireGap ?? 0}"><output for="localGap">${wire[11] ?? doc.wireGap ?? "Off"}</output></label><button id="inheritGap" title="Remove local spacing override">Use global gap</button>${thicknessSlider(wire[4] ?? 100)}<button id="normaliseWire" title="Make this wire’s label size and thickness the new 100%">Normalise</button><button id="flip">Flip bend</button><button id="resetRoute">Auto route</button>${wire[3]?.length ? '<button id="clearJumps">Clear manual jumps</button>' : ""}`;
   box.innerHTML = selectedJump
     ? content
     : content + `<button title="Delete" id="delete">${icon("delete")}</button>`;
+  if (!selectedJump && !isMark(p?.t)) {
+    const button = document.createElement("button");
+    button.textContent = wire?.[12] ? "Edit rail…" : "Signal rails…";
+    button.id = "editRails";
+    button.onclick = openRails;
+    box.prepend(button);
+  }
   if (selectedJump) {
     const w = doc.wires[+selected.slice(1)];
     const jump = selectedJump;
@@ -1926,6 +2483,7 @@ function inspector(autoEdit = false) {
         tech: view !== "academic",
       });
     $("#normalisePart").onclick = () => commitSize(() => normalise(doc, p));
+    if ($("#bufferPart")) $("#bufferPart").onclick = () => previewSpacing(p.id);
     bindScale($("#partSize"), () => p, "size");
     if ($("#lineThickness")) bindScale($("#lineThickness"), () => p, "stroke");
     for (const k of ["label", "value"])
@@ -1939,7 +2497,63 @@ function inspector(autoEdit = false) {
     $("#duplicate").onclick = () => place(p.t, p.x + 3, p.y + 4, p);
   } else {
     const w = wire;
-    bindScale($("#lineThickness"), () => w, 4);
+    if (w[12]) {
+      const ids = railMembers(+selected.slice(1)),
+        r = w[12];
+      box.insertAdjacentHTML(
+        "afterbegin",
+        `<strong>${r.axis.toUpperCase()} ${r.at} · ${ids.length} wires</strong><button id="lockRail">${r.locked ? "Unlock" : "Lock"}</button><button id="detachRail">Detach wire</button><button id="releaseRail">Remove rail</button>`,
+      );
+      $("#lockRail").onclick = () => {
+        mutate(() => {
+          for (const i of ids)
+            doc.wires[i][12] = { ...doc.wires[i][12], locked: !r.locked };
+        });
+        inspector();
+      };
+      const detach = (which) => {
+        mutate(() => {
+          for (const i of which) {
+            doc.wires[i].splice(12);
+            trimWire(doc.wires[i]);
+          }
+        });
+        inspector();
+      };
+      $("#detachRail").onclick = () => detach([+selected.slice(1)]);
+      $("#releaseRail").onclick = () => detach(ids);
+      for (const id of [
+        "flip",
+        "resetRoute",
+        "inheritGap",
+        "editRails",
+        "detachRail",
+        "releaseRail",
+      ])
+        $("#" + id).disabled =
+          id === "flip" ||
+          id === "resetRoute" ||
+          id === "inheritGap" ||
+          r.locked;
+      $("#localGap").disabled = true;
+    }
+    const styled = w[12]
+      ? railMembers(+selected.slice(1)).map((i) => doc.wires[i])
+      : [w];
+    bindScale($("#lineThickness"), () => w, 4, styled);
+    bindGap($("#localGap"), w);
+    $("#inheritGap").onclick = () =>
+      mutate(() => {
+        w[11] = null;
+        trimWire(w);
+      });
+    bindScale($("#wireSize"), () => w, 8, styled);
+    $("#wireVisibility").value = w[9] ?? "";
+    $("#wireVisibility").onchange = (e) =>
+      mutate(() => {
+        for (const v of styled) v[9] = e.target.value || null;
+        trimWire(w);
+      });
     $("#normaliseWire").onclick = () => commitSize(() => normaliseWire(w));
     const name = $("#wireName");
     name.onchange = () => {
@@ -1950,14 +2564,14 @@ function inspector(autoEdit = false) {
       }
       name.value = value;
       mutate(() => {
-        w[7] = value || null;
+        for (const v of styled) v[7] = value || null;
         trimWire(w);
       });
     };
     if ($("#wireColor"))
       $("#wireColor").onchange = (e) =>
         mutate(() => {
-          w[6] = e.target.value || null;
+          for (const v of styled) v[6] = e.target.value || null;
           trimWire(w);
         });
     $("#flip").onclick = () =>
@@ -1997,6 +2611,8 @@ function inspector(autoEdit = false) {
         doc.wires = doc.wires.filter(
           (w) => !w.slice(0, 2).some((a) => chosen(a.split(".")[0])),
         );
+        if (doc.reserved)
+          doc.reserved = doc.reserved.filter((r) => !chosen(r.split(".")[0]));
         doc.parts = doc.parts.filter((v) => !chosen(v.id));
       } else doc.wires.splice(+selected.slice(1), 1);
       group.clear();
@@ -2098,7 +2714,16 @@ function pointerWorld(e) {
     canvas.getScreenCTM().inverse(),
   );
 }
+function visibleWire(w) {
+  return spacedWires(doc)[doc.wires.indexOf(w)] ?? w;
+}
+function manualRoute(w, route) {
+  if (doc.wireGap || w[11]) w[11] = 0;
+  w[2] = route;
+  trimWire(w);
+}
 function pathFor(wire) {
+  wire = visibleWire(wire);
   return wirePoints(
     wire,
     new Map(
@@ -2113,6 +2738,7 @@ function placeJump(e, id) {
   const candidates = isWire(id) ? [+id.slice(1)] : doc.wires.map((_, i) => i);
   let best;
   for (const i of candidates) {
+    if (doc.wires[i][12]) continue;
     const hit = jumpAt(
       pathFor(doc.wires[i]),
       p,
@@ -2153,6 +2779,7 @@ function splitWire(index, x, y, seg) {
         .flatMap((p) => terminals(p, componentPercent(doc)))
         .map((pt) => [pt.ref, pt]),
     );
+  if (visibleWire(w) !== w) return notify("Use Bend to edit a spaced route");
   const line = wirePoints(w, pts),
     u = line[seg],
     v = line[seg + 1];
@@ -2238,6 +2865,7 @@ function splitWire(index, x, y, seg) {
         if (w[5] != null) side[5] = w[5];
       }
     for (const side of [left, right]) {
+      for (let k = 8; k < w.length; k++) side[k] = w[k];
       if (w[6]) side[6] = w[6];
       if (w[7]) {
         side[6] ??= null;
@@ -2284,6 +2912,8 @@ function updateGhost() {
   ghost.setAttribute("d", previewWirePath(line, roundedWiring() ? 10 : 0));
 }
 function connect(pin, e) {
+  if (pin && doc.reserved?.includes(pin))
+    return notify("Reserved hole · release it in Build");
   if (!pin) {
     if (
       from &&
@@ -2418,9 +3048,12 @@ canvas.onpointerdown = (e) => {
       k = Number(e.target.dataset.bend);
     if (e.altKey) {
       mutate(() => {
-        const points = wire[2].points.filter((_, i) => i !== k);
-        wire[2] =
-          points.length || wire[2].cable ? { ...wire[2], points } : null;
+        const route = visibleWire(wire)[2];
+        const points = route.points.filter((_, i) => i !== k);
+        manualRoute(
+          wire,
+          points.length || route.cable ? { ...route, points } : null,
+        );
         trimWire(wire);
       });
       return;
@@ -2429,7 +3062,9 @@ canvas.onpointerdown = (e) => {
     drag = {
       bend: k,
       wire,
-      initial: wire[2],
+      initial: visibleWire(wire)[2],
+      original: wire[2],
+      originalGap: wire[11],
       before: serialize(doc),
       x: e.clientX,
       y: e.clientY,
@@ -2440,6 +3075,7 @@ canvas.onpointerdown = (e) => {
     const target = isWire(id) ? id : isWire(selected) ? selected : null;
     if (!target) return notify("Click a wire to add a bend");
     const wire = doc.wires[+target.slice(1)];
+    if (wire[12]) return notify("Detach the wire before adding bends");
     const points = bendAt(
       pathFor(wire),
       pointerWorld(e),
@@ -2447,17 +3083,45 @@ canvas.onpointerdown = (e) => {
       e.shiftKey,
     );
     if (points)
-      mutate(
-        () =>
-          (wire[2] = {
-            points,
-            cable: !e.shiftKey && (wire[2]?.cable ?? freeWire()),
-          }),
+      mutate(() =>
+        manualRoute(wire, {
+          points,
+          cable: !e.shiftKey && (wire[2]?.cable ?? freeWire()),
+        }),
       );
     choose([target]);
     return;
   }
   const d = { x: e.clientX, y: e.clientY, cx, cy, pan, before: serialize(doc) };
+  if (!pan && isWire(id) && doc.wires[+id.slice(1)][12]) {
+    const i = +id.slice(1),
+      r = doc.wires[i][12],
+      trunk = e.target.closest("[data-trunk]");
+    const branch = e.target.closest("[data-branch]")?.dataset;
+    choose([id]);
+    if (branch && !r.locked) {
+      const rail = railMembers(i);
+      if (e.altKey) {
+        mutate(() => setTap(rail, branch.branch, null));
+        return;
+      }
+      canvas.setPointerCapture(e.pointerId);
+      drag = {
+        ...d,
+        rail,
+        axis: r.axis === "x" ? "y" : "x",
+        at: +branch.tap,
+        originalTap:
+          r.taps?.[doc.wires[i][0] === branch.branch ? 0 : 1] ?? null,
+        ref: branch.branch,
+      };
+    }
+    if (trunk && !r.locked) {
+      canvas.setPointerCapture(e.pointerId);
+      drag = { ...d, rail: railMembers(i), axis: r.axis, at: r.at };
+    }
+    return;
+  }
   if (!pan && isWire(id)) {
     const now = performance.now(),
       index = +id.slice(1);
@@ -2475,7 +3139,9 @@ canvas.onpointerdown = (e) => {
     choose([id]);
     d.wire = doc.wires[index];
     d.axis = e.target.dataset.axis;
-    d.initial = d.wire[2];
+    d.original = d.wire[2];
+    d.originalGap = d.wire[11];
+    d.initial = visibleWire(d.wire)[2];
     if (perpendicularWiring() || roundedWiring() || d.initial?.points) {
       d.line = pathFor(d.wire);
       d.segment = Number(e.target.dataset.seg);
@@ -2502,7 +3168,7 @@ canvas.onpointerdown = (e) => {
           waypoint({ x: u.x + t * vx, y: u.y + t * vy }),
         );
         if (t <= 0 || t >= 1) return;
-        mutate(() => (d.wire[2] = { points, cable: false }));
+        mutate(() => manualRoute(d.wire, { points, cable: false }));
         return;
       }
     }
@@ -2539,6 +3205,19 @@ canvas.onpointermove = (e) => {
   if (!drag) return;
   const dx = (e.clientX - drag.x) / scale,
     dy = (e.clientY - drag.y) / scale;
+  if (drag.rail) {
+    const at = Math.round(drag.at + (drag.axis === "x" ? dx : dy));
+    const shifted = Math.abs(at - drag.at) * scale > 1;
+    if (Math.abs(at) <= 40000 && (shifted || drag.moved)) {
+      drag.moved = shifted;
+      if (drag.ref)
+        setTap(drag.rail, drag.ref, shifted ? at : drag.originalTap);
+      else
+        for (const i of drag.rail) doc.wires[i][12].at = shifted ? at : drag.at;
+      render();
+    }
+    return;
+  }
   if (drag.jump) {
     if (Math.hypot(dx, dy) * scale > 3 || drag.moved) {
       drag.moved = true;
@@ -2599,8 +3278,14 @@ canvas.onpointermove = (e) => {
               i === drag.bend ? waypoint({ x: p.x + sx, y: p.y + sy }) : p,
             )
           : offsetSegment(drag.line, drag.segment, sx, sy, cable);
-      drag.wire[2] = points.length || cable ? { points, cable } : drag.initial;
-    } else drag.wire[2] = drag.initial;
+      manualRoute(
+        drag.wire,
+        points.length || cable ? { points, cable } : drag.initial,
+      );
+    } else {
+      drag.wire[2] = drag.original ?? null;
+      drag.wire[11] = drag.originalGap ?? null;
+    }
     trimWire(drag.wire);
   } else if (drag.wire && drag.axis) {
     const axis = drag.axis,
@@ -2608,10 +3293,10 @@ canvas.onpointermove = (e) => {
     if (delta) {
       lastWire = null;
       const [x, y] = point(e);
-      drag.wire[2] = { axis, at: axis === "x" ? x : y };
-    } else if (drag.initial) drag.wire[2] = drag.initial;
-    else {
-      drag.wire[2] = null;
+      manualRoute(drag.wire, { axis, at: axis === "x" ? x : y });
+    } else {
+      drag.wire[2] = drag.original ?? null;
+      drag.wire[11] = drag.originalGap ?? null;
       trimWire(drag.wire);
     }
   } else drag.move?.(Math.round(dx / 20), Math.round(dy / 20));
@@ -2631,7 +3316,7 @@ canvas.onpointerup = () => {
     if (mode !== "select") setTool("select");
     choose(["@" + d.index], d.jump);
   }
-  if (d.box) inspector();
+  if (d.box || d.rail) inspector();
   change(d.before);
 };
 canvas.onpointercancel = () => {
@@ -2674,6 +3359,12 @@ $("#roundedWires").onclick = () => {
     else doc.roundedWires = true;
   });
 };
+$("#showWireLabels").onclick = () => {
+  if (view !== "practical") return $("#wireLabelsToggle").click();
+  mutate(() => {
+    doc.practicalLabels = !(doc.practicalLabels ?? doc.wireup);
+  });
+};
 $("#wireLabelsToggle").onclick = () =>
   mutate(() => {
     if (doc.wireLabels) delete doc.wireLabels;
@@ -2707,56 +3398,155 @@ $("#wireList").onclick = (e) => {
     $("aside").classList.add("open");
   }
 };
-$("#spaceRoutes").onclick = () => {
-  const map = pinMap();
-  const bodies = doc.parts
-    .filter(
-      (p) =>
-        !isMark(p.t) &&
-        !details(p.t).underlay &&
-        !["NODE", "TEXT"].includes(p.t),
-    )
-    .map((p) => {
-      const [x, y, w, h] = details(p.t).bounds,
-        angle = p.rot / 90,
-        factor = symbolScale(p, componentPercent(doc));
-      const corners = [
-        [x, y],
-        [x + w, y],
-        [x, y + h],
-        [x + w, y + h],
-      ].map(([u, v]) => {
-        for (let i = 0; i < angle; i++) [u, v] = [-v, u];
-        return [p.x * 20 + u * factor, p.y * 20 + v * factor];
-      });
-      const xs = corners.map((p) => p[0]),
-        ys = corners.map((p) => p[1]);
-      return {
-        id: p.id,
-        x1: Math.min(...xs) - 12,
-        x2: Math.max(...xs) + 12,
-        y1: Math.min(...ys) - 12,
-        y2: Math.max(...ys) + 12,
-      };
-    });
-  mutate(() =>
-    doc.wires.forEach((w, i) => {
-      if (!w[2])
-        w[2] = {
-          points: suggestedRoute(
-            map.get(w[0]),
-            map.get(w[1]),
-            i,
-            bodies.filter(
-              (r) => !w.slice(0, 2).some((ref) => ref.split(".")[0] === r.id),
-            ),
-          ),
-          cable: false,
-        };
-    }),
+function canSpace(p) {
+  return !isMark(p.t) && p.t !== "NODE" && !details(p.t).underlay;
+}
+function setTap(ids, ref, at) {
+  for (const i of ids) {
+    const wire = doc.wires[i],
+      end = wire.slice(0, 2).indexOf(ref);
+    if (end < 0) continue;
+    const r = wire[12];
+    r.taps = [...(r.taps ?? [null, null])];
+    r.taps[end] = at;
+    if (r.taps.every((x) => x == null)) delete r.taps;
+  }
+}
+function railMembers(i) {
+  return (
+    require("./rails")
+      .groups(doc)
+      .find((ids) => ids.includes(i)) ?? [i]
   );
-  notify("Spaced unrouted wires · Drag to refine");
-};
+}
+function openRails() {
+  if (dirty) return notify("Apply or discard your Code draft first");
+  require("./rail-editor").previewRails({
+    doc,
+    map: pinMap(),
+    selection: group,
+    $,
+    modal,
+    dialog,
+    art,
+    commit: (wires) => {
+      mutate(() => {
+        doc.wires = wires;
+      });
+      setTool("select");
+    },
+  });
+}
+$("#signalRails").onclick = openRails;
+
+function traceHover(e) {
+  const net =
+    mode === "select" &&
+    !drag &&
+    !isWire(selected) &&
+    e?.target.closest("[data-net]")?.dataset.net;
+  if (hoverNet === net) return;
+  hoverNet = net;
+  for (const el of canvas.querySelectorAll("[data-net]"))
+    el.classList.toggle("dimSignal", !!net && el.dataset.net !== net);
+}
+canvas.addEventListener("pointermove", traceHover);
+canvas.addEventListener("pointerleave", () => traceHover(null));
+$("#bufferAll").onclick = () => previewSpacing();
+function previewSpacing(only) {
+  if (dirty) return notify("Apply or discard your code draft first");
+  const parts = doc.parts.filter(canSpace);
+  if (parts.length < 2)
+    return notify("Add two symbols or text labels to space them");
+  const elements = new Map(
+    [...canvas.querySelectorAll("[data-id]")].map((el) => [el.dataset.id, el]),
+  );
+  const boxes = parts.map(({ id, x, y }) => {
+    const b = elements.get(id).getBBox();
+    return {
+      id,
+      x,
+      y,
+      left: b.x,
+      top: b.y,
+      right: b.x + b.width,
+      bottom: b.y + b.height,
+    };
+  });
+  const map = pinMap();
+  const lanes = doc.wires.flatMap((w) => {
+    const pts = wirePoints(visibleWire(w), map),
+      ends = w.slice(0, 2).map((ref) => ref.split(".")[0]);
+    return pts.slice(1).flatMap((b, i) => {
+      const a = pts[i];
+      if (a.x !== b.x && a.y !== b.y) return [];
+      return [
+        {
+          ends,
+          padding: 4,
+          left: Math.min(a.x, b.x),
+          right: Math.max(a.x, b.x),
+          top: Math.min(a.y, b.y),
+          bottom: Math.max(a.y, b.y),
+        },
+      ];
+    });
+  });
+  modal(
+    only ? "Space components · " + only : "Space components · drawing",
+    `<div id="bufferPanel">
+  <svg id="bufferPreview" aria-label="Spacing preview"></svg>
+  <label><input id="bufferEnabled" type="checkbox" checked> Preview spacing</label>
+  <label class="partScale">Minimum gap<input id="bufferGap" type="range" min="0" max="12" value="1"><output for="bufferGap"></output></label>
+  <small>${only ? "Only the selected item moves." : "Spaces symbols and text, including their captions."} Boards, junctions, annotations and manual bends stay fixed. Check wire paths before applying.</small>
+  <div class="row"><span id="bufferCount" role="status"></span><button id="cancelBuffer">Cancel</button><button class="primary" id="applyBuffer">Apply</button></div></div>`,
+  );
+  const svg = $("#bufferPreview"),
+    gap = $("#bufferGap"),
+    enabled = $("#bufferEnabled"),
+    apply = $("#applyBuffer");
+  let moves;
+  function update() {
+    gap.disabled = !enabled.checked;
+    gap.nextElementSibling.textContent =
+      gap.value + (gap.value === "1" ? " cell" : " cells");
+    try {
+      moves = enabled.checked
+        ? require("./spacing").spacedPositions(boxes, +gap.value, only, lanes)
+        : new Map();
+      const preview = {
+        ...doc,
+        parts: doc.parts.map((p) =>
+          moves.has(p.id) ? { ...p, ...moves.get(p.id) } : p,
+        ),
+      };
+      svg.innerHTML = art(false, preview);
+      const b = svg.getBBox();
+      svg.setAttribute(
+        "viewBox",
+        `${b.x - 30} ${b.y - 30} ${b.width + 60} ${b.height + 60}`,
+      );
+      $("#bufferCount").textContent = enabled.checked
+        ? `${moves.size} to move`
+        : "Original";
+      apply.disabled = !moves.size;
+    } catch (e) {
+      apply.disabled = true;
+      $("#bufferCount").textContent = e.message;
+    }
+  }
+  gap.oninput = enabled.onchange = update;
+  $("#cancelBuffer").onclick = () => dialog.close();
+  apply.onclick = () => {
+    mutate(() => {
+      for (const p of parts)
+        if (moves.has(p.id)) Object.assign(p, moves.get(p.id));
+    });
+    dialog.close();
+    fit();
+  };
+  update();
+}
 function tab(panel) {
   for (const [id, button] of [
     ["library", "partsTab"],
@@ -2808,8 +3598,14 @@ $("#apply").onclick = () => {
     ];
     if (blocks.length > 1) throw Error("Paste just one circuit block");
     const next = parse(blocks[0]?.[1] ?? source.value);
-    if (!next.parts.length)
+    if (!next.parts.length && !next.equations?.length)
       throw Error("Paste a circuit with at least one component");
+    if (next.equations)
+      require("./logic").compile(
+        next.equations.join("\n"),
+        next.synthesis,
+        next.inventory?.LS11 !== 0,
+      );
     dirty = false;
     mutate(() => (doc = next));
     $("#error").textContent = "";
@@ -2824,6 +3620,7 @@ function modal(title, html) {
   $("h2").textContent = title;
   $("#content").innerHTML = html;
   dialog.showModal();
+  dialog.scrollTop = 0;
 }
 async function copy(text) {
   try {
@@ -2905,7 +3702,7 @@ $("#syntax").onclick = () =>
 $("#help").onclick = () =>
   modal(
     "Drawing in Flux",
-    `<strong>Wiring</strong> · Simple retains the original two-click orthogonal wire. Use Bend (E) to click a wire and add a handle, or select a wire and click anywhere to route it through that point. Drag handles or Alt-click to remove them. Perpendicular lets you place right-angle waypoints while drawing a new wire. Hold Shift to align a bend or lock a Rounded jumper to right angles.<hr><strong>Practical view</strong> · Toggle Rounded for soft corners and click-to-route jumpers. Toggle Wire-up for numbered wires and a pin-to-pin list in Diagrams. Space unrouted wires suggests lanes without changing custom routes. Components and Diagrams stay available in every view. Use Code → Go crazy for a searchable pin directory and JSON exports.<hr><strong>Annotations</strong> · B dotted box, O dotted oval, K highlight, N sticky note. Drag to draw; click an edge to select, then drag a corner to resize. Use the colour swatch or type a caption. Notes support multiple lines. Click outside to finish. Annotations export with the drawing.<hr>Drag a component onto the grid or click it, then click to place. Hold Shift to repeat. Select a symbol to edit its label and value. Click Ω Math to insert symbols and preview equations in a label or value. Use R_1, V_{out}, I_{rms}^2, \\frac{V}{R}, \\sqrt{2}, \\alpha or Ω. Braces group longer expressions. This is typesetting, not a calculator. Press T, click an empty spot and type to place a free text note. Press Enter to finish. Label a wire by selecting a junction and typing its name.<hr>Drawing scale changes components, labels, jumps and line thickness independently, including exports. Select a symbol or wire for its own Line thickness slider. Select a symbol to adjust its Size relative to the global setting. Select a text note to resize just that note. Normalise makes the current sizes the new 100% without moving anything. Use it in an item’s inspector to normalise only that item, or under Drawing scale to normalise all sizes and thicknesses. Zoom is never saved. Press F to fit.<hr>Connect A in series and V in parallel. On the round wattmeter (WM), left/right carry current; top/bottom sense voltage. On the coil wattmeter (WMC), the upper winding goes in series and the lower winding goes across the load. Each winding is numbered left to right: upper .1/.2, lower .3/.4.<hr>Press W, then click two highlighted pins. Double-click a wire in Select mode to branch from it, then click a pin. Drag a wire sideways to change its route, or select it and click an endpoint circle, then its replacement pin. Auto route clears the offset. In code, wire A B @y=4 routes along row 4; @x=3 uses column 3.<hr>Drag on empty space to select components. Shift-click to toggle, Cmd/Ctrl+A to select all, arrows to nudge. Hold Space to pan. Crossings alone do not connect. Drag Jump onto a wire (or press U and click). Select the wire, then click a jump handle to resize it or drag a manual handle to move it. Clicking an automatic handle makes it manual. The underpassing wire stays continuous. Auto jump bridges eligible crossings, never junctions.<pre>/   Search     V   Select\nH   Pan        F   Fit drawing\nR   Rotate     D   Duplicate\nT   Label      J   Junction\nG   Grid       Esc Cancel</pre>In Code, copy AI instructions, paste into a chat with your request, then paste the response back and apply. Review connections before use. This is a drawing tool, not a simulator.`,
+    `<strong>Logic</strong> · Choose a starter or enter equations, tick available ICs and set quantities. Analyse, then add editable gates or ICs. Stock only limits IC generation. <hr><strong>Build</strong> · Open wire-up for any drawing. Add a board and click sockets to reserve or release them, or select a part pin first. DIP planning adds pin-to-hole wires. Check the physical board and datasheets before assembly.<hr><strong>Wiring</strong> · Use Drawing scale → Signal rails to preview shared conductors. Drag a rail or branch, Alt-click a branch to reset its tap, or detach to restore its original path. Hover or select a wire to trace the entire signal.<br>Simple retains the original two-click orthogonal wire. Use Bend (E) to click a wire and add a handle, or select a wire and click anywhere to route it through that point. Drag handles or Alt-click to remove them. Perpendicular lets you place right-angle waypoints while drawing a new wire. Hold Shift to align a bend or lock a Rounded jumper to right angles.<hr><strong>Practical view</strong> · Toggle Rounded for soft corners and click-to-route jumpers. Toggle Wire-up for numbered wires and a pin-to-pin list in Diagrams. Drawing scale → Wire spacing separates parallel runs and routes around parts. Toggle off to restore original paths. Select a wire for its own gap; dragging a bend or segment locks its path until Use global gap. Components and Diagrams stay available in every view. Use Code → Go crazy for a searchable pin directory and JSON exports.<hr><strong>Annotations</strong> · B dotted box, O dotted oval, K highlight, N sticky note. Drag to draw; click an edge to select, then drag a corner to resize. Use the colour swatch or type a caption. Notes support multiple lines. Click outside to finish. Annotations export with the drawing.<hr>Drag a component onto the grid or click it, then click to place. Hold Shift to repeat. Select a symbol to edit its label and value. Click Ω Math to insert symbols and preview equations in a label or value. Use R_1, V_{out}, I_{rms}^2, \\frac{V}{R}, \\sqrt{2}, \\alpha or Ω. Braces group longer expressions. This is typesetting, not a calculator. Press T, click an empty spot and type to place a free text note. Press Enter to finish. Label a wire by selecting a junction and typing its name.<hr>Drawing scale → Space components previews a minimum gap in grid cells. Select a part first and use its own Buffer spacing to move only that item. Apply commits coordinates; Undo restores them. Click Wire labels under Drawing scale to toggle them, or drag its slider to resize them separately from part labels. Select a wire for Follow global, Show or Hide and local label size. Normalise includes wire labels. Select a symbol or wire for its own Line thickness slider. Select a symbol to adjust its Size relative to the global setting. Select a text note to resize just that note. Normalise makes the current sizes the new 100% without moving anything. Use it in an item’s inspector to normalise only that item, or under Drawing scale to normalise all sizes and thicknesses. Zoom is never saved. Press F to fit.<hr>Connect A in series and V in parallel. On the round wattmeter (WM), left/right carry current; top/bottom sense voltage. On the coil wattmeter (WMC), the upper winding goes in series and the lower winding goes across the load. Each winding is numbered left to right: upper .1/.2, lower .3/.4.<hr>Press W, then click two highlighted pins. Double-click a wire in Select mode to branch from it, then click a pin. Drag a wire sideways to change its route, or select it and click an endpoint circle, then its replacement pin. Auto route clears the offset. In code, wire A B @y=4 routes along row 4; @x=3 uses column 3.<hr>Drag on empty space to select components. Shift-click to toggle, Cmd/Ctrl+A to select all, arrows to nudge. Hold Space to pan. Crossings alone do not connect. Drag Jump onto a wire (or press U and click). Select the wire, then click a jump handle to resize it or drag a manual handle to move it. Clicking an automatic handle makes it manual. The underpassing wire stays continuous. Auto jump bridges eligible crossings, never junctions.<pre>/   Search     V   Select\nH   Pan        F   Fit drawing\nR   Rotate     D   Duplicate\nT   Label      J   Junction\nG   Grid       Esc Cancel</pre>In Code, copy AI instructions, paste into a chat with your request, then paste the response back and apply. Review connections before use. Logic tests equations, not the physical circuit.`,
   );
 $("#project").onclick = () => {
   modal(
@@ -2932,6 +3729,32 @@ require("./export").installExport({
   bounds,
   art,
   getDocument: () => doc,
+});
+require("./workspaces").install({
+  $,
+  modal,
+  dialog,
+  read: () => doc,
+  apply: (next, style) => {
+    if (dirty) throw Error("Apply your Code draft first");
+    const checked = parse(serialize(next));
+    if (style) view = style;
+    mutate(() => {
+      doc = checked;
+    });
+    setTool("select");
+    library();
+    fit();
+  },
+  highlight: (i) => {
+    dialog.close();
+    view = "practical";
+    setTool("select");
+    choose(["@" + i]);
+    library();
+    change();
+    fit();
+  },
 });
 document.onkeydown = (e) => {
   if (dialog.open) return;
@@ -3264,9 +4087,9 @@ function jumpAt(points, p, radius = jumpRadius()) {
   }
   return best;
 }
-function layoutJumps(wires, pinMap, auto, global = 100, base = 8) {
-  const plans = wires.map((w) => {
-    const points = wirePoints(w, pinMap),
+function layoutJumps(wires, pinMap, auto, global = 100, base = 8, paths = []) {
+  const plans = wires.map((w, i) => {
+    const points = paths[i] ?? wirePoints(w, pinMap),
       track = segments(points);
     return {
       ...track,
@@ -3409,6 +4232,7 @@ function normalise(d, only = null) {
     : [
         [d, "span", "components", 80],
         [d, "font", "labels", 27],
+        [d, "wireFont", "wireLabelsSize", 11],
         [d, "jumpBase", "jumps", 8],
         [d, "lineBase", "lines", 1],
       ];
@@ -3417,13 +4241,16 @@ function normalise(d, only = null) {
   }
   if (!only)
     for (const wire of d.wires) {
-      entries.push([wire, 5, 4, 1]);
+      entries.push([wire, 5, 4, 1], [wire, 10, 8, 1]);
       for (const jump of wire[3] ?? []) entries.push([jump, "base", "size", 1]);
     }
   return rebase(entries);
 }
 function normaliseWire(wire) {
-  return rebase([[wire, 5, 4, 1]]);
+  return rebase([
+    [wire, 5, 4, 1],
+    [wire, 10, 8, 1],
+  ]);
 }
 function normaliseJump(jump) {
   return rebase([[jump, "base", "size", 1]]);
@@ -4481,6 +5308,56 @@ const quadGates = [
   "VCC",
 ];
 function installHardware(register) {
+  const { specs, captions } = require("./packages");
+  for (const [type, [op]] of Object.entries(specs))
+    register(
+      dip(
+        type,
+        `74${type}${type === "LS112" ? "A" : ""} · ${op} logic`,
+        captions(type),
+        "Logic · TTL",
+        "74LS DIP logic",
+      ),
+    );
+  register({
+    type: "AND3",
+    name: "Three-input AND",
+    group: "Logic gates",
+    pins: { a: [-40, -16], b: [-40, 0], c: [-40, 16], y: [40, 0] },
+    draw: (tech) =>
+      path(
+        "M-40 -16H-24M-40 0H-24M-40 16H-24M24 0H40" +
+          (tech ? "M-24 -24H24V24H-24Z" : "M-24 -24H0a24 24 0 0 1 0 48H-24Z"),
+      ) + (tech ? text("&", 0, 5, 16) : ""),
+  });
+  register({
+    type: "JKFF",
+    name: "JK flip-flop · falling edge",
+    group: "Logic gates",
+    pins: {
+      j: [-50, -24],
+      k: [-50, 24],
+      clk: [-50, 0],
+      pre: [0, -60],
+      clr: [0, 60],
+      q: [50, -24],
+    },
+    bounds: [-52, -62, 104, 124],
+    draw: () =>
+      rect(-34, -42, 68, 84, "white", "currentColor", 0) +
+      path(
+        "M-50 -24H-34M-50 24H-34M-50 0H-42M-34 -6L-25 0L-34 6M0 -60V-50M0 50V60M34 -24H50",
+      ) +
+      circle(-38, 0, 4) +
+      circle(0, -46, 4) +
+      circle(0, 46, 4) +
+      text("J", -23, -20, 12) +
+      text("K", -23, 28, 12) +
+      text("Q", 23, -20, 12) +
+      text("PRE", 0, -30) +
+      text("CLR", 0, 38),
+  });
+
   const logic = "ICs · digital";
   const analog = "ICs · analog & power";
   for (const [type, name, pins, group, aliases] of [
@@ -4904,6 +5781,149 @@ function installHardware(register) {
 module.exports = { installHardware };
 
 },
+"./packages":function(module,require){
+// Each unit lists input pins followed by its output. JK: J,K,CLK,PRE,CLR,Qbar,Q.
+const quad = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [9, 10, 8],
+  [12, 13, 11],
+];
+const specs = {
+  LS08: ["AND", quad],
+  LS11: [
+    "AND3",
+    [
+      [1, 2, 13, 12],
+      [3, 4, 5, 6],
+      [9, 10, 11, 8],
+    ],
+  ],
+  LS32: ["OR", quad],
+  LS04: [
+    "INV",
+    [
+      [1, 2],
+      [3, 4],
+      [5, 6],
+      [9, 8],
+      [11, 10],
+      [13, 12],
+    ],
+  ],
+  LS86: ["XOR", quad],
+  LS00: ["NAND", quad],
+  LS02: [
+    "NOR",
+    [
+      [2, 3, 1],
+      [5, 6, 4],
+      [8, 9, 10],
+      [11, 12, 13],
+    ],
+  ],
+  LS112: [
+    "JK",
+    [
+      [3, 2, 1, 4, 15, 6, 5],
+      [11, 12, 13, 10, 14, 7, 9],
+    ],
+  ],
+};
+const stock = {
+  LS08: 4,
+  LS11: 4,
+  LS32: 6,
+  LS04: 2,
+  LS86: 2,
+  LS00: 4,
+  LS02: 4,
+  LS112: 4,
+};
+function captions(type) {
+  const [op, units] = specs[type],
+    jk = op === "JK",
+    labels = Array(jk ? 16 : 14);
+  labels[labels.length - 1] = "VCC";
+  labels[labels.length / 2 - 1] = "GND";
+  units.forEach((unit, i) =>
+    unit.forEach(
+      (pin, j) =>
+        (labels[pin - 1] =
+          i +
+          1 +
+          (jk
+            ? ["J", "K", "CLK", "PRE", "CLR", "/Q", "Q"][j]
+            : j === unit.length - 1
+              ? "Y"
+              : "ABC"[j])),
+    ),
+  );
+  return labels;
+}
+function allocate(model, available) {
+  const chips = [],
+    assignments = [];
+  for (const gate of [
+    ...model.gates,
+    ...model.state.map((out) => ({
+      type: "JK",
+      out,
+      args: [
+        model.values.get("J" + out),
+        model.values.get("K" + out),
+        "CLK",
+        "1",
+        "RESET_N",
+      ],
+    })),
+  ]) {
+    const type = Object.keys(specs).find((t) => specs[t][0] === gate.type);
+    if (!type)
+      throw Error(
+        "No package for " + gate.type + "; try NAND-only or NOR-only",
+      );
+    const units = specs[type][1];
+    let chip = chips.find((c) => c.type === type && c.used < units.length);
+    if (!chip) {
+      const count = chips.filter((c) => c.type === type).length + 1;
+      if (!(count <= available[type]))
+        throw Error(
+          `Need at least ${count} × 74${type} for ${gate.type}. Change stock or synthesis.`,
+        );
+      chip = { type, id: "U" + (chips.length + 1), used: 0, pins: {}, nc: [] };
+      chips.push(chip);
+    }
+    const unit = units[chip.used++];
+    gate.args.forEach((net, i) => (chip.pins[unit[i]] = net));
+    chip.pins[unit.at(-1)] = gate.out;
+    if (type === "LS112") chip.nc.push(unit[5]);
+    assignments.push({
+      gate,
+      chip: chip.id,
+      unit: String.fromCharCode(64 + chip.used),
+      pins: unit,
+    });
+  }
+  for (const c of chips) {
+    const n = captions(c.type).length;
+    c.pins[n] = "1";
+    c.pins[n / 2] = "0";
+    for (const u of specs[c.type][1].slice(c.used)) {
+      if (c.type === "LS112") {
+        u.slice(0, 5).forEach((pin, i) => (c.pins[pin] = i >= 3 ? "1" : "0"));
+        c.nc.push(...u.slice(5));
+      } else {
+        u.slice(0, -1).forEach((p) => (c.pins[p] = "0"));
+        c.nc.push(u.at(-1));
+      }
+    }
+  }
+  return { chips, assignments };
+}
+module.exports = { specs, stock, captions, allocate };
+
+},
 "./annotations":function(module,require){
 const { esc } = require("./svg");
 const styles = {
@@ -5128,6 +6148,8 @@ function parse(src) {
       font: 27,
       components: 100,
       labels: 100,
+      wireLabelsSize: 100,
+      wireFont: 11,
       jumps: 100,
       lines: 100,
       jumpBase: 8,
@@ -5142,11 +6164,50 @@ function parse(src) {
     const fail = (m) => {
       throw Error(`Line ${i + 1}: ${m}`);
     };
+    if (s.startsWith("logic ")) {
+      (doc.equations ??= []).push(s.slice(6));
+      return;
+    }
+    if (s.startsWith("inventory ")) {
+      const { stock } = require("./packages");
+      const [, type, count, ...rest] = s.split(/\s+/);
+      if (
+        !Object.hasOwn(stock, type) ||
+        !/^\d{1,2}$/.test(count) ||
+        rest.length
+      )
+        fail("Expected inventory LS08 2 (0–99)");
+      (doc.inventory ??= {})[type] = Number(count);
+      return;
+    }
+    if (s.startsWith("synthesis ")) {
+      if (!/^synthesis (direct|NAND|NOR)$/.test(s))
+        fail("Expected direct, NAND or NOR");
+      doc.synthesis = s.slice(10);
+      return;
+    }
+    if (s.startsWith("reserve ")) {
+      (doc.reserved ??= []).push(...s.split(/\s+/).slice(1));
+      return;
+    }
     if (s.startsWith("wire-style ")) {
       if (!/^wire-style (square|rounded)$/.test(s))
         fail("Expected wire-style square or rounded");
       if (s.endsWith(" rounded")) doc.roundedWires = true;
       else delete doc.roundedWires;
+      return;
+    }
+    if (s.startsWith("practical-labels ")) {
+      if (!/^practical-labels (on|off)$/.test(s))
+        fail("Expected practical-labels on or off");
+      doc.practicalLabels = s.endsWith(" on");
+      return;
+    }
+    if (s.startsWith("wire-gap ")) {
+      const n = s.slice(9);
+      if (!/^\d+$/.test(n) || +n > 60) fail("Expected wire-gap 0–60");
+      if (+n) doc.wireGap = +n;
+      else delete doc.wireGap;
       return;
     }
     if (s.startsWith("wire-labels ")) {
@@ -5176,6 +6237,7 @@ function parse(src) {
       if (extra.length) fail("Invalid drawing dimension");
       const value = readDimension(amount, fail);
       if (target === "span" || target === "font") doc[target] = value;
+      else if (target === "wire-font") doc.wireFont = value;
       else if (target === "jump") doc.jumpBase = value;
       else if (target === "line") doc.lineBase = value;
       else {
@@ -5227,7 +6289,8 @@ function parse(src) {
         fail(
           "Expected scale components, labels, jumps, lines or part ID followed by 50–200",
         );
-      if (["components", "labels", "jumps", "lines"].includes(target))
+      if (target === "wire-labels") doc.wireLabelsSize = +amount;
+      else if (["components", "labels", "jumps", "lines"].includes(target))
         doc[target] = +amount;
       else {
         const part = doc.parts.find(
@@ -5280,10 +6343,54 @@ function parse(src) {
     terminals(p).forEach((pt) => refs.add(pt.ref));
   });
   for (const [chain, fail] of lines) {
-    let route, jumps, stroke, strokeBase, color, name;
+    let route,
+      jumps,
+      stroke,
+      strokeBase,
+      color,
+      name,
+      labelSize,
+      visibility,
+      labelBase,
+      gap,
+      rail,
+      taps;
     while (chain.at(-1)?.startsWith("@")) {
       const token = chain.pop();
-      if (!route && /^@[xy]=-?\d+$/.test(token)) {
+      if (!taps && token.startsWith("@tap=")) {
+        taps = token
+          .slice(5)
+          .split(",")
+          .map((s) => {
+            if (s === "auto") return null;
+            if (!/^-?\d+$/.test(s) || Math.abs(+s) > LIMIT)
+              fail("Invalid tap position");
+            return +s;
+          });
+        if (taps.length !== 2) fail("Expected @tap=auto,120");
+      } else if (!rail && token.startsWith("@rail=")) {
+        const m = token.match(
+          /^@rail=([xy]):(-?\d+)(?::(\d+):(\d+))?(:lock)?$/,
+        );
+        if (!m || Math.abs(+m[2]) > LIMIT)
+          fail("Expected @rail=x:-320 or @rail=y:200:24:4:lock");
+        const approach = +(m[3] ?? 24),
+          dot = +(m[4] ?? 4);
+        if (approach < 6 || approach > 120 || dot < 2 || dot > 10)
+          fail("Rail approach 6–120, junction radius 2–10");
+        rail = { axis: m[1], at: +m[2], approach, dot, locked: !!m[5] };
+      } else if (gap === undefined && /^@gap=\d+$/.test(token)) {
+        gap = Number(token.slice(5));
+        if (gap > 60) fail("Expected @gap=0–60");
+      } else if (labelSize === undefined && /^@label-size=\d+$/.test(token)) {
+        labelSize = Number(token.slice(12));
+        if (labelSize < 50 || labelSize > 200)
+          fail("Expected label size 50–200");
+      } else if (!visibility && /^@label=(on|off)$/.test(token))
+        visibility = token.slice(7);
+      else if (labelBase === undefined && token.startsWith("@label-base="))
+        labelBase = readDimension(token.slice(12), fail);
+      else if (!route && /^@[xy]=-?\d+$/.test(token)) {
         route = { axis: token[1], at: Number(token.slice(3)) };
         if (Math.abs(route.at) > 2000) fail("Route outside grid");
       } else if (!route && /^@(via|cable)=/.test(token)) {
@@ -5341,8 +6448,22 @@ function parse(src) {
         strokeBase = readDimension(token.slice(13), fail);
       } else fail("Invalid or repeated wire suffix");
     }
+    if (taps && !rail) fail("Tap positions require @rail");
+    if (taps && taps.some((x) => x != null)) rail.taps = taps;
+    if (rail && (jumps || route?.cable))
+      fail("Rails cannot use manual jumps or cables");
     if (
-      (route || jumps || stroke || strokeBase || color || name) &&
+      (rail ||
+        route ||
+        jumps ||
+        stroke ||
+        strokeBase ||
+        color ||
+        name ||
+        labelSize ||
+        visibility ||
+        labelBase ||
+        gap !== undefined) &&
       chain.length !== 2
     )
       fail("Wire suffixes need exactly two pins");
@@ -5361,17 +6482,41 @@ function parse(src) {
           strokeBase && strokeBase !== 1 ? strokeBase : null,
           color ?? null,
           name ?? null,
+          labelSize && labelSize !== 100 ? labelSize : null,
+          visibility ?? null,
+          labelBase && labelBase !== 1 ? labelBase : null,
+          gap ?? null,
+          rail ?? null,
         ];
         while (wire.length > 2 && wire.at(-1) == null) wire.pop();
         doc.wires.push(wire);
       }
     });
   }
+  if (doc.reserved) {
+    const boards = new Set(
+      doc.parts.filter((p) => ["BB15", "BB31"].includes(p.t)).map((p) => p.id),
+    );
+    doc.reserved = [...new Set(doc.reserved)];
+    for (const ref of doc.reserved)
+      if (
+        !boards.has(ref.split(".")[0]) ||
+        !refs.has(ref) ||
+        doc.wires.some((w) => w[0] === ref || w[1] === ref)
+      )
+        throw Error("Invalid or occupied reserved hole: " + ref);
+  }
   return doc;
 }
 function serialize(d) {
   return [
     "title " + d.title,
+    ...(d.equations || []).map((line) => "logic " + line),
+    ...Object.entries(d.inventory || {}).map(
+      ([type, n]) => `inventory ${type} ${n}`,
+    ),
+    ...(d.synthesis ? ["synthesis " + d.synthesis] : []),
+    ...(d.reserved?.length ? ["reserve " + d.reserved.join(" ")] : []),
     ...d.parts.map((p) =>
       isMark(p.t)
         ? writeMark(p)
@@ -5397,12 +6542,36 @@ function serialize(d) {
       .filter((p) => p.stroke && p.stroke !== 100)
       .map((p) => `stroke part:${p.id} ${p.stroke}`),
     ...(d.roundedWires ? ["wire-style rounded"] : []),
+    ...(d.wireFont && d.wireFont !== 11
+      ? [`dimension wire-font ${d.wireFont}`]
+      : []),
+    ...(d.wireLabelsSize && d.wireLabelsSize !== 100
+      ? [`scale wire-labels ${d.wireLabelsSize}`]
+      : []),
+    ...(d.practicalLabels != null
+      ? [`practical-labels ${d.practicalLabels ? "on" : "off"}`]
+      : []),
+    ...(d.wireGap ? [`wire-gap ${d.wireGap}`] : []),
     ...(d.wireLabels ? ["wire-labels on"] : []),
     ...(d.wireup ? ["wireup on"] : []),
     ...(d.wiring ? [`wiring ${d.wiring}`] : []),
     ...(d.autoJump ? ["auto-jump on"] : []),
     ...d.wires.map(
-      ([a, b, r, jumps, stroke, strokeBase, color, name]) =>
+      ([
+        a,
+        b,
+        r,
+        jumps,
+        stroke,
+        strokeBase,
+        color,
+        name,
+        labelSize,
+        visibility,
+        labelBase,
+        gap,
+        rail,
+      ]) =>
         `wire ${a} ${b}${r?.points ? ` @${r.cable ? "cable" : "via"}=${r.points.map(({ x, y }) => `${x},${y}`).join(";")}` : r ? " @" + r.axis + "=" + r.at : ""}${
           jumps?.length
             ? " @jump=" +
@@ -5416,7 +6585,7 @@ function serialize(d) {
                 )
                 .join(",")
             : ""
-        }${stroke && stroke !== 100 ? ` @stroke=${stroke}` : ""}${strokeBase && strokeBase !== 1 ? ` @stroke-base=${strokeBase}` : ""}${color ? ` @color=${color}` : ""}${name ? ` @name=${name}` : ""}`,
+        }${stroke && stroke !== 100 ? ` @stroke=${stroke}` : ""}${strokeBase && strokeBase !== 1 ? ` @stroke-base=${strokeBase}` : ""}${color ? ` @color=${color}` : ""}${name ? ` @name=${name}` : ""}${labelSize && labelSize !== 100 ? ` @label-size=${labelSize}` : ""}${visibility ? ` @label=${visibility}` : ""}${labelBase && labelBase !== 1 ? ` @label-base=${labelBase}` : ""}${gap != null ? ` @gap=${gap}` : ""}${rail ? ` @rail=${rail.axis}:${rail.at}:${rail.approach}:${rail.dot}${rail.locked ? ":lock" : ""}` : ""}${rail?.taps ? ` @tap=${rail.taps.map((v) => v ?? "auto").join(",")}` : ""}`,
     ),
   ].join("\n");
 }
@@ -5427,7 +6596,7 @@ module.exports = { example, parse, serialize };
 "./prompt":function(module,require){
 const { partCatalog } = require("./components");
 const guide =
-  String.raw`You are a Flux 2.0 FluxScript schematic and practical-wiring generator. Draw the circuit I request. If I have not described one yet, ask which circuit to draw. Once given a circuit, return ONLY ONE fenced plain-text code block containing a complete, runnable FluxScript drawing. No introduction, explanations, comments, alternatives, JSON, SPICE, SVG or Python. I will paste the block directly into Flux.
+  String.raw`You are a Flux 3.0 FluxScript schematic and practical-wiring generator. Draw the circuit I request. If I have not described one yet, ask which circuit to draw. Once given a circuit, return ONLY ONE fenced plain-text code block containing a complete, runnable FluxScript drawing. No introduction, explanations, comments, alternatives, JSON, SPICE, SVG or Python. I will paste the block directly into Flux.
 
 Follow this exact output pattern (example only; do not copy this circuit unless requested):
 ~~~text
@@ -5462,12 +6631,26 @@ Last: prefer one connection per line: wire sourcePin destinationPin. Multiple co
 - IN OUT GND VCC NODE: bare ID only, no suffix. TEXT: no pins.
 Use integer center coordinates from -1000 to 1000, x right, y down. Clockwise rotation 0/90/180/270. At 90 degrees .1 is top and .2 bottom. Wires go horizontal first, then vertical. Use NODE for bends and branches. Crossing or touching is NOT a connection. Wire every connection explicitly. Never invent parts or pins.
 For practical or multi-bend wiring, optionally output wiring perpendicular and wireup on on separate lines. wireup on shows numbered colored wires in the Practical view. Optionally add wire-style rounded on its own line for gently rounded corners in Practical. Use angular routes for schematic drawings. Rounding and bends never add electrical connections. Add @via=x,y;x,y to an exactly two-pin wire for orthogonal routing through absolute SVG-world waypoints (20 units per grid cell, up to 3 decimals; x right, y down). Use @cable=x,y;x,y for free-angle jumper wires, or @cable= for a direct jumper. Do not combine these with @x or @y on the same wire. @color=red|blue|green|amber|purple|teal|black is optional; write one actual color, not the list. Red for supply, black for return, contrasting signal colors. Keep waypoints editable and preserve existing ones unless changing the route is requested.
+For fan-out (one signal feeding several pins), prefer editable signal rails to stacking independent paths on a destination column. Use explicit two-pin wires, source first. Repeat @rail=x:-320:24:4 on all wires sharing that vertical trunk; y:200:24:4 makes a horizontal trunk. Fields: axis, integer WORLD position (±40000, 20 per grid cell), pin approach (6–120), junction radius (2–10), optional :lock. Short form @rail=x:-320 defaults to 24:4. Place parallel trunks about 20 world units apart in open space beside the gates. Never join pins by name: rails only group actual connected wires with identical axis and position. Use one name/color per rail. Optional @tap=auto,120 fixes the second endpoint tap along the trunk; two comma-separated values in endpoint order, each auto or integer world coordinate ±40000. Retain @x/@y/@via as original paths for detach; @y above the gates can guide a vertical rail’s feedback feed. No @jump or @cable with @rail. For crossing bridges use auto-jump on. Preserve locks and manual tap positions unless asked.
+Leave a minimum gap between symbol and caption bounds, not just between centers. Space components commits actual x,y coordinates. For reversible wire spacing use wire-gap 12 on its own line (integer 0–60 drawing units; 20 = one cell; default off). This separates parallel runs and tries to route around component bodies without moving parts or joining crossings. On two-pin wires, @gap=24 overrides the global distance, @gap=0 preserves a manual path, and omitting @gap inherits global spacing. Keep the original route suffixes; spacing is applied at render time. Keep manual waypoints clear of moved components.
+Wire text has its own global scale: scale wire-labels 125 (integer 50–200, default 100). Practical labels follow wireup unless overridden by practical-labels on or practical-labels off. Optional two-pin suffixes: @label-size=80 (50–200% of global), @label=on or @label=off (always show/hide this wire in all views; omit to inherit). Example: wire R1.2 mid @name=OUT @label=on @label-size=120. Preserve normalised dimension wire-font 11 and @label-base=1 values if supplied (positive baselines; defaults shown here). Visibility never changes connectivity.
 For Academic or Technical diagrams, add wire-labels on to show wire colors and names. On an exactly two-pin wire, append @name=V_OUT to override its default W-number. Names allow 1–24 letters, digits or _+./- and are visual only; matching names do not join nets. Example: wire R1.2 out @color=blue @name=V_OUT.
 For IC wire-up diagrams leave at least 3–4 free grid cells past the package/body edges where possible. Approach pins from their nearest side. Spread parallel trunks about one grid cell apart; avoid routing across labels or chip bodies and avoid long overlaps. Route supply/return around the outside where possible. Never infer a connection from a crossing or waypoint; name the actual endpoint pins or a NODE. The editor supports manual refinement of every wire.
 
 Wire jumps are visual, not connections. If requested, add one line auto-jump on before the wires to bridge perpendicular crossings that are not at junctions. Default off. To place manual jumps append @jump=500000 to a two-pin wire (halfway along its routed length from the first pin). Integer positions 1–999999, comma-separated for multiple jumps; can follow @x or @y. Use @jump=250000:150,750000 for two manual jumps, the first at 150% of the global jump size and the second at the default 100%. The optional size is an integer 50–200. The other wire stays continuous; do not break or split it to draw a bridge. Preserve existing jump settings unless asked to change them. Avoid manual jumps at bends, pins or junctions.
 For practical wiring use UNO (Arduino Uno R3) or NANO (classic Arduino Nano), BB15 or BB31 (breadboards), and packages such as NE555, LM358, HC595 and ATMEGA328P. Use named board terminals, e.g. wire Uno.D9 Board.a5, or numbered package terminals, e.g. wire Timer.3 LED1.1. Arduino power keys use V5 and V3V3 (not 5V or 3.3V); separate physical grounds are GND1, GND2, and (Uno only) GND3. Verify numeric IC pins for the exact part and use the registered type code, not the display name.
 Breadboard hole names are lowercase rows a–j followed by the column (a1 through j15 or j31). For each column, a–e share a strip, and f–j share a different strip; no cross-trench connection. Power-hole prefixes are tp, tn, bp, bn (top/bottom +/−). BB15 rails are continuous per row; BB31 rails split at column 16, which has no power holes. Strips and rails share continuity as described; always write an explicit wire to a hole. Placing or overlapping a part does not electrically insert it. Leave extra space for these larger parts.
+Flux 3 optional project directives after title, before parts (one per line):
+logic P = A XOR B
+logic SUM = P ^ Cin
+logic Cout = (A & B) | (P & Cin)
+synthesis direct
+inventory LS86 1
+inventory LS08 1
+inventory LS32 1
+reserve Board.a1 Board.f4
+Only include reserve for real unused holes on an existing BB15 or BB31. A reservation occupies a socket, not its whole electrical strip. Never wire a reserved socket. In top view with a DIP notch facing left, pin 1 is on row f; number rightward on f and back leftward on e. Wire every intended placement explicitly.
+Logic directives save one editable setup. They DO NOT draw gates, connect named nets or regenerate parts. Unless asked for setup only, also supply ordinary parts and explicit wires. Keep existing nonlogic parts unrestricted. Stock is a per-generation limit for logic ICs only: inventory TYPE 0–99, zero excludes, omitted families use defaults. LS08 AND, LS11 three-input AND, LS32 OR, LS04 inverter, LS86 XOR, LS00 NAND, LS02 NOR, LS112 falling-edge JK (PRE and CLR active low). Synthesis options: direct, NAND, NOR. Use explicit !, &, ^, | in descending precedence; no implicit multiplication. Use 0/1 and parentheses. Case-sensitive names start with a letter, up to 18 letters/digits/underscores; avoid operator names and CLK, RESET_N, VCC, GND. For state use e.g. logic state X then logic JX = 1 and logic KX = 1 on separate lines. No combinational loops. Max 10 combined inputs/state bits, 160 gates, 4000 expression characters. Preserve setup unless asked to change it.
 Standalone ACSINE is a drawing glyph and has no pins; AC is the wired source.
 
 Academic/Technical/Practical appearance, grid, zoom, selection, editing controls, SVG and PNG export are editor features, NOT code directives. Do not output UI steps. For edits return the entire updated drawing, not a patch.
@@ -5492,7 +6675,7 @@ const keyParts = new Set([
 ]);
 const catalog = partCatalog();
 const appendix =
-  "\n\nSUPPORTED FLUX 2.0 TYPES (use exact codes)\n" +
+  "\n\nSUPPORTED FLUX 3.0 TYPES (use exact codes)\n" +
   [...new Set(catalog.map((p) => p.group))]
     .map(
       (group) =>
@@ -5515,6 +6698,9 @@ module.exports = { guide: guide + appendix };
 
 },
 "./ai-package":function(module,require){
+const { specs, stock } = require("./packages");
+const { holes, isBoard } = require("./board-plan");
+const { pins } = require("./components");
 const { guide } = require("./prompt");
 const { partCatalog } = require("./components");
 const { serialize } = require("./circuit");
@@ -5530,12 +6716,93 @@ function aiPackage(doc) {
       "=== FLUXSCRIPT GUIDE ===\n" + guide.trim(),
       "=== PART AND PIN CATALOG (JSON) ===\n" +
         json({ format: "flux-parts-v2", parts: partCatalog() }),
+      "=== LOGIC IC UNITS (inputs then output; JK: J,K,CLK,PRE_N,CLR_N,/Q,Q) AND BOARD SPACE ===\n" +
+        json({
+          specs,
+          logicStock: { ...stock, ...doc.inventory },
+          boards: doc.parts
+            .filter(isBoard)
+            .map((b) => ({
+              id: b.id,
+              total: Object.keys(pins(b.t)).length,
+              occupied: Object.fromEntries(holes(doc, b)),
+            })),
+        }),
       "=== CURRENT APPLIED DRAWING (FLUXSCRIPT) ===\n" + serialize(doc),
       "=== CURRENT CONNECTIVITY (JSON) ===\n" + json(connectivity(doc)),
     ].join("\n\n") + "\n"
   );
 }
 module.exports = { aiPackage };
+
+},
+"./board-plan":function(module,require){
+const { pins, details } = require("./components");
+const { connectivity } = require("./diagrams");
+const isBoard = (p) => p.t === "BB15" || p.t === "BB31";
+function holes(doc, board) {
+  const taken = new Map(
+    (doc.reserved || [])
+      .filter((r) => r.startsWith(board.id + "."))
+      .map((r) => [r.split(".")[1], "Reserved"]),
+  );
+  for (const [a, b] of doc.wires)
+    for (const [ref, other] of [
+      [a, b],
+      [b, a],
+    ])
+      if (ref.startsWith(board.id + ".")) {
+        const key = ref.split(".")[1];
+        taken.set(key, taken.has(key) ? taken.get(key) + " + " + other : other);
+      }
+  return taken;
+}
+function planDip(doc, board, part) {
+  const keys = Object.keys(pins(part.t)),
+    n = keys.length / 2;
+  if (
+    !Number.isInteger(n) ||
+    n < 4 ||
+    !keys.every((k, i) => k === String(i + 1)) ||
+    !details(part.t).aliases.includes("dip package")
+  )
+    throw Error("Choose a numbered DIP package");
+  const taken = holes(doc, board),
+    width = board.t === "BB15" ? 15 : 31;
+  for (let x = 1; x + n - 1 <= width; x++) {
+    // Avoid tying new IC pins to any occupied strip, not just to an occupied socket.
+    if (
+      Array.from({ length: n }, (_, i) => x + i).some((col) =>
+        [..."abcdefghij"].some((r) => taken.has(r + col)),
+      )
+    )
+      continue;
+    return keys.map((k, i) => [
+      part.id + "." + k,
+      board.id + "." + (i < n ? "f" + (x + i) : "e" + (x + 2 * n - i - 1)),
+    ]);
+  }
+  throw Error(
+    `No run of ${n} empty column pairs. Try another board or free space.`,
+  );
+}
+function connectHole(doc, board, hole, ref) {
+  const target = board.id + "." + hole;
+  if (!Object.hasOwn(pins(board.t), hole) || holes(doc, board).has(hole))
+    throw Error("Socket already occupied or unavailable");
+  const group = details(board.t).links.find((g) => g.includes(hole)) || [hole];
+  const strip = group.map((h) => board.id + "." + h);
+  const nets = connectivity(doc).nets;
+  const existing = nets.find((n) => n.includes(target));
+  if (
+    existing &&
+    !existing.includes(ref) &&
+    existing.some((r) => !strip.includes(r))
+  )
+    throw Error("That strip already belongs to a different net");
+  doc.wires.push([ref, target]);
+}
+module.exports = { holes, isBoard, planDip, connectHole };
 
 },
 "./diagrams":function(module,require){
@@ -6065,6 +7332,234 @@ function equationSVG(raw, x, y, tech, value, anchor) {
 module.exports = { equationSVG };
 
 },
+"./clearance":function(module,require){
+const { details } = require("./components");
+const { isMark } = require("./annotations");
+const {
+  terminals,
+  componentPercent,
+  symbolScale,
+  wirePoints,
+} = require("./geometry");
+const { waypoint, LIMIT } = require("./routes");
+
+// Expand rotated component bounds in world units. Board sockets are intentionally
+// routable; only the first/last segment may escape an endpoint's own body.
+function body(p, scale) {
+  const [x, y, w, h] = p.t === "NODE" ? [-3, -3, 6, 6] : details(p.t).bounds,
+    k = symbolScale(p, scale);
+  let u = x + w / 2,
+    v = y + h / 2;
+  for (let r = 0; r < p.rot; r += 90) [u, v] = [-v, u];
+  const cx = p.x * 20 + u * k,
+    cy = p.y * 20 + v * k,
+    dx = ((p.rot % 180 ? h : w) * k) / 2,
+    dy = ((p.rot % 180 ? w : h) * k) / 2;
+  return { id: p.id, cx, cy, l: cx - dx, r: cx + dx, t: cy - dy, b: cy + dy };
+}
+function segments(line) {
+  return line.slice(1).map((b, i) => ({ a: line[i], b }));
+}
+function intersects(a, b, box, gap) {
+  if (a.x === b.x || a.y === b.y)
+    return (
+      Math.min(a.x, b.x) < box.r + gap &&
+      Math.max(a.x, b.x) > box.l - gap &&
+      Math.min(a.y, b.y) < box.b + gap &&
+      Math.max(a.y, b.y) > box.t - gap
+    );
+  let lo = 0,
+    hi = 1;
+  for (const [key, min, max] of [
+    ["x", box.l - gap, box.r + gap],
+    ["y", box.t - gap, box.b + gap],
+  ]) {
+    const d = b[key] - a[key];
+    if (!d) {
+      if (a[key] <= min || a[key] >= max) return false;
+      continue;
+    }
+    const p = (min - a[key]) / d,
+      q = (max - a[key]) / d;
+    lo = Math.max(lo, Math.min(p, q));
+    hi = Math.min(hi, Math.max(p, q));
+  }
+  return hi > lo;
+}
+// Project parallel runs onto one another. Perpendicular crossings are legal.
+function overlap(a, b, c, d, gap) {
+  if (a.x === b.x || a.y === b.y) {
+    const vertical = a.x === b.x;
+    if (vertical ? c.x !== d.x : c.y !== d.y) return 0;
+    const dist = Math.abs(vertical ? a.x - c.x : a.y - c.y);
+    if (dist >= gap - 0.001) return 0;
+    const k = vertical ? "y" : "x";
+    return (
+      Math.max(
+        0,
+        Math.min(Math.max(a[k], b[k]), Math.max(c[k], d[k])) -
+          Math.max(Math.min(a[k], b[k]), Math.min(c[k], d[k])),
+      ) *
+      (1 - dist / gap)
+    );
+  }
+  const x = b.x - a.x,
+    y = b.y - a.y,
+    len = Math.hypot(x, y);
+  if (!len || Math.abs(x * (d.y - c.y) - y * (d.x - c.x)) > 1e-5) return 0;
+  const dist = Math.abs(x * (c.y - a.y) - y * (c.x - a.x)) / len;
+  if (dist >= gap - 0.001) return 0;
+  const along = (p) => ((p.x - a.x) * x + (p.y - a.y) * y) / len;
+  const u = along(c),
+    v = along(d);
+  return (
+    Math.max(0, Math.min(len, Math.max(u, v)) - Math.max(0, Math.min(u, v))) *
+    (1 - dist / gap)
+  );
+}
+function escape(p, box, gap) {
+  if (!box) return p;
+  const dx = p.x - box.cx,
+    dy = p.y - box.cy;
+  if (!dx && !dy) return p;
+  return Math.abs(dx) / (box.r - box.l) >= Math.abs(dy) / (box.b - box.t)
+    ? { x: dx > 0 ? box.r + gap : box.l - gap, y: p.y }
+    : { x: p.x, y: dy > 0 ? box.b + gap : box.t - gap };
+}
+function reroute(w, map, boxes, lanes, gap) {
+  const first = map.get(w[0]),
+    last = map.get(w[1]);
+  const [from, to] = w
+    .slice(0, 2)
+    .map((ref) => boxes.find((b) => b.id === ref.split(".")[0]));
+  const a = escape(first, from, gap),
+    b = escape(last, to, gap);
+  function score(line) {
+    let hits = 0,
+      shared = 0,
+      length = 0;
+    for (let i = 1; i < line.length; i++) {
+      const p = line[i - 1],
+        q = line[i];
+      length += Math.hypot(p.x - q.x, p.y - q.y);
+      for (const box of boxes) {
+        if (
+          box === from &&
+          i === 1 &&
+          (q.x - first.x) * (first.x - box.cx) +
+            (q.y - first.y) * (first.y - box.cy) >=
+            0
+        )
+          continue;
+        if (
+          box === to &&
+          i === line.length - 1 &&
+          (p.x - last.x) * (last.x - box.cx) +
+            (p.y - last.y) * (last.y - box.cy) >=
+            0
+        )
+          continue;
+        if (intersects(p, q, box, gap - 0.001)) hits++;
+      }
+      for (const lane of lanes) shared += overlap(p, q, lane.a, lane.b, gap);
+    }
+    return { hits, shared, cost: length + line.length * 8 };
+  }
+  let best = score(wirePoints(w, map)),
+    result = w;
+  if (!best.hits && !best.shared) return w;
+  function consider(mid) {
+    const points = [];
+    for (const p of [a, ...mid, b]) {
+      if (Math.max(Math.abs(p.x), Math.abs(p.y)) > LIMIT) return;
+      const q = points.at(-1) ?? first;
+      if ((p.x !== q.x || p.y !== q.y) && (p.x !== last.x || p.y !== last.y))
+        points.push(waypoint(p));
+    }
+    const candidate = w.slice();
+    candidate[2] = { points, cable: w[2]?.cable ?? false };
+    if (!points.length && !candidate[2].cable) return;
+    const s = score(wirePoints(candidate, map));
+    if (
+      s.hits < best.hits ||
+      (s.hits === best.hits &&
+        (s.shared < best.shared - 0.001 ||
+          (result !== w && s.shared === best.shared && s.cost < best.cost)))
+    ) {
+      best = s;
+      result = candidate;
+    }
+  }
+  for (const [key, other, low, high] of [
+    ["y", "x", "t", "b"],
+    ["x", "y", "l", "r"],
+  ]) {
+    const min = Math.min(a[key], b[key]),
+      max = Math.max(a[key], b[key]);
+    const values = new Set([min, max, (min + max) / 2]);
+    for (let n = 1; n <= 4; n++) {
+      values.add(min - gap * n);
+      values.add(max + gap * n);
+    }
+    for (const box of boxes) {
+      values.add(box[low] - gap);
+      values.add(box[high] + gap);
+    }
+    const sorted = [...values].sort(
+      (x, y) => Math.abs(x - (min + max) / 2) - Math.abs(y - (min + max) / 2),
+    );
+    for (const value of sorted.slice(0, 32))
+      consider([
+        { [key]: value, [other]: a[other] },
+        { [key]: value, [other]: b[other] },
+      ]);
+  }
+  return result;
+}
+// Retain the authored wire tuples. Cache only the derived route slots; label
+// edits and selection must never use stale copies of the rest of the tuple.
+let cacheKey, cache;
+function spacedWires(doc) {
+  if (!doc.wireGap && !doc.wires.some((w) => w[11])) return doc.wires;
+  const scale = componentPercent(doc);
+  const key = JSON.stringify([
+    scale,
+    doc.wireGap,
+    doc.parts.map((p) => [p.id, p.t, p.x, p.y, p.rot, p.size, p.span]),
+    doc.wires.map((w) => [w[0], w[1], w[2], w[11], w[12]]),
+  ]);
+  if (key !== cacheKey) {
+    const map = new Map(
+      doc.parts.flatMap((p) => terminals(p, scale)).map((p) => [p.ref, p]),
+    );
+    const boxes = doc.parts
+      .filter((p) => !isMark(p.t) && !details(p.t).underlay && p.t !== "TEXT")
+      .map((p) => body(p, scale));
+    const lanes = [],
+      routes = [];
+    const gap = (w) => (w[12] ? 0 : (w[11] ?? doc.wireGap ?? 0));
+    // Fixed paths first, then global routes, then explicit local requests.
+    const order = doc.wires
+      .map((w, i) => ({ w, i, priority: !gap(w) ? 0 : w[11] != null ? 2 : 1 }))
+      .sort((a, b) => a.priority - b.priority);
+    for (const { w, i } of order) {
+      const routed = gap(w) ? reroute(w, map, boxes, lanes, gap(w)) : w;
+      if (routed !== w) routes[i] = routed[2];
+      lanes.push(...segments(wirePoints(routed, map)));
+    }
+    cache = routes;
+    cacheKey = key;
+  }
+  return doc.wires.map((w, i) => {
+    if (!cache[i]) return w;
+    const copy = w.slice();
+    copy[2] = cache[i];
+    return copy;
+  });
+}
+module.exports = { spacedWires, body, escape, intersects, overlap, segments };
+
+},
 "./renderer":function(module,require){
 const { wireColor } = require("./routes");
 const { details } = require("./components");
@@ -6093,7 +7588,9 @@ function renderDrawing({
   chosen,
   drag,
   from,
+  railLayout,
 }) {
+  doc = { ...doc, wires: require("./clearance").spacedWires(doc) };
   const pts = doc.parts.flatMap((p) => terminals(p, componentPercent(doc))),
     map = new Map(pts.map((p) => [p.ref, p]));
   let body = "",
@@ -6107,30 +7604,48 @@ function renderDrawing({
   for (const m of marks) if (!m.note) body += m.body;
   const baseStroke = tech ? 3 : 2.6;
   const lines = (doc.lineBase ?? 1) * (doc.lines ?? 100);
+  const { rows, dots } = railLayout ?? require("./rails").layout(doc, map);
+  const net = new Map();
+  if (edit)
+    for (const ids of require("./rails").signals(doc))
+      for (const i of ids) net.set(i, ids[0]);
+  const trace =
+    edit && mode === "select" && selected?.startsWith("@")
+      ? net.get(+selected.slice(1))
+      : undefined;
   const plans = layoutJumps(
-    doc.wires,
+    rows.map((row) => doc.wires[row.i]),
     map,
     doc.autoJump,
     doc.jumps,
     doc.jumpBase,
+    rows.map((row) => row.points),
   );
   const plateInk = retro ? "#25353c" : tech ? "#153b59" : "#151e2a";
   const paper = retro ? "#d9c693" : "#fff";
   const schematicLabels = !practical && doc.wireLabels;
+  const showLabels = practical
+    ? (doc.practicalLabels ?? wireup)
+    : schematicLabels;
+  const occupiedLabels = [];
   const rounded = practical && doc.roundedWires;
   const contacts = new Map();
   let wireBody = "",
     labels = "";
-  doc.wires.forEach((wire, i) => {
-    const points = plans[i].points,
+  rows.forEach(({ i, owner, trunk, ref }, jPlan) => {
+    const rail = owner !== undefined,
+      wire = doc.wires[i],
+      style = doc.wires[owner ?? i];
+    const points = plans[jPlan].points,
       id = "@" + i,
-      active = edit && selected === id;
-    const d = jumpPath(plans[i], rounded ? 10 : 0);
+      active = edit && selected === id,
+      lit = trace !== undefined && net.get(i) === trace;
+    const d = jumpPath(plans[jPlan], rounded ? 10 : 0);
     const width =
       baseStroke * (lines / 100) * (wire[5] ?? 1) * ((wire[4] ?? 100) / 100);
     const ink = wireColor(
-      wire,
-      i,
+      style,
+      owner ?? i,
       schematicLabels ||
         (practical && (advanced || wireup || rounded || !!wire[6])),
     );
@@ -6140,24 +7655,57 @@ function renderDrawing({
           ink: active ? "#009b80" : (ink ?? "#153b59"),
           width,
         });
-    wireBody += `<g ${edit ? `data-id="${id}"` : ""} ${active ? 'stroke="#009b80"' : ink ? `stroke="${ink}"` : ""} stroke-width="${width}">${path(d)}`;
-    if ((wireup || schematicLabels) && points.length > 1) {
+    wireBody += `<g ${edit ? `data-id="${id}" data-net="${net.get(i)}" ${trunk ? 'data-trunk="true"' : ""} ${ref ? `data-branch="${esc(ref)}" data-tap="${points.at(-1)[style[12].axis === "x" ? "y" : "x"]}"` : ""}` : ""} ${trace !== undefined && !lit ? 'opacity="0.28"' : ""} ${active || lit ? 'stroke="#009b80"' : ink ? `stroke="${ink}"` : ""} stroke-width="${width}">${path(d)}`;
+    if (trunk)
+      for (const dot of dots)
+        if (dot.i === i)
+          wireBody += `<circle cx="${dot.p.x}" cy="${dot.p.y}" r="${dot.r}" fill="${lit ? "#009b80" : (ink ?? plateInk)}" stroke="none" pointer-events="none"/>`;
+    if (
+      (!rail || trunk) &&
+      (wire[9] ? wire[9] === "on" : showLabels) &&
+      points.length > 1
+    ) {
+      const size =
+        (doc.wireFont ?? 11) *
+        ((doc.wireLabelsSize ?? 100) / 100) *
+        ((wire[8] ?? 100) / 100) *
+        (wire[10] ?? 1);
+      const text = wire[7] ?? (rail ? wire[0] : `W${i + 1}`);
       const segments = points.slice(1).map((b, j) => [points[j], b]);
       const length = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
       const [a, b] = segments.reduce((best, pair) =>
         length(pair) > length(best) ? pair : best,
       );
-      const fraction = [0.46, 0.56, 0.39, 0.62][i % 4];
-      const x = a.x + (b.x - a.x) * fraction,
-        y = a.y + (b.y - a.y) * fraction;
-      labels += `<text x="${x}" y="${y - 5}" data-wire-number="${i + 1}" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" stroke="${paper}" stroke-width="3" paint-order="stroke" fill="${ink ?? plateInk}" pointer-events="none">${esc(wire[7] ?? `W${i + 1}`)}</text>`;
+      const half = (text.length * 0.36 + 0.25) * size;
+      const places = [0.46, 0.56, 0.32, 0.68, 0.2, 0.8].map((t) => ({
+        x: a.x + (b.x - a.x) * t,
+        y: a.y + (b.y - a.y) * t - size * 0.45,
+        half,
+        size,
+      }));
+      const place =
+        places.find((p) =>
+          occupiedLabels.every(
+            (q) =>
+              Math.abs(p.x - q.x) > p.half + q.half ||
+              Math.abs(p.y - q.y) > 1.3 * Math.max(p.size, q.size),
+          ),
+        ) ?? places[0];
+      occupiedLabels.push(place);
+      const { x, y } = place;
+      const transform =
+        trunk && wire[12].axis === "x"
+          ? `transform="rotate(-90 ${x} ${y}) translate(0 -${size * 0.65})"`
+          : "";
+      labels += `<text ${transform} x="${x}" y="${y}" data-wire-number="${i + 1}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${size}" font-weight="700" stroke="${paper}" stroke-width="${(size * 3) / 11}" paint-order="stroke" fill="${ink ?? plateInk}" pointer-events="none">${esc(text)}</text>`;
     }
     if (edit)
       points.slice(1).forEach((b, j) => {
         const a = points[j],
           axis = a.x === b.x ? "x" : "y";
-        wireBody += `<path data-axis="${axis}" data-seg="${j}" d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="transparent" stroke-width="${14 / scale}" style="cursor:${axis === "x" ? "ew" : "ns"}-resize"/>`;
+        wireBody += `<path data-axis="${axis}" data-seg="${j}" d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="transparent" stroke-width="${rail ? Math.min(14 / scale, 12) : 14 / scale}" style="cursor:${rail && !trunk ? "move" : axis === "x" ? "ew-resize" : "ns-resize"}"/>`;
         if (
+          !rail &&
           active &&
           !advanced &&
           !rounded &&
@@ -6167,6 +7715,10 @@ function renderDrawing({
         )
           handles += `<rect pointer-events="none" x="${(a.x + b.x) / 2 - 5 / scale}" y="${(a.y + b.y) / 2 - 5 / scale}" width="${10 / scale}" height="${10 / scale}" rx="2" fill="white" stroke="#009b80"/>`;
       });
+    if (rail) {
+      wireBody += "</g>";
+      return;
+    }
     if (active && (advanced || mode === "bend" || wire[2]?.points)) {
       const r = 5 / scale;
       for (const [k, p] of (wire[2]?.points ?? []).entries())
@@ -6178,7 +7730,7 @@ function renderDrawing({
         handles += `<circle data-end="${k}" cx="${pt.x}" cy="${pt.y}" r="${7 / scale}" stroke="#00826d" fill="white" style="cursor:crosshair"><title>Click to reconnect ${wire[k]}</title></circle>`;
       }
     if (edit && (mode === "jump" || (active && mode !== "bend")))
-      for (const { x, y, k, t, visible } of plans[i].handles) {
+      for (const { x, y, k, t, visible } of plans[jPlan].handles) {
         const manual = k !== undefined;
         const tip = !visible
           ? "Jump does not fit · click to resize or drag to move"
@@ -6236,6 +7788,12 @@ function renderDrawing({
     const { left, top, width, height } = drag.box;
     body += `<rect x="${left}" y="${top}" width="${width}" height="${height}" stroke-width="${1 / scale}" stroke="#00a487" fill="#00bc991a"/>`;
   }
+  if (edit && practical)
+    for (const ref of doc.reserved || []) {
+      const pt = map.get(ref);
+      if (pt)
+        body += `<path d="M${pt.x - 4} ${pt.y - 4}l8 8m-8 0l8 -8" stroke="#d34523" stroke-width="2" pointer-events="none"/>`;
+    }
   if (edit && mode === "wire") {
     body +=
       '<path id="ghost" stroke="#00a686" stroke-dasharray="6 4" pointer-events="none"/>';
@@ -6248,6 +7806,768 @@ function renderDrawing({
 }
 
 module.exports = { renderDrawing };
+
+},
+"./rails":function(module,require){
+// Rails change ink, never connectivity. Keep original routes for detach/undo.
+const { connectivity } = require("./diagrams");
+const { componentPercent, wirePoints } = require("./geometry");
+const { body, escape, segments, intersects, overlap } = require("./clearance");
+const { isMark } = require("./annotations");
+const { details } = require("./components");
+const other = (k) => (k === "x" ? "y" : "x");
+function signals(doc) {
+  const index = new Map(),
+    groups = new Map();
+  for (const net of connectivity(doc).nets)
+    for (const ref of net) index.set(ref, net);
+  doc.wires.forEach((w, i) => {
+    const net = index.get(w[0]);
+    if (!groups.has(net)) groups.set(net, []);
+    groups.get(net).push(i);
+  });
+  return [...groups.values()];
+}
+function groups(doc) {
+  const list = [];
+  for (const ids of signals(doc)) {
+    const lanes = new Map();
+    for (const i of ids) {
+      const r = doc.wires[i][12];
+      if (!r) continue;
+      const key = r.axis + ":" + r.at;
+      if (!lanes.has(key)) lanes.set(key, []);
+      lanes.get(key).push(i);
+    }
+    list.push(...lanes.values());
+  }
+  return list;
+}
+const eligible = (w) => !w[2]?.cable && !w[3]?.length && (w[12] || w[11] !== 0);
+function pinsFor(doc, ids) {
+  const refs = new Map();
+  for (const i of ids)
+    for (const ref of doc.wires[i].slice(0, 2))
+      if (!refs.has(ref)) refs.set(ref, i);
+  return refs;
+}
+// Prefer the most populated input column, not the centre of the entire sheet.
+function anchor(doc, ids, map, axis, side, approach) {
+  const counts = new Map();
+  for (const i of ids) {
+    const n = map.get(doc.wires[i][1])[axis];
+    counts.set(n, (counts.get(n) || 0) + 1);
+  }
+  let pos = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+  const edge = axis === "x" ? (side < 0 ? "l" : "r") : side < 0 ? "t" : "b";
+  const owners = new Set(
+    ids
+      .map((i) => doc.wires[i][1])
+      .filter((ref) => map.get(ref)[axis] === pos)
+      .map((ref) => ref.split(".")[0]),
+  );
+  for (const part of doc.parts)
+    if (owners.has(part.id)) {
+      const limit = body(part, componentPercent(doc))[edge];
+      if (side * (limit - pos) > 0) pos = limit;
+    }
+  return Math.round(pos + side * approach);
+}
+function layout(doc, map) {
+  const rows = [],
+    dots = [],
+    warnings = new Set();
+  doc.wires.forEach((w, i) => {
+    if (!w[12]) rows.push({ i });
+  });
+  if (rows.length === doc.wires.length) return { rows, dots, warnings };
+  const boxes = doc.parts
+    .filter((p) => !isMark(p.t) && p.t !== "TEXT" && !details(p.t).underlay)
+    .map((p) => body(p, componentPercent(doc)));
+  const byId = new Map(boxes.map((b) => [b.id, b]));
+  const lanes = rows.flatMap(({ i }) =>
+    segments(wirePoints(doc.wires[i], map)),
+  );
+  const rails = groups(doc).map((ids) => {
+    const i = ids[0],
+      r = doc.wires[i][12],
+      k = r.axis,
+      t = other(k),
+      at = r.at;
+    const taps = [],
+      pins = [...pinsFor(doc, ids)].map(([ref, index]) => {
+        const p = map.get(ref),
+          box = byId.get(ref.split(".")[0]);
+        return { ref, index, p, box, start: escape(p, box, r.approach) };
+      });
+    return { i, r, k, t, at, pins, taps };
+  });
+  // Reserve other trunks before planning the individual branches. Route short,
+  // direct taps first, so distant feedback has to go around the local fan-in.
+  const jobs = rails
+    .flatMap((rail) =>
+      rail.pins.map((pin) => ({
+        rail,
+        pin,
+        d: Math.abs(pin.p[rail.k] - rail.at),
+      })),
+    )
+    .sort((a, b) => a.d - b.d);
+  for (const { rail, pin } of jobs) {
+    const { k, t, at, i, r } = rail,
+      { p, start, box, index } = pin;
+    const sign = Math.sign(start[k] - p[k]) || Math.sign(at - p[k]) || 1;
+    const outward = start[t] !== p[t];
+    let best = Infinity,
+      points;
+    function consider(line) {
+      const path = line.filter(
+        (a, j) => !j || a.x !== line[j - 1].x || a.y !== line[j - 1].y,
+      );
+      let cost = path.length * 9;
+      for (const [j, { a, b }] of segments(path).entries()) {
+        cost += Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+        if (cost >= best) return;
+        for (const obstacle of boxes)
+          if ((j || obstacle !== box) && intersects(a, b, obstacle, 5))
+            cost += 1e6;
+        if (cost >= best) return;
+        for (const l of lanes) if (overlap(a, b, l.a, l.b, 7) > 0) cost += 1e5;
+        if (
+          a[k] === b[k] &&
+          rails.some((q) => q.k === k && Math.abs(q.at - a[k]) < 7)
+        )
+          cost += 1e5;
+        if (cost >= best) return;
+      }
+      if (cost < best) {
+        best = cost;
+        points = path;
+      }
+    }
+    const tap =
+      doc.wires[index][12].taps?.[doc.wires[index][0] === pin.ref ? 0 : 1];
+    if (tap != null) {
+      const lane =
+        p[k] +
+        sign * Math.min(Math.abs(start[k] - p[k]), Math.abs(p[k] - at) * 0.5);
+      consider(
+        outward
+          ? [p, { [k]: p[k], [t]: tap }, { [k]: at, [t]: tap }]
+          : [
+              p,
+              { [k]: lane, [t]: p[t] },
+              { [k]: lane, [t]: tap },
+              { [k]: at, [t]: tap },
+            ],
+      );
+    } else {
+      if (!outward && sign * (at - p[k]) >= 0)
+        consider([p, { [k]: at, [t]: p[t] }]);
+      if (outward) consider([p, start, { [k]: at, [t]: start[t] }]);
+      if (best >= 1e5) {
+        const route = doc.wires[index][2],
+          preferred = route?.axis === t ? route.at * 20 : null;
+        const levels = new Set();
+        // Keep authored outside feedback channels when a pin faces away from the rail.
+        if (preferred != null && !outward && sign * (at - p[k]) < 0) {
+          for (let n = 0; n < 12 && best >= 1e5; n++) {
+            const u = start[k] + sign * n * 20;
+            consider([
+              p,
+              { [k]: u, [t]: p[t] },
+              { [k]: u, [t]: preferred },
+              { [k]: at, [t]: preferred },
+            ]);
+          }
+        }
+        for (let n = 1; n <= 12; n++)
+          for (const dir of [-1, 1]) levels.add(start[t] + dir * n * 16);
+        for (const b of boxes) {
+          levels.add((t === "y" ? b.t : b.l) - 12);
+          levels.add((t === "y" ? b.b : b.r) + 12);
+        }
+        const sorted = [...levels]
+          .sort((a, b) => Math.abs(a - p[t]) - Math.abs(b - p[t]))
+          .slice(0, 48);
+        if (preferred != null) sorted.unshift(preferred);
+        for (let n = 0; n < 6 && best >= 1e5; n++) {
+          const u = start[k] + sign * [0, -10, 16, 32, 48, 64][n];
+          for (const v of sorted) {
+            if (outward && (v - start[t]) * (start[t] - p[t]) < 0) continue;
+            if (!outward && v === p[t]) continue;
+            const mid = { [k]: u, [t]: v };
+            consider(
+              outward
+                ? [p, { [k]: p[k], [t]: v }, { [k]: at, [t]: v }]
+                : [p, { [k]: u, [t]: p[t] }, mid, { [k]: at, [t]: v }],
+            );
+          }
+          if (outward || best < 1e5) break;
+        }
+      }
+    }
+    if (!points) points = [p, { [k]: at, [t]: p[t] }];
+    if (best >= 1e5) warnings.add(pin.ref);
+    rail.taps.push(points.at(-1));
+    lanes.push(...segments(points));
+    if (points.length > 1)
+      rows.push({ i: index, owner: i, points, ref: pin.ref });
+  }
+  for (const { i, r, t, taps } of rails) {
+    taps.sort((a, b) => a[t] - b[t]);
+    const a = taps[0],
+      b = taps.at(-1);
+    if (
+      boxes.some((box) => intersects(a, b, box, 3)) ||
+      lanes.some((l) => overlap(a, b, l.a, l.b, 6) > 0)
+    )
+      warnings.add(doc.wires[i][7] || doc.wires[i][0]);
+    lanes.push({ a, b });
+    rows.push({ i, owner: i, points: [a, b], trunk: true });
+    const seen = new Set();
+    for (const p of taps) {
+      if (seen.has(p[t])) continue;
+      seen.add(p[t]);
+      if (
+        (p[t] > a[t] && p[t] < b[t]) ||
+        taps.filter((q) => q[t] === p[t]).length > 1
+      )
+        dots.push({ i, p, r: r.dot });
+    }
+  }
+  return { rows, dots, warnings };
+}
+module.exports = { signals, groups, layout, eligible, anchor };
+
+},
+"./rail-editor":function(module,require){
+const { signals, anchor, eligible, layout } = require("./rails");
+const { esc } = require("./svg");
+const { wireColor } = require("./routes");
+const { spacedWires } = require("./clearance");
+// All changes are staged on copies of wire tuples. No preview writes to storage.
+function previewRails({ doc, map, selection, $, modal, dialog, art, commit }) {
+  const entries = [];
+  for (const ids of signals(doc)) {
+    const selectedWire = ids.find((i) => selection.has("@" + i));
+    let picked = ids.filter(
+      (i) =>
+        eligible(doc.wires[i]) &&
+        (selectedWire != null ||
+          !selection.size ||
+          doc.wires[i]
+            .slice(0, 2)
+            .some((ref) => selection.has(ref.split(".")[0]))),
+    );
+    if (!picked.length) continue;
+    const w = doc.wires[selectedWire ?? picked[0]],
+      old = w[12];
+    if (selectedWire != null && old)
+      picked = picked.filter((i) => {
+        const r = doc.wires[i][12];
+        return r?.axis === old.axis && r.at === old.at;
+      });
+    const locked = picked.some((i) => doc.wires[i][12]?.locked);
+    entries.push({
+      ids: picked,
+      old,
+      locked,
+      name: w[7] || w[0],
+      color: wireColor(w, picked[0], true),
+      checked: !locked && (ids.length > 1 || selection.size > 0),
+    });
+  }
+  entries.sort(
+    (a, b) =>
+      Number(b.checked) - Number(a.checked) ||
+      Number(a.locked) - Number(b.locked),
+  );
+  if (!entries.length)
+    return modal(
+      "Signal rails",
+      "<p>Select a connected component or wire, or clear the selection to see all signals. Cables, manual jumps and wires with a local gap of zero are protected.</p>",
+    );
+  const first = entries[0].old,
+    single = entries.length === 1;
+  modal(
+    "Signal rails",
+    `<div id="railDesk"><div class="railControls">
+ <label>Place rails<select id="railSide"><option value="left">Left of inputs</option><option value="right">Right of inputs</option><option value="top">Above inputs</option><option value="bottom">Below inputs</option></select></label>
+ <label>Spacing <input id="railPitch" type="number" min="10" max="160" value="20"></label>
+ <label>Pin approach <input id="railLead" type="number" min="6" max="120" value="${first?.approach ?? 24}"></label>
+ <label>Dot radius <input id="railDot" type="number" min="2" max="10" value="${first?.dot ?? 4}"></label>
+ <label>First position <input id="railStart" type="number" min="-40000" max="40000" placeholder="Auto" value="${single && first ? first.at : ""}"></label>
+ <small>Drawing units · 20 = one grid cell</small>
+ <div class="railHeading"><strong>${selection.size ? "Selection" : "Drawing"}</strong><button id="railNone">Clear</button><button id="railShared">Shared</button></div>
+ <div id="railList"></div><small>Count = eligible wires. Unchecked signals keep their routes.</small></div>
+ <div class="railStage"><svg id="railPreview" aria-label="Signal rail preview" style="touch-action:none;cursor:grab"></svg><div class="row"><button id="railFit">Fit</button><small>Scroll to zoom · Drag to pan</small><label><input id="railCompare" type="checkbox" checked> Preview</label><label><input id="railZoom" type="checkbox" checked> Focus rails</label></div><div role="status" id="railReport"></div></div>
+ <div class="railFooter"><button id="railCancel">Cancel</button><button class="primary" id="railApply">Apply rails</button></div></div>`,
+  );
+  const side = $("#railSide"),
+    svg = $("#railPreview"),
+    apply = $("#railApply"),
+    report = $("#railReport"),
+    list = $("#railList");
+  if (single && first) side.value = first.axis === "x" ? "left" : "top";
+  let next;
+  $("#railFit").onclick = () => {
+    $("#railZoom").checked = false;
+    paint();
+  };
+  const world = (e) =>
+    new DOMPoint(e.clientX, e.clientY).matrixTransform(
+      svg.getScreenCTM().inverse(),
+    );
+  svg.onwheel = (e) => {
+    e.preventDefault();
+    const p = world(e),
+      b = svg.viewBox.baseVal,
+      k = e.deltaY > 0 ? 1.18 : 1 / 1.18;
+    if (b.width * k < 40 || b.width * k > 160000) return;
+    svg.setAttribute(
+      "viewBox",
+      `${p.x + (b.x - p.x) * k} ${p.y + (b.y - p.y) * k} ${b.width * k} ${b.height * k}`,
+    );
+  };
+  let startPan;
+  svg.onpointerdown = (e) => {
+    svg.setPointerCapture(e.pointerId);
+    startPan = world(e);
+  };
+  svg.onpointermove = (e) => {
+    if (!startPan) return;
+    const p = world(e),
+      b = svg.viewBox.baseVal;
+    b.x += startPan.x - p.x;
+    b.y += startPan.y - p.y;
+  };
+  svg.onlostpointercapture = () => (startPan = null);
+  function paint() {
+    const chosen = entries.filter((e) => e.checked),
+      axis = ["left", "right"].includes(side.value) ? "x" : "y",
+      sign = ["left", "top"].includes(side.value) ? -1 : 1;
+    const pitch = +$("#railPitch").value,
+      approach = +$("#railLead").value,
+      dot = +$("#railDot").value;
+    apply.disabled = true;
+    if (
+      [...$("#railDesk").querySelectorAll("input[type=number]")].some(
+        (el) => !el.validity.valid || (!el.value && el.id !== "railStart"),
+      )
+    ) {
+      report.textContent =
+        "Check the position, spacing, approach and dot size.";
+      return;
+    }
+    const start = $("#railStart").value,
+      show = $("#railCompare").checked;
+    next = doc.wires.slice();
+    const used = new Set();
+    const moving = new Set(chosen.flatMap((e) => e.ids));
+    const occupied = doc.wires.flatMap((w, i) =>
+      !moving.has(i) && w[12]?.axis === axis ? [w[12].at] : [],
+    );
+    for (const e of chosen) {
+      let at = start ? +start : anchor(doc, e.ids, map, axis, sign, approach);
+      while (
+        [...used].some((n) => Math.abs(n - at) < pitch) ||
+        (!start && occupied.some((n) => Math.abs(n - at) < pitch))
+      )
+        at += sign * pitch;
+      if (Math.abs(at) > 40000) {
+        report.textContent = "Rails would exceed the drawing boundary.";
+        return;
+      }
+      used.add(at);
+      for (const i of e.ids) {
+        next[i] = doc.wires[i].slice();
+        const old = doc.wires[i][12];
+        next[i][12] = {
+          axis,
+          at,
+          approach,
+          dot,
+          locked: false,
+          ...(old?.axis === axis && old.taps ? { taps: old.taps } : {}),
+        };
+      }
+    }
+    const preview = { ...doc, wires: show ? next : doc.wires };
+    const plan = layout({ ...preview, wires: spacedWires(preview) }, map);
+    svg.innerHTML = art(false, preview, plan);
+    let b = svg.getBBox();
+    if ($("#railZoom").checked && used.size) {
+      const vals = [...used],
+        lo = Math.min(...vals) - 120,
+        hi = Math.max(...vals) + 120;
+      const ends = chosen.flatMap((e) =>
+        e.ids.map((i) => map.get(doc.wires[i][1])[axis === "x" ? "y" : "x"]),
+      );
+      const top = Math.min(...ends) - 110,
+        bottom = Math.max(...ends) + 110;
+      b =
+        axis === "x"
+          ? { x: lo, y: top, width: hi - lo, height: bottom - top }
+          : { x: top, y: lo, width: bottom - top, height: hi - lo };
+    }
+    svg.setAttribute(
+      "viewBox",
+      `${b.x - 20} ${b.y - 20} ${b.width + 40} ${b.height + 40}`,
+    );
+    const warn = [...plan.warnings];
+    report.textContent = !show
+      ? "Original drawing"
+      : !chosen.length
+        ? "Choose a signal."
+        : `${chosen.length} rails · ${chosen.reduce((n, e) => n + e.ids.length, 0)} wires` +
+          (warn.length
+            ? ` · Check clearance: ${warn.slice(0, 5).join(", ")}${warn.length > 5 ? "…" : ""}`
+            : "");
+    apply.disabled = !show || !chosen.length;
+  }
+  function drawList() {
+    list.innerHTML = entries
+      .map(
+        (e, j) =>
+          `<div class="railEntry"><label title="${esc(e.ids.map((i) => doc.wires[i].slice(0, 2).join(" → ")).join(", "))}"><input type="checkbox" ${e.checked ? "checked" : ""} ${e.locked ? "disabled" : ""}><b style="color:${e.color}">${esc(e.name)}</b> ${e.locked ? "locked" : e.ids.length}</label><button aria-label="Move ${esc(e.name)} up" ${j ? "" : "disabled"}>↑</button><button aria-label="Move ${esc(e.name)} down" ${j === entries.length - 1 ? "disabled" : ""}>↓</button></div>`,
+      )
+      .join("");
+    [...list.children].forEach((row, j) => {
+      row.querySelector("input").onchange = (e) => {
+        entries[j].checked = e.target.checked;
+        paint();
+      };
+      row.querySelectorAll("button").forEach(
+        (btn, k) =>
+          (btn.onclick = () => {
+            const to = j + (k ? 1 : -1);
+            [entries[j], entries[to]] = [entries[to], entries[j]];
+            drawList();
+            paint();
+          }),
+      );
+    });
+  }
+  for (const el of $("#railDesk").querySelectorAll("input,select"))
+    el.oninput = () => {
+      if (el === side) $("#railStart").value = "";
+      paint();
+    };
+  $("#railNone").onclick = () => {
+    entries.forEach((e) => (e.checked = false));
+    drawList();
+    paint();
+  };
+  $("#railShared").onclick = () => {
+    entries.forEach((e) => (e.checked = !e.locked && e.ids.length > 1));
+    drawList();
+    paint();
+  };
+  $("#railCancel").onclick = () => dialog.close();
+  apply.onclick = () => {
+    dialog.close();
+    commit(next);
+  };
+  drawList();
+  paint();
+}
+module.exports = { previewRails };
+
+},
+"./spacing":function(module,require){
+// Boxes include the rendered symbol and its captions, in SVG units. Leave the
+// original grid positions alone unless they violate the requested clearance.
+function spacedPositions(boxes, cells, only, lanes = []) {
+  const fixed = only ? boxes.filter((b) => b.id !== only) : [];
+  const positions = new Map();
+  const gap = cells * 20;
+  for (const box of boxes) {
+    if (only && box.id !== only) continue;
+    const obstacles = fixed.concat(
+      lanes.filter((lane) => !lane.ends.includes(box.id)),
+    );
+    const conflicts = (dx, dy) =>
+      obstacles.filter((b) => {
+        const gap = b.padding ?? cells * 20;
+        return (
+          box.left + dx * 20 < b.right + gap &&
+          box.right + dx * 20 > b.left - gap &&
+          box.top + dy * 20 < b.bottom + gap &&
+          box.bottom + dy * 20 > b.top - gap
+        );
+      });
+    let best;
+    // Search each axis outwards, jumping directly past every blocking edge.
+    for (const [sx, sy] of [
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+      [0, -1],
+    ]) {
+      let distance = 0;
+      while (!best || distance < best.distance) {
+        const dx = sx * distance,
+          dy = sy * distance;
+        if (Math.abs(box.x + dx) > 1000 || Math.abs(box.y + dy) > 1000) break;
+        const hits = conflicts(dx, dy);
+        if (!hits.length) {
+          best = { dx, dy, distance };
+          break;
+        }
+        distance = Math.max(
+          distance + 1,
+          ...hits.map((b) =>
+            Math.ceil(
+              ((b.padding ?? gap) +
+                (sx === 1
+                  ? b.right - box.left
+                  : sx === -1
+                    ? box.right - b.left
+                    : sy === 1
+                      ? b.bottom - box.top
+                      : box.bottom - b.top)) /
+                20,
+            ),
+          ),
+        );
+      }
+    }
+    if (!best)
+      throw Error("Not enough room on this grid. Try a smaller buffer.");
+    const { dx, dy } = best;
+    if (dx || dy) positions.set(box.id, { x: box.x + dx, y: box.y + dy });
+    fixed.push({
+      left: box.left + dx * 20,
+      right: box.right + dx * 20,
+      top: box.top + dy * 20,
+      bottom: box.bottom + dy * 20,
+    });
+  }
+  return positions;
+}
+module.exports = { spacedPositions };
+
+},
+"./logic":function(module,require){
+// Boolean expressions are parsed, never executed as JavaScript.
+const examples = {
+  "Full adder": "P = A XOR B\nSUM = P XOR Cin\nCout = (A & B) | (P & Cin)",
+  Multiplexer: "F = (!S & A) | (S & B)",
+  "JK counter": "state X Y\nJX = 1\nKX = 1\nJY = X\nKY = X",
+  "Parity checker": `state X Y Z
+JX = Y & !I | Z & I
+KX = Y | Z
+JY = X & !Z & !I | !X & !Z & I | !X & Z & !I
+KY = !I | X
+JZ = !X & !Y & !I | !X & Y & I | X & !Y & I
+KZ = X | I
+OUT = X & Y & I | X & Z & !I`,
+};
+const ops = {
+  AND: (a, b) => a & b,
+  AND3: (a, b, c) => a & b & c,
+  OR: (a, b) => a | b,
+  XOR: (a, b) => a ^ b,
+  INV: (a) => 1 - a,
+  NAND: (a, b) => 1 - (a & b),
+  NOR: (a, b) => 1 - (a | b),
+  XNOR: (a, b) => 1 - (a ^ b),
+};
+function compile(text, mode = "direct", useThree = true) {
+  if (text.length > 4000) throw Error("Use at most 4000 characters per block");
+  const equations = new Map(),
+    state = [],
+    inputs = [],
+    gates = [],
+    memo = new Map();
+  const valid = (s) =>
+    /^[A-Za-z][A-Za-z0-9_]{0,17}$/.test(s) &&
+    !/^(AND|OR|XOR|NOT)$/i.test(s) &&
+    !["CLK", "RESET_N", "VCC", "GND"].includes(s);
+  for (const raw of text.split(/\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^state\s/.test(line)) {
+      state.push(...line.split(/\s+/).slice(1));
+      continue;
+    }
+    const [lhs, rhs, ...rest] = line.split("=").map((s) => s.trim());
+    if (!valid(lhs) || !rhs || rest.length || equations.has(lhs))
+      throw Error("Expected a unique output = expression: " + line);
+    equations.set(lhs, rhs);
+  }
+  if (!equations.size) throw Error("Enter an equation");
+  if (
+    state.some(
+      (s) =>
+        !valid(s) ||
+        equations.has(s) ||
+        !equations.has("J" + s) ||
+        !equations.has("K" + s),
+    ) ||
+    new Set(state).size !== state.length
+  )
+    throw Error("Give every unique state bit a J and K equation");
+  const emit = (type, ...args) => {
+    const key = [type, ...args].join(":");
+    if (memo.has(key)) return memo.get(key);
+    if (gates.length >= 160) throw Error("Limit: 160 gates per block");
+    const out = "_" + (gates.length + 1);
+    gates.push({ type, args, out });
+    memo.set(key, out);
+    return out;
+  };
+  function gate(type, ...args) {
+    const [a, b] = args;
+    if (mode === "direct" || type === mode) return emit(type, ...args);
+    const inv = (x) => emit(mode, x, x),
+      combine = (x, y) => emit(mode, x, y);
+    if (type === "INV") return inv(a);
+    if (type === "AND")
+      return mode === "NAND" ? inv(combine(a, b)) : combine(inv(a), inv(b));
+    if (type === "OR")
+      return mode === "NOR" ? inv(combine(a, b)) : combine(inv(a), inv(b));
+    if (type === "XOR")
+      return gate("OR", gate("AND", a, inv(b)), gate("AND", inv(a), b));
+    return inv(gate({ NAND: "AND", NOR: "OR", XNOR: "XOR" }[type], a, b));
+  }
+  const values = new Map(),
+    stack = new Set();
+  function resolve(id) {
+    if (id === "0" || id === "1" || state.includes(id)) return id;
+    if (!valid(id)) throw Error("Invalid or reserved signal: " + id);
+    if (!equations.has(id)) {
+      if (!inputs.includes(id)) inputs.push(id);
+      return id;
+    }
+    if (values.has(id)) return values.get(id);
+    if (stack.has(id)) throw Error("Combinational loop at " + id);
+    stack.add(id);
+    const t =
+      equations
+        .get(id)
+        .replace(/\bNOT\b|¬/gi, "!")
+        .replace(/\bAND\b|[·*]/gi, "&")
+        .replace(/\bOR\b|\+/gi, "|")
+        .replace(/\bXOR\b|⊕/gi, "^")
+        .match(/[A-Za-z]\w*|\S/g) || [];
+    let i = 0;
+    function expr(min = 0) {
+      const token = t[i++];
+      let x;
+      if (token === "!") x = gate("INV", expr(4));
+      else if (token === "(") {
+        x = expr();
+        if (t[i++] !== ")") throw Error("Missing ) in " + id);
+      } else if (["NAND", "NOR", "XNOR"].includes(token) && t[i] === "(") {
+        i++;
+        const a = expr();
+        if (t[i++] !== ",") throw Error("Expected comma");
+        x = gate(token, a, expr());
+        if (t[i++] !== ")") throw Error("Missing )");
+      } else if (token) x = resolve(token);
+      else throw Error("Incomplete expression for " + id);
+      while (t[i] === "'") {
+        i++;
+        x = gate("INV", x);
+      }
+      const rank = { "|": 1, "^": 2, "&": 3 };
+      while (Object.hasOwn(rank, t[i]) && rank[t[i]] >= min) {
+        const op = t[i++],
+          y = expr(rank[op] + 1);
+        if (useThree && mode === "direct" && op === "&" && t[i] === "&") {
+          i++;
+          x = gate("AND3", x, y, expr(4));
+        } else x = gate({ "&": "AND", "|": "OR", "^": "XOR" }[op], x, y);
+      }
+      return x;
+    }
+    const result = expr();
+    if (i !== t.length)
+      throw Error("Unexpected " + t[i] + " in " + id + "; use & for AND");
+    values.set(id, result);
+    stack.delete(id);
+    return result;
+  }
+  for (const key of equations.keys()) resolve(key);
+  if (inputs.length + state.length > 10)
+    throw Error("Limit: 10 inputs and state bits combined");
+
+  const outputs = [...equations.keys()].filter(
+    (k) =>
+      !state.some((s) => k === "J" + s || k === "K" + s) &&
+      ![...equations].some(
+        ([n, r]) => n !== k && new RegExp("\\b" + k + "\\b").test(r),
+      ),
+  );
+  const columns = [...state, ...inputs];
+  function evaluate(bits) {
+    const v = new Map([
+      ["0", 0],
+      ["1", 1],
+      ...columns.map((k, i) => [k, +bits[i]]),
+    ]);
+    for (const g of gates)
+      v.set(g.out, ops[g.type](...g.args.map((k) => v.get(k))));
+    const results = Object.fromEntries(
+      [...values].map(([key, val]) => [key, v.get(val)]),
+    );
+    const next = state
+      .map((k) => (v.get(k) ? 1 - results["K" + k] : results["J" + k]))
+      .join("");
+    return { bits, results, next };
+  }
+  const rows = Array.from({ length: 2 ** columns.length }, (_, i) =>
+    evaluate(columns.length ? i.toString(2).padStart(columns.length, "0") : ""),
+  );
+  return { state, inputs, outputs, values, gates, columns, rows, evaluate };
+}
+// Combine adjacent minterms; greedily cover the on-set without including any zero.
+function simplify(vars, ones) {
+  if (vars.length > 6) throw Error("Simplification supports up to 6 inputs");
+  if (!ones.length) return "0";
+  let terms = new Set(ones);
+  const primes = [];
+  while (terms.size) {
+    const next = new Set();
+    for (const t of terms) {
+      let merged = false;
+      for (let i = 0; i < t.length; i++)
+        if (
+          t[i] !== "-" &&
+          terms.has(t.slice(0, i) + (1 - Number(t[i])) + t.slice(i + 1))
+        ) {
+          next.add(t.slice(0, i) + "-" + t.slice(i + 1));
+          merged = true;
+        }
+      if (!merged) primes.push(t);
+    }
+    terms = next;
+  }
+  const remaining = new Set(ones),
+    product = [];
+  while (remaining.size) {
+    const best = primes
+      .map((t) => ({
+        t,
+        cover: [...remaining].filter((b) =>
+          [...t].every((c, i) => c === "-" || c === b[i]),
+        ),
+      }))
+      .sort((a, b) => b.cover.length - a.cover.length)[0];
+    product.push(
+      [...best.t]
+        .flatMap((c, i) =>
+          c === "-" ? [] : [(c === "0" ? "!" : "") + vars[i]],
+        )
+        .join(" & ") || "1",
+    );
+    best.cover.forEach((b) => remaining.delete(b));
+  }
+  return product.join(" | ");
+}
+module.exports = { compile, examples, simplify };
 
 },
 "./export":function(module,require){
@@ -6303,6 +8623,556 @@ function installExport({ $, modal, dialog, bounds, art, getDocument }) {
   };
 }
 module.exports = { installExport };
+
+},
+"./workspaces":function(module,require){
+const { esc } = require("./svg");
+const { compile, examples, simplify } = require("./logic");
+const { stock, specs, allocate, captions } = require("./packages");
+const { insertBlock } = require("./synthesis");
+const { holes, isBoard, planDip, connectHole } = require("./board-plan");
+const { parse, serialize } = require("./circuit");
+const { details, pins } = require("./components");
+const { connectivity } = require("./diagrams");
+const options = (items) =>
+  items.map((x) => `<option>${esc(x)}</option>`).join("");
+const table = (head, rows) =>
+  `<div class="scrollTable"><table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function install({ $, modal, dialog, read, apply, highlight }) {
+  const safe = (fn) => () => {
+    try {
+      $("#deskError").textContent = "";
+      fn();
+    } catch (e) {
+      $("#deskError").textContent = e.message;
+    }
+  };
+  const clone = () => parse(serialize(read()));
+  $("#logicDesk").onclick = () => {
+    const d = read();
+    modal(
+      "Logic · expressions to ICs",
+      `<div class="desk"><div class="deskLeft"><label>Starter <select id="starter"><option value="">Custom</option>${options(Object.keys(examples))}</select></label>
+   <textarea aria-label="Boolean equations" id="equations" spellcheck="false">${esc(d.equations?.join("\n") ?? examples["Full adder"])}</textarea>
+   <small>One equation per line. Use ! for NOT, &amp; for AND, | for OR, ^ for XOR. For JK, declare state X and define JX and KX.</small>
+   <label>Synthesis <select id="synth"><option value="direct">Direct gates</option><option>NAND</option><option>NOR</option></select></label>
+   <h3>Available logic ICs</h3><small>Stock for this block only. Uncheck a part to exclude it. Other circuits and wire-up are unrestricted.</small>
+   <div id="stock">${Object.entries(stock)
+     .map(([t, n]) => {
+       const qty = d.inventory?.[t] ?? n;
+       return `<label><input type="checkbox" id="use${t}" ${qty ? "checked" : ""}>74${t} · ${specs[t][0]}<input id="qty${t}" aria-label="74${t} quantity" type="number" min="0" max="99" value="${qty || 1}"></label>`;
+     })
+     .join("")}</div>
+   <div class="actions"><button id="analyse">Analyse</button><button id="fitStock">Fit stock</button><button id="saveLogic">Save setup</button></div></div>
+   <div><div class="actions"><button id="drawLogic" class="primary">Add gates</button><button id="drawChips" class="primary">Add IC wire-up</button></div><p>Each adds a new editable block beside your drawing. Existing parts and wire routes stay put.</p><div id="results"></div></div></div><div id="deskError" role="alert"></div>`,
+    );
+    $("#synth").value = d.synthesis || "direct";
+    function config() {
+      const next = clone();
+      next.equations = $("#equations")
+        .value.split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      next.inventory = {};
+      next.synthesis = $("#synth").value;
+      for (const t in stock) {
+        const qty = $("#use" + t).checked ? Number($("#qty" + t).value) : 0;
+        if (!Number.isInteger(qty) || qty < 0 || qty > 99)
+          throw Error("Use whole counts from 0 to 99");
+        next.inventory[t] = qty;
+      }
+      return {
+        next,
+        model: compile(
+          next.equations.join("\n"),
+          next.synthesis,
+          !!next.inventory.LS11,
+        ),
+      };
+    }
+    function analyse() {
+      $("#results").innerHTML = "";
+      const { next, model: m } = config();
+      let summary;
+      try {
+        const { chips, assignments } = allocate(m, next.inventory);
+        summary = `<h3>${m.gates.length} gates · ${chips.length} ICs</h3><details><summary>Allocation and pinout</summary><small>0 = GND, 1 = VCC. PRE and CLR are active low on LS112. Verify pinouts and supply against your specific ICs.</small>${table(
+          ["IC", "Type", "Used", "Spare"],
+          chips.map((c) => [
+            c.id,
+            "74" + c.type,
+            c.used,
+            specs[c.type][1].length - c.used,
+          ]),
+        )}${table(
+          ["Unit", "Function", "Signal", "Pins"],
+          assignments.map((a) => [
+            a.chip + a.unit,
+            a.gate.type,
+            [...m.values].find(([, v]) => v === a.gate.out)?.[0] ?? a.gate.out,
+            a.pins.join(", "),
+          ]),
+        )}${table(
+          ["IC", "Pin", "Role", "Net"],
+          chips.flatMap((c) =>
+            captions(c.type).map((role, i) => [
+              c.id,
+              i + 1,
+              role,
+              c.pins[i + 1] ?? "NC",
+            ]),
+          ),
+        )}</details>`;
+      } catch (e) {
+        summary = `<p class="warning">${esc(e.message)} Gate drawing is still available.</p>`;
+      }
+      const names = [...m.values.keys()];
+      $("#results").innerHTML =
+        summary +
+        `<h3>Truth table · ${m.rows.length} rows</h3>` +
+        table(
+          [...m.columns, ...names, ...(m.state.length ? ["Next"] : [])],
+          m.rows.map((r) => [
+            ...r.bits,
+            ...names.map((k) => r.results[k]),
+            ...(m.state.length ? [r.next] : []),
+          ]),
+        ) +
+        `<h3>Test inputs</h3><div class="actions"><label>${esc(m.inputs.join(" ") || "No inputs")} <input id="bits" maxlength="${m.inputs.length}" value="${"0".repeat(m.inputs.length)}"></label><button id="step">${m.state.length ? "Clock ↓" : "Evaluate"}</button><button id="resetSim">Reset</button></div><pre id="trace"></pre>`;
+      let state = "0".repeat(m.state.length);
+      $("#step").onclick = safe(() => {
+        const input = $("#bits").value;
+        if (input.length !== m.inputs.length || /[^01]/.test(input))
+          throw Error("Enter one binary digit per input");
+        const r = m.evaluate(state + input);
+        $("#trace").textContent +=
+          `${state} ${input} → ${m.outputs.map((k) => k + "=" + r.results[k]).join(" ")} ${r.next}\n`;
+        state = r.next;
+      });
+      $("#resetSim").onclick = () => {
+        state = "0".repeat(m.state.length);
+        $("#trace").textContent = "";
+      };
+      if (m.columns.length <= 6) {
+        const area = document.createElement("div");
+        $("#results").append(area);
+        area.innerHTML =
+          `<h3>Sum of products</h3><small>Greedy cover, not guaranteed minimal</small>` +
+          table(
+            ["Signal", "Equivalent expression"],
+            names.map((k) => [
+              k,
+              simplify(
+                m.columns,
+                m.rows.filter((r) => r.results[k]).map((r) => r.bits),
+              ),
+            ]),
+          );
+        if (m.columns.length >= 2 && m.columns.length <= 4) {
+          const gray = (n) => (n === 1 ? ["0", "1"] : ["00", "01", "11", "10"]),
+            split = Math.floor(m.columns.length / 2),
+            cols = gray(m.columns.length - split);
+          area.innerHTML += `<h3>Karnaugh map</h3><select id="mapOutput">${options(names)}</select><div id="mapTable"></div>`;
+          const map = () => {
+            $("#mapTable").innerHTML = table(
+              [
+                m.columns.slice(0, split).join("") +
+                  " / " +
+                  m.columns.slice(split).join(""),
+                ...cols,
+              ],
+              gray(split).map((row) => [
+                row,
+                ...cols.map(
+                  (col) => m.evaluate(row + col).results[$("#mapOutput").value],
+                ),
+              ]),
+            );
+          };
+          $("#mapOutput").onchange = map;
+          map();
+        }
+      }
+    }
+    $("#starter").onchange = () => {
+      if ($("#starter").value)
+        $("#equations").value = examples[$("#starter").value];
+      safe(analyse)();
+    };
+    $("#analyse").onclick = safe(analyse);
+    $("#fitStock").onclick = safe(() => {
+      const original = $("#synth").value;
+      $("#synth").value = "direct";
+      let best;
+      try {
+        const { next } = config();
+        for (const mode of ["direct", "NAND", "NOR"]) {
+          try {
+            const model = compile(
+              next.equations.join("\n"),
+              mode,
+              !!next.inventory.LS11,
+            );
+            const count = allocate(model, next.inventory).chips.length;
+            if (!best || count < best.count) best = { mode, count };
+          } catch (error) {
+            if (!/Need at least|No package|Limit: 160/.test(error.message))
+              throw error;
+          }
+        }
+      } finally {
+        $("#synth").value = best?.mode || original;
+      }
+      analyse();
+      if (!best)
+        throw Error(
+          "No direct, NAND or NOR plan fits. Increase quantities or change equations.",
+        );
+    });
+    for (const el of document.querySelectorAll("#stock input,#synth"))
+      el.onchange = safe(analyse);
+    $("#equations").oninput = () =>
+      ($("#results").textContent = "Equations changed. Analyse to refresh.");
+    for (const id of ["saveLogic", "drawLogic", "drawChips"])
+      $("#" + id).onclick = safe(() => {
+        const { next, model } = config();
+        const physical = id === "drawChips";
+        apply(
+          id === "saveLogic"
+            ? next
+            : insertBlock(next, model, next.inventory, physical),
+          id === "saveLogic" ? undefined : physical ? "practical" : "academic",
+        );
+        dialog.close();
+      });
+    safe(analyse)();
+    dialog.scrollTop = 0;
+  };
+  $("#buildDesk").onclick = () => {
+    modal(
+      "Build · wire-up & breadboards",
+      `<div id="buildBody"></div><div id="deskError" role="alert"></div>`,
+    );
+    function draw(boardID) {
+      const d = read(),
+        boards = d.parts.filter(isBoard),
+        board = boards.find((b) => b.id === boardID) || boards[0];
+      const nets = connectivity(d),
+        other = d.parts.filter((p) => !isBoard(p));
+      const dips = other.filter((p) =>
+        details(p.t).aliases.includes("dip package"),
+      );
+      $("#buildBody").innerHTML =
+        `<div class="actions"><button class="primary" id="openWireup">Show wire-up</button><button id="csvNets">Connections CSV</button><button id="add15">+ 15 columns</button><button id="add31">+ 31 columns</button></div>
+   <h3>Breadboard planner</h3><p>For any circuit. Log unavailable holes or assign a part pin to a socket. Grey = reserved, orange = connected. Click a reserved hole to release it. Reservations mark space only; check shared strips before connecting.</p>
+   ${board ? `<div class="actions"><select id="boardChoice">${options(boards.map((b) => b.id))}</select><select id="lead"><option value="">Reserve holes</option>${options(nets.parts.filter((p) => other.some((c) => c.id === p.id)).flatMap((p) => p.pins.map((x) => x.ref)))}</select></div><div id="socketMap"></div><div id="capacity"></div>${dips.length ? `<div class="actions"><select id="dipChoice">${options(dips.map((p) => p.id))}</select><button id="seat">Plan DIP across trench</button></div><small>Top view, notch left: pin 1 on row f. Adds explicit pin-to-hole wires; the package drawing stays separate.</small>` : ""}` : "<p>Add a board to start logging space.</p>"}
+   <h3>${d.wires.length} wires · ${nets.nets.length} connected groups</h3><input id="netFind" placeholder="Search a wire name or pin"><div id="connections"></div>`;
+      $("#openWireup").onclick = safe(() => {
+        const next = clone();
+        next.wireup = true;
+        apply(next, "practical");
+        dialog.close();
+        $("#diagramsTab").click();
+      });
+      for (const n of [15, 31])
+        $("#add" + n).onclick = safe(() => {
+          const next = clone();
+          let i = 1;
+          while (next.parts.some((p) => p.id === "Board" + i)) i++;
+          const id = "Board" + i;
+          const y = next.parts.length
+            ? Math.max(...next.parts.map((p) => p.y)) + 24
+            : 0;
+          next.parts.push(parse(`BB${n} ${id} 0 ${y} 0 ${id}`).parts[0]);
+          apply(next, "practical");
+          draw(id);
+        });
+      const list = () => {
+        const q = $("#netFind").value.toLowerCase();
+        $("#connections").innerHTML = d.wires
+          .map(([a, b, , , , , color, name], i) => {
+            const label = `${name || "W" + (i + 1)} · ${a} → ${b}`;
+            return label.toLowerCase().includes(q)
+              ? `<button data-conn="${i}">${esc(label)}</button>`
+              : "";
+          })
+          .join("");
+      };
+      list();
+      $("#netFind").oninput = list;
+      $("#connections").onclick = (e) => {
+        if (e.target.dataset.conn !== undefined)
+          highlight(+e.target.dataset.conn);
+      };
+      $("#csvNets").onclick = () => {
+        const a = document.createElement("a");
+        const text = [
+          "Wire,From,To,Color",
+          ...d.wires.map(([x, y, , , , , color, name], i) =>
+            [name || "W" + (i + 1), x, y, color || "auto"]
+              .map((v) => (/^[+\-=@]/.test(v) ? "'" + v : v))
+              .join(","),
+          ),
+        ].join("\n");
+        a.download = "Flux-connections.csv";
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      };
+      if (!board) return;
+      $("#boardChoice").value = board.id;
+      $("#boardChoice").onchange = () => draw($("#boardChoice").value);
+      const taken = holes(d, board),
+        all = pins(board.t),
+        n = board.t === "BB15" ? 15 : 31;
+      $("#capacity").textContent =
+        `${Object.keys(all).length - taken.size} free of ${Object.keys(all).length} sockets · ${taken.size} in use or reserved`;
+      const rows = ["tp", "tn", ..."abcdefghij", "bp", "bn"];
+      $("#socketMap").innerHTML =
+        '<div class="strip"><b></b>' +
+        Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join("") +
+        "</div>" +
+        rows
+          .map(
+            (r) =>
+              `<div class="strip ${["a", "f", "bp"].includes(r) ? "gap" : ""}"><b>${r}</b>${Array.from(
+                { length: n },
+                (_, i) => {
+                  const k = r + (i + 1),
+                    status = taken.get(k);
+                  return all[k]
+                    ? `<button class="${status === "Reserved" ? "busy" : status ? "linked" : ""}" data-hole="${k}" title="${esc(k + ": " + (status || "Free"))}" aria-label="${esc(k + ": " + (status || "Free"))}"></button>`
+                    : "<span></span>";
+                },
+              ).join("")}</div>`,
+          )
+          .join("");
+      $("#socketMap").onclick = (e) =>
+        safe(() => {
+          const k = e.target.dataset.hole;
+          if (!k) return;
+          const next = clone(),
+            ref = board.id + "." + k;
+          if (taken.get(k) === "Reserved")
+            next.reserved = next.reserved.filter((s) => s !== ref);
+          else if (taken.has(k))
+            throw Error(
+              k +
+                " connected to " +
+                taken.get(k) +
+                ". Remove the wire on the canvas to free it.",
+            );
+          else if ($("#lead").value)
+            connectHole(next, board, k, $("#lead").value);
+          else (next.reserved ??= []).push(ref);
+          const scroll = $("#socketMap").scrollLeft;
+          apply(next, "practical");
+          draw(board.id);
+          $("#socketMap").scrollLeft = scroll;
+        })();
+      if (dips.length)
+        $("#seat").onclick = safe(() => {
+          const next = clone(),
+            part = dips.find((p) => p.id === $("#dipChoice").value);
+          if (
+            next.wires.some(
+              ([a, b]) =>
+                [a, b].some((r) => r.startsWith(part.id + ".")) &&
+                [a, b].some((r) =>
+                  boards.some((bd) => r.startsWith(bd.id + ".")),
+                ),
+            )
+          )
+            throw Error("This package already has breadboard links.");
+          next.wires.push(...planDip(next, board, part));
+          apply(next, "practical");
+          draw(board.id);
+        });
+    }
+    draw();
+  };
+}
+module.exports = { install };
+
+},
+"./synthesis":function(module,require){
+const { parse, serialize } = require("./circuit");
+const { terminals, componentPercent } = require("./geometry");
+const { allocate } = require("./packages");
+// Add an isolated, uniquely named block; never rebuild unrelated drawing parts.
+function insertBlock(doc, model, inventory, physical) {
+  const d = parse(serialize(doc));
+  let prefix = "L",
+    index = 1;
+  while (d.parts.some((p) => p.id.startsWith(prefix)))
+    prefix = "L" + index++ + "_";
+  const left = d.parts.length ? Math.max(...d.parts.map((p) => p.x)) + 25 : -18;
+  const signals = new Map(),
+    locations = new Map(),
+    aliases = new Map();
+  for (const [key, val] of model.values)
+    if (val.startsWith("_")) aliases.set(val, key);
+  const label = (k) =>
+    aliases.get(k) ??
+    (k === "0"
+      ? "GND"
+      : k === "1"
+        ? "VCC"
+        : k.startsWith("_")
+          ? "N" + k.slice(1)
+          : k);
+  const connect = (net, ref) => {
+    if (!signals.has(net)) signals.set(net, []);
+    signals.get(net).push(ref);
+  };
+  function add(type, id, x, y, title) {
+    const part = parse(`${type} ${prefix}${id} ${left + x} ${y} 0 ${title}`)
+      .parts[0];
+    d.parts.push(part);
+    for (const pin of terminals(part, componentPercent(d)))
+      locations.set(pin.ref, { ...pin, side: Math.sign(pin.x - part.x * 20) });
+    return part.id;
+  }
+  let right = 0;
+  if (physical) {
+    const { chips } = allocate(model, inventory);
+    chips.forEach((c, i) => {
+      const x = 16 + (i % 4) * 25;
+      right = Math.max(x, right);
+      const id = add(
+        c.type,
+        c.id,
+        x,
+        Math.floor(i / 4) * 24,
+        prefix + c.id + " · 74" + c.type,
+      );
+      for (const [pin, net] of Object.entries(c.pins))
+        connect(net, id + "." + pin);
+    });
+  } else {
+    const level = new Map(),
+      slots = new Map();
+    model.gates.forEach((g, i) => {
+      const depth = 1 + Math.max(...g.args.map((k) => level.get(k) || 0));
+      level.set(g.out, depth);
+      const y = slots.get(depth) || 0;
+      slots.set(depth, y + 7);
+      const x = depth * 15;
+      right = Math.max(right, x);
+      const id = add(g.type, "G" + (i + 1), x, y, label(g.out));
+      connect(g.out, id + ".y");
+      g.args.forEach((key, j) => connect(key, id + "." + "abc"[j]));
+    });
+    if (model.state.length) {
+      right += 16;
+      model.state.forEach((key, i) => {
+        const id = add("JKFF", "FF" + i, right, i * 14, key);
+        for (const [pin, net] of Object.entries({
+          q: key,
+          j: model.values.get("J" + key),
+          k: model.values.get("K" + key),
+          clk: "CLK",
+          pre: "1",
+          clr: "RESET_N",
+        }))
+          connect(net, id + "." + pin);
+      });
+    }
+  }
+  for (const [i, name] of [...model.outputs, ...model.state].entries())
+    connect(
+      model.values.get(name) ?? name,
+      add("OUT", "Out" + i, right + 15, i * 6, name),
+    );
+  let row = 0;
+  for (const key of [...model.inputs, "CLK", "RESET_N", "1", "0"])
+    if (signals.has(key))
+      connect(
+        key,
+        add(
+          key === "1" ? "VCC" : key === "0" ? "GND" : "IN",
+          "In" + row,
+          0,
+          row++ * 5,
+          label(key),
+        ),
+      );
+  let lane = 0;
+  for (const [key, refs] of signals) {
+    const net = label(key),
+      color =
+        key === "1"
+          ? "red"
+          : key === "0"
+            ? "black"
+            : ["blue", "green", "purple", "amber", "teal"][lane % 5];
+    // Daisy-chain shared physical nodes; a named wire alone never creates connectivity.
+    const ordered = refs
+      .map((ref) => locations.get(ref))
+      .sort((a, b) => a.x - b.x || a.y - b.y);
+    for (let i = 1; i < ordered.length; i++) {
+      const a = ordered[i - 1],
+        b = ordered[i];
+      const escape = (p) =>
+        p.side || (p.ref.endsWith(".pre") || p.ref.endsWith(".clr") ? -1 : 0);
+      const offset = 26 + (lane % 6) * 12,
+        x1 = a.x + escape(a) * offset,
+        x2 = b.x + escape(b) * offset;
+      const gap = (x1 + x2) / 2;
+      let points;
+      if (x1 === x2)
+        points = [
+          { x: x1, y: a.y },
+          { x: x2, y: b.y },
+        ];
+      else if (
+        !physical &&
+        x1 < x2 &&
+        b.x - a.x < 330 &&
+        a.side >= 0 &&
+        b.side <= 0
+      )
+        points = [
+          { x: gap, y: a.y },
+          { x: gap, y: b.y },
+        ];
+      else {
+        const y = physical
+          ? Math.floor(Math.min(a.y, b.y) / 480 + 0.5) * 480 -
+            135 -
+            (lane % 8) * 12
+          : -95 - lane * 14;
+        points = [
+          { x: x1, y: a.y },
+          { x: x1, y },
+          { x: x2, y },
+          { x: x2, y: b.y },
+        ];
+      }
+      d.wires.push([
+        a.ref,
+        b.ref,
+        {
+          points: points.map((p) => ({
+            x: +p.x.toFixed(3),
+            y: +p.y.toFixed(3),
+          })),
+          cable: false,
+        },
+        null,
+        null,
+        null,
+        color,
+        net,
+      ]);
+    }
+    lane++;
+  }
+  if (physical) d.wireup = true;
+  else d.wireLabels = true;
+  return parse(serialize(d));
+}
+module.exports = { insertBlock };
 
 }};const cache=new Map();function require(id){if(!cache.has(id)){const m={exports:{}};cache.set(id,m);factories[id](m,require)}return cache.get(id).exports}require('./app')})();</script>
   </body>
