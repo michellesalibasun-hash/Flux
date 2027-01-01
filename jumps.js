@@ -13,20 +13,26 @@ function segments(points) {
   let length = 0;
   const list = points.slice(1).map((b, i) => {
     const a = points[i],
-      axis = a.x === b.x ? "y" : "x",
-      dir = Math.sign(b[axis] - a[axis]);
-    const size = Math.abs(b[axis] - a[axis]);
-    const seg = { a, axis, dir, size, start: length };
+      dx = b.x - a.x,
+      dy = b.y - a.y,
+      axis = !dx ? "y" : !dy ? "x" : null,
+      size = Math.hypot(dx, dy),
+      dir = Math.sign(dx || dy),
+      ux = dx / size,
+      uy = dy / size;
+    const seg = { a, b, axis, dir, size, ux, uy, start: length };
     length += size;
     return seg;
   });
   return { list, length };
 }
 function at(s, n) {
-  return { ...s.a, [s.axis]: s.a[s.axis] + n * s.dir };
+  if (!n) return s.a;
+  if (n === s.size) return s.b;
+  return { x: s.a.x + n * s.ux, y: s.a.y + n * s.uy };
 }
 function along(s, p) {
-  return (p[s.axis] - s.a[s.axis]) * s.dir;
+  return (p.x - s.a.x) * s.ux + (p.y - s.a.y) * s.uy;
 }
 function fits(s, n, radius) {
   const margin = radius + 3;
@@ -65,7 +71,9 @@ function layoutJumps(wires, pinMap, auto, global = 100, base = 8) {
     bridges.some((b) => Math.abs(b.n - n) < b.radius + radius + 2);
   plans.forEach((p, i) => {
     if (auto)
-      p.list.forEach((s, j) => (s.axis === "x" ? h : v).push({ i, j, s, p }));
+      p.list.forEach(
+        (s, j) => s.axis && (s.axis === "x" ? h : v).push({ i, j, s, p }),
+      );
     for (const [k, { t, size, base: localBase }] of (
       wires[i][3] ?? []
     ).entries()) {
@@ -106,8 +114,24 @@ function layoutJumps(wires, pinMap, auto, global = 100, base = 8) {
     }
   return plans;
 }
-function jumpPath(plan) {
+function jumpPath(plan, radius = 0) {
   const coord = (p) => `${p.x} ${p.y}`;
+  const corners = radius
+    ? plan.list.slice(0, -1).map((s, j) => {
+        const next = plan.list[j + 1];
+        if (Math.abs(s.ux * next.uy - s.uy * next.ux) < 1e-8) return 0;
+        return Math.max(
+          0,
+          Math.min(
+            radius,
+            s.size / 3,
+            next.size / 3,
+            ...plan.bridges[j].map((b) => s.size - b.n - b.radius - 1),
+            ...plan.bridges[j + 1].map((b) => b.n - b.radius - 1),
+          ),
+        );
+      })
+    : [];
   let d = "M" + coord(plan.points[0]);
   plan.list.forEach((s, j) => {
     // Only the overpass detours. The wire underneath retains its original path.
@@ -116,8 +140,28 @@ function jumpPath(plan) {
     )) {
       d += `L${coord(at(s, n - radius))}A${radius} ${radius} 0 0 ${s.dir > 0 ? 1 : 0} ${coord(at(s, n + radius))}`;
     }
-    d += "L" + coord(at(s, s.size));
+    const cut = corners[j];
+    if (cut)
+      d += `L${coord(at(s, s.size - cut))}Q${coord(s.b)} ${coord(at(plan.list[j + 1], cut))}`;
+    else d += "L" + coord(at(s, s.size));
   });
   return d;
 }
-module.exports = { jumpAt, jumpRadius, layoutJumps, jumpPath, sortJumps };
+function previewWirePath(points, radius) {
+  return jumpPath(
+    {
+      points,
+      list: segments(points).list,
+      bridges: points.slice(1).map(() => []),
+    },
+    radius,
+  );
+}
+module.exports = {
+  previewWirePath,
+  jumpAt,
+  jumpRadius,
+  layoutJumps,
+  jumpPath,
+  sortJumps,
+};

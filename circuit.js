@@ -1,3 +1,4 @@
+const { LIMIT, MAX_POINTS, colors, wireNamePattern } = require("./routes");
 const { sortJumps } = require("./jumps");
 const { names } = require("./components");
 const { terminals } = require("./geometry");
@@ -53,6 +54,31 @@ function parse(src) {
     const fail = (m) => {
       throw Error(`Line ${i + 1}: ${m}`);
     };
+    if (s.startsWith("wire-style ")) {
+      if (!/^wire-style (square|rounded)$/.test(s))
+        fail("Expected wire-style square or rounded");
+      if (s.endsWith(" rounded")) doc.roundedWires = true;
+      else delete doc.roundedWires;
+      return;
+    }
+    if (s.startsWith("wire-labels ")) {
+      if (!/^wire-labels (on|off)$/.test(s))
+        fail("Expected wire-labels on or off");
+      if (s.endsWith(" on")) doc.wireLabels = true;
+      else delete doc.wireLabels;
+      return;
+    }
+    if (s.startsWith("wireup ")) {
+      if (!/^wireup (on|off)$/.test(s)) fail("Expected wireup on or off");
+      doc.wireup = s.endsWith(" on");
+      return;
+    }
+    if (s.startsWith("wiring ")) {
+      if (!/^wiring (simple|advanced|perpendicular)$/.test(s))
+        fail("Expected wiring simple or perpendicular");
+      doc.wiring = s.endsWith(" simple") ? "simple" : "perpendicular";
+      return;
+    }
     if (s.startsWith("title ")) {
       doc.title = s.slice(6);
       return;
@@ -166,12 +192,35 @@ function parse(src) {
     terminals(p).forEach((pt) => refs.add(pt.ref));
   });
   for (const [chain, fail] of lines) {
-    let route, jumps, stroke, strokeBase;
+    let route, jumps, stroke, strokeBase, color, name;
     while (chain.at(-1)?.startsWith("@")) {
       const token = chain.pop();
       if (!route && /^@[xy]=-?\d+$/.test(token)) {
         route = { axis: token[1], at: Number(token.slice(3)) };
         if (Math.abs(route.at) > 2000) fail("Route outside grid");
+      } else if (!route && /^@(via|cable)=/.test(token)) {
+        const [kind, raw] = token.slice(1).split("=");
+        if (token.split("=").length !== 2) fail("Invalid route");
+        const entries = raw ? raw.split(";") : [];
+        if (entries.length > MAX_POINTS) fail("Too many waypoints");
+        const points = entries.map((pair) => {
+          if (!/^-?\d+(?:\.\d{1,3})?,-?\d+(?:\.\d{1,3})?$/.test(pair))
+            fail("Expected waypoint x,y in world units");
+          const [x, y] = pair.split(",").map(Number);
+          if (Math.max(Math.abs(x), Math.abs(y)) > LIMIT)
+            fail("Waypoint outside workspace");
+          return { x, y };
+        });
+        if (kind === "via" && !points.length)
+          fail("Expected at least one right-angle waypoint");
+        route = { points, cable: kind === "cable" };
+      } else if (!name && token.startsWith("@name=")) {
+        name = token.slice(6);
+        if (!wireNamePattern.test(name))
+          fail("Invalid wire name (1–24 letters, digits or _+./-)");
+      } else if (!color && token.startsWith("@color=")) {
+        color = token.slice(7);
+        if (!Object.hasOwn(colors, color)) fail("Unknown wire color");
       } else if (!jumps && token.startsWith("@jump=")) {
         const entries = token
           .slice(6)
@@ -204,7 +253,10 @@ function parse(src) {
         strokeBase = readDimension(token.slice(13), fail);
       } else fail("Invalid or repeated wire suffix");
     }
-    if ((route || jumps || stroke || strokeBase) && chain.length !== 2)
+    if (
+      (route || jumps || stroke || strokeBase || color || name) &&
+      chain.length !== 2
+    )
       fail("Wire suffixes need exactly two pins");
     if (chain.length < 2) fail("Wire needs two pins");
     chain.forEach((a, i) => {
@@ -212,24 +264,18 @@ function parse(src) {
       if (i) {
         const b = chain[i - 1];
         if (a === b) fail("Same pin twice");
-        doc.wires.push(
-          strokeBase && strokeBase !== 1
-            ? [
-                b,
-                a,
-                route ?? null,
-                jumps ?? null,
-                stroke && stroke !== 100 ? stroke : null,
-                strokeBase,
-              ]
-            : stroke && stroke !== 100
-              ? [b, a, route ?? null, jumps ?? null, stroke]
-              : jumps
-                ? [b, a, route ?? null, jumps]
-                : route
-                  ? [b, a, route]
-                  : [b, a],
-        );
+        const wire = [
+          b,
+          a,
+          route ?? null,
+          jumps ?? null,
+          stroke && stroke !== 100 ? stroke : null,
+          strokeBase && strokeBase !== 1 ? strokeBase : null,
+          color ?? null,
+          name ?? null,
+        ];
+        while (wire.length > 2 && wire.at(-1) == null) wire.pop();
+        doc.wires.push(wire);
       }
     });
   }
@@ -262,10 +308,14 @@ function serialize(d) {
     ...d.parts
       .filter((p) => p.stroke && p.stroke !== 100)
       .map((p) => `stroke part:${p.id} ${p.stroke}`),
+    ...(d.roundedWires ? ["wire-style rounded"] : []),
+    ...(d.wireLabels ? ["wire-labels on"] : []),
+    ...(d.wireup ? ["wireup on"] : []),
+    ...(d.wiring ? [`wiring ${d.wiring}`] : []),
     ...(d.autoJump ? ["auto-jump on"] : []),
     ...d.wires.map(
-      ([a, b, r, jumps, stroke, strokeBase]) =>
-        `wire ${a} ${b}${r ? " @" + r.axis + "=" + r.at : ""}${
+      ([a, b, r, jumps, stroke, strokeBase, color, name]) =>
+        `wire ${a} ${b}${r?.points ? ` @${r.cable ? "cable" : "via"}=${r.points.map(({ x, y }) => `${x},${y}`).join(";")}` : r ? " @" + r.axis + "=" + r.at : ""}${
           jumps?.length
             ? " @jump=" +
               sortJumps(jumps)
@@ -278,7 +328,7 @@ function serialize(d) {
                 )
                 .join(",")
             : ""
-        }${stroke && stroke !== 100 ? ` @stroke=${stroke}` : ""}${strokeBase && strokeBase !== 1 ? ` @stroke-base=${strokeBase}` : ""}`,
+        }${stroke && stroke !== 100 ? ` @stroke=${stroke}` : ""}${strokeBase && strokeBase !== 1 ? ` @stroke-base=${strokeBase}` : ""}${color ? ` @color=${color}` : ""}${name ? ` @name=${name}` : ""}`,
     ),
   ].join("\n");
 }

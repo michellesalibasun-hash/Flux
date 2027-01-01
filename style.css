@@ -716,3 +716,434 @@ output {
     min-width: 12px;
   }
 }
+
+/* Compact catalog and code tools, shared across all three views. */
+.version {
+  color: #87c7b9;
+  font-size: 11px;
+  font-weight: 650;
+  margin-left: 4px;
+}
+nav {
+  padding-inline: 8px;
+}
+nav button {
+  padding-inline: 5px;
+}
+#partCount {
+  color: #57677b;
+  font-size: 11px;
+  margin: 8px 0 0;
+}
+#parts summary {
+  margin: 13px 0 7px;
+}
+#parts summary small {
+  margin-left: 3px;
+  color: #67798b;
+  font-size: 10px;
+}
+.tiles button {
+  min-width: 0;
+  padding: 4px 2px;
+  gap: 2px;
+}
+.tiles button svg {
+  flex: 0 0 29px;
+  width: min(100%, 56px);
+}
+.tiles button span {
+  line-height: 1.15;
+}
+#diagrams h3 {
+  margin: 0;
+  font-size: 15px;
+}
+#diagrams p {
+  font-size: 12px;
+  color: #57677b;
+}
+#diagramList {
+  display: grid;
+  gap: 8px;
+}
+#diagramList button {
+  display: grid;
+  justify-content: start;
+  gap: 4px;
+  text-align: left;
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+#diagramList button span {
+  font-size: 12px;
+  color: #57677b;
+}
+#codeModes,
+#advancedTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#codeModes button,
+#advancedTools button {
+  min-height: 28px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+#codeModes button[aria-pressed="true"] {
+  color: #006451;
+  border-color: #9ad7ca;
+  background: #e4f7f0;
+}
+#advancedTools[hidden] {
+  display: none;
+}
+#pinResults {
+  max-height: 55vh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+@media (max-width: 1020px) and (min-width: 731px) {
+  #styles {
+    bottom: 69px;
+  }
+}
+
+/* Fit the three sidebar tabs without competing with the canvas toolbar. */
+nav {
+  padding-inline: 5px;
+}
+nav button {
+  font-size: 12px;
+  gap: 4px;
+  white-space: nowrap;
+}
+nav button b {
+  display: none;
+}
+
+#wiringSettings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+}
+#wiringMode,
+#wireColor {
+  font: inherit;
+  border: 1px solid #d5dfdf;
+  border-radius: 5px;
+  background: white;
+  padding: 3px 6px;
+}
+#wireupToggle[aria-pressed="true"],
+#roundedWires[aria-pressed="true"] {
+  background: #126457;
+  color: white;
+}
+#wireupSection:not([hidden]) {
+  display: block;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#spaceRoutes {
+  border: 1px solid var(--line);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+#wireList {
+  display: grid;
+  gap: 4px;
+}
+#wireList button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+#wireList button span {
+  color: var(--wire-ink);
+  font-weight: 700;
+}
+#wireList [aria-pressed="true"] {
+  background: #e4f7f0;
+}
+@media (max-width: 760px) {
+  #styles {
+    max-width: calc(100% - 16px);
+    flex-wrap: wrap;
+  }
+  #styles button {
+    gap: 3px;
+  }
+}
+
+#toolbar #bend {
+  width: auto;
+  gap: 4px;
+  white-space: nowrap;
+}
+#toolbar #bend span {
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  #toolbar #bend span {
+    display: none;
+  }
+  #toolbar #bend {
+    width: 33px;
+  }
+  #styles #roundedWires {
+    padding-inline: 5px;
+  }
+}
+
+/* Theme controls look like a pair of tabbed page markers. */
+#themeSettings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.segmented,
+#codeModes {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  width: fit-content;
+  padding: 3px;
+  border-radius: 12px;
+  background: #edf2f2;
+}
+.segmented button,
+#codeModes button {
+  min-height: 25px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.segmented button[aria-pressed="true"],
+#codeModes button[aria-pressed="true"] {
+  background: white;
+  border-color: var(--line);
+  color: var(--green);
+  box-shadow: 0 1px 2px #24170d19;
+}
+#advancedTools #aiPackage {
+  flex: 1 0 100%;
+  background: var(--mint);
+  color: var(--green);
+  border-color: var(--line);
+  font-weight: 700;
+}
+#aiPackage b svg {
+  width: 15px;
+  height: 15px;
+}
+:where(button, select, input, textarea):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+#wireLabelsToggle[aria-pressed="true"] {
+  background: #126457;
+  color: white;
+}
+/* Bookish: ochre stock, blue-black drafting ink, and oxide-red keys. */
+body[data-theme="bookish"] {
+  --ink: #25353c;
+  --paper: #d9c693;
+  --stock: #cbb681;
+  --deep: #b9a372;
+  --key: #35464b;
+  --oxide: #843e31;
+  --line: #9a865e;
+  --green: #72372b;
+  --mint: #e2cd97;
+  background: var(--stock);
+  color: var(--ink);
+  font:
+    15px "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+}
+[data-theme="bookish"] header {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 3px double var(--deep);
+}
+[data-theme="bookish"] .brand {
+  letter-spacing: 0.02em;
+}
+[data-theme="bookish"] .brand rect {
+  fill: var(--paper);
+}
+[data-theme="bookish"] :is(.version, #saved) {
+  color: var(--paper);
+}
+[data-theme="bookish"] :is(aside, dialog, .float, #hint) {
+  background: var(--stock);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="bookish"] .float {
+  border-radius: 5px;
+  box-shadow: 2px 3px 0 #25353c35;
+}
+[data-theme="bookish"] article {
+  background: var(--paper);
+}
+[data-theme="bookish"] #canvas {
+  background-image: radial-gradient(circle, #8f7f5e 0.64px, transparent 1px);
+}
+[data-theme="bookish"]
+  :is(nav, #wiringSettings, #themeSettings, #scales, .group) {
+  background: var(--deep);
+  border-color: var(--line);
+}
+[data-theme="bookish"]
+  :is(
+    .search,
+    .tiles button,
+    textarea,
+    input:not([type="range"]),
+    select,
+    #diagramList button,
+    #advancedTools button,
+    #prompt,
+    #pinResults,
+    #content pre
+  ) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="bookish"] :is(.segmented, #codeModes) {
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  gap: 5px;
+}
+[data-theme="bookish"]
+  :is(.segmented, #codeModes, #styles, #toolbar, nav)
+  button {
+  --face: var(--key);
+  background: var(--face);
+  color: #f0dca6;
+  border: 1px solid #263237;
+  border-radius: 5px;
+  box-shadow:
+    0 2px 0 #202c30,
+    inset 0 1px 0 #ffffff28;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-weight: 650;
+}
+[data-theme="bookish"]
+  :is(.segmented, #codeModes, #styles, #toolbar, nav)
+  button:is(.active, [aria-pressed="true"]) {
+  --face: var(--oxide);
+  background: var(--face);
+  color: #f8e6b2;
+  border-color: #623329;
+  box-shadow: inset 0 2px 0 #422b29a8;
+  transform: translateY(2px);
+}
+[data-theme="bookish"]
+  :is(.segmented, #codeModes, #styles, #toolbar, nav)
+  button:hover {
+  filter: brightness(1.14);
+}
+[data-theme="bookish"]
+  :is(.segmented, #codeModes, #styles, #toolbar, nav)
+  button:focus-visible {
+  outline: 2px solid var(--oxide);
+  outline-offset: 3px;
+}
+[data-theme="bookish"] :is(#toolbar, #styles, nav) {
+  gap: 3px;
+}
+[data-theme="bookish"] :is(#toolbar, #styles) {
+  padding: 5px;
+}
+[data-theme="bookish"] #styles {
+  max-width: calc(100% - 16px);
+  flex-wrap: wrap;
+}
+[data-theme="bookish"] #styles button {
+  gap: 4px;
+  padding-inline: 8px;
+  font-size: 11px;
+}
+[data-theme="bookish"] nav {
+  padding-block: 4px;
+}
+[data-theme="bookish"] nav button {
+  font-size: 11px;
+}
+[data-theme="bookish"] :is(button.primary, #notice) {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 5px;
+}
+[data-theme="bookish"] #export {
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-theme="bookish"]
+  :is(
+    small,
+    #scales label,
+    #scales output,
+    #diagramList span,
+    #codeHelp,
+    #source small
+  ) {
+  color: #3e4136;
+}
+[data-theme="bookish"] :is(#scales input, #inspector input[type="range"]) {
+  accent-color: var(--oxide);
+}
+[data-theme="bookish"] :is(textarea, pre, code) {
+  font-family: ui-monospace, "Courier New", monospace;
+}
+[data-theme="bookish"] #wireList button[aria-pressed="true"] {
+  background: var(--paper);
+}
+@media (max-width: 760px) {
+  [data-theme="bookish"] #styles button {
+    padding-inline: 5px;
+    gap: 3px;
+    font-size: 10px;
+  }
+  [data-theme="bookish"] #styles button svg {
+    width: 13px;
+  }
+}
+
+[data-theme="bookish"] .tiles button:hover {
+  background: var(--mint);
+}
+[data-theme="bookish"]
+  :is(.tiles svg, #canvas [data-plate="schematic"])
+  [fill="white"] {
+  fill: var(--paper);
+}
+[data-theme="bookish"] .tiles button {
+  border-radius: 4px;
+}
+[data-theme="bookish"] input[type="search"]::placeholder {
+  color: #4f513f;
+}

@@ -68,6 +68,64 @@ for (const t of Object.keys(names))
     for (const tech of [true, false])
       assert(!/undefined|NaN/.test(symbol(t, tech, angle)));
   }
+const { partCatalog } = require("./components");
+const { diagrams, connectivity } = require("./diagrams");
+const catalog = partCatalog();
+assert(catalog.length >= 140);
+assert.equal(new Set(catalog.map((p) => p.type)).size, catalog.length);
+assert.deepEqual(pins("ACSINE"), {});
+assert.equal(
+  catalog.find((p) => p.type === "NE555").pins.find((pin) => pin.key === "3")
+    .name,
+  "OUT",
+);
+assert.equal(Object.keys(pins("UNO")).length, 31);
+assert.equal(Object.keys(pins("NANO")).length, 30);
+assert.equal(Object.keys(pins("BB15")).length, 210);
+assert.equal(Object.keys(pins("BB31")).length, 430);
+assert(!Object.hasOwn(pins("BB31"), "tp16"));
+assert.throws(
+  () => parse("BB31 B 0 0\nNODE x 0 1\nwire B.tp16 x"),
+  /Unknown pin/,
+);
+for (const d of diagrams) {
+  const doc = roundtrip(d.code);
+  // Math labels require a browser canvas; keep this renderer check DOM-free.
+  for (const p of doc.parts) p.label = p.id;
+  for (const [tech, practical] of [
+    [false, false],
+    [true, false],
+    [true, true],
+  ]) {
+    const svg = renderDrawing({ doc, tech, practical, edit: false });
+    assert(!/undefined|NaN|data-pin|data-id=/.test(svg));
+  }
+}
+const wiredBoard = parse(diagrams[0].code);
+const netlist = connectivity(wiredBoard);
+const strip = netlist.nets.find((net) => net.includes("Board.a5"));
+assert(
+  strip.includes("Board.e5") &&
+    strip.includes("LED1.1") &&
+    strip.includes("R1.2"),
+);
+assert(!strip.includes("Board.f5"));
+const power = netlist.nets.find((net) => net.includes("Uno.GND3"));
+assert(power.includes("Board.tn1") && power.includes("Uno.GND1"));
+const splitRails = connectivity(parse("BB31 B 0 0")).nets;
+assert(!splitRails.find((net) => net.includes("B.tp15")).includes("B.tp17"));
+for (const p of wiredBoard.parts) p.label = p.id;
+const practicalSvg = renderDrawing({
+  doc: wiredBoard,
+  tech: true,
+  practical: true,
+  edit: false,
+});
+assert(
+  practicalSvg.indexOf("#fff8e9") <
+    practicalSvg.indexOf('stroke-width="3"><path d="M'),
+);
+assert(practicalSvg.includes("#17615a"));
 const meter = roundtrip(
   "WMC meter 0 0 0 W | 300 W\nIN source -8 -1\nNODE load 8 -1\nR R1 8 4 90\nGND g 8 8\nwire source meter.1\nwire meter.2 load R1.1\nwire load meter.3\nwire R1.2 g meter.4",
 );
@@ -222,8 +280,134 @@ assert(
 for (const suffix of ["0", "500000:49", "500000:201", "500000:1.5"])
   assert.throws(() => parse(crossing + "\nwire a b @jump=" + suffix), /Line/);
 assert.throws(() => parse("scale jumps 201"), /Line/);
+const { routePoints, offsetSegment, suggestedRoute } = require("./routes");
+const routing = parse(
+  `${crossing}\nwiring advanced\nwireup on\nwire a b @via=-90,-45;70,-45 @color=blue\nwire c d @cable=\nwire a d @cable=-40,-30;10,7.125 @color=red`,
+);
+assert.equal(routing.wiring, "perpendicular");
+assert.equal(routing.wireup, true);
+assert.equal(routing.wires.at(-3)[6], "blue");
+assert.deepEqual(routing.wires.at(-2)[2], { points: [], cable: true });
+assert.deepEqual(parse(serialize(routing)), routing);
+for (const suffix of [
+  "@via=",
+  "@via=40001,0",
+  "@via=0.0001,0",
+  "@cable=1",
+  "@color=yellow",
+  "@x=0 @via=1,2",
+  "@via=" + Array(129).fill("1,2").join(";"),
+])
+  assert.throws(() => parse(`${crossing}\nwire a b ${suffix}`), /Line/);
+const start = { x: 0, y: 0 },
+  end = { x: 100, y: 80 };
+const line = routePoints(start, end, [{ x: 40, y: 60 }]);
+assert.deepEqual(line, [
+  start,
+  { x: 40, y: 0 },
+  { x: 40, y: 60 },
+  { x: 100, y: 60 },
+  end,
+]);
+assert.deepEqual(routePoints(start, end, [], true), [start, end]);
+const shifted = routePoints(start, end, offsetSegment(line, 1, 20, 50, false));
+assert.deepEqual(shifted, [
+  start,
+  { x: 60, y: 0 },
+  { x: 60, y: 60 },
+  { x: 100, y: 60 },
+  end,
+]);
+assert.equal(jumpAt([start, end], { x: 50, y: 40 }).t, 500000);
+const lane = suggestedRoute(start, { x: 100, y: 0 }, 0, [
+  { x1: 30, x2: 70, y1: -10, y2: 10 },
+]);
+assert(lane.every((p) => Math.abs(p.y) > 10));
+const overlay = (wireup) =>
+  renderDrawing({
+    doc: routing,
+    tech: true,
+    practical: true,
+    advanced: true,
+    wireup,
+    edit: false,
+  });
+assert(overlay(true).includes('data-wire-number="1"'));
+assert(!overlay(false).includes("data-wire-number"));
+assert(overlay(true).includes('stroke="#245988"'));
+const { bendAt } = require("./routes");
+const { previewWirePath } = require("./jumps");
+assert.deepEqual(bendAt([start, end], { x: 66.375, y: -25 }), [
+  { x: 66.375, y: -25 },
+]);
+assert.equal(bendAt(line, start, 0), null);
+assert.equal(
+  previewWirePath([start, { x: 100, y: 0 }, end], 10),
+  "M0 0L90 0Q100 0 100 10L100 80",
+);
+const oled = parse(diagrams.find((d) => d.name.startsWith("I²C OLED")).code);
+assert.equal(oled.roundedWires, true);
+assert.deepEqual(parse(serialize(oled)), oled);
+assert.throws(() => parse("wire-style curved"), /Line/);
+const renderOLED = (practical) =>
+  renderDrawing({ doc: oled, tech: true, practical, edit: false });
+const oledPractical = renderOLED(true);
+const contact = 'data-contact="Oled.SCL" cx="303" cy="-10"';
+assert(oledPractical.includes(contact));
+assert(
+  oledPractical.indexOf("#101c24") < oledPractical.indexOf('stroke="#245988"'),
+);
+assert(
+  oledPractical.indexOf('stroke="#245988"') < oledPractical.indexOf(contact),
+);
+assert.match(oledPractical, /<path d="M[^"]+Q[^"]+"/);
+assert(!renderOLED(false).includes("data-contact"));
+const roundedBridge = require("./jumps").jumpPath(
+  {
+    points: [start, { x: 100, y: 0 }, end],
+    list: [
+      { a: start, b: { x: 100, y: 0 }, ux: 1, uy: 0, size: 100, dir: 1 },
+      { a: { x: 100, y: 0 }, b: end, ux: 0, uy: 1, size: 80, dir: 1 },
+    ],
+    bridges: [[{ n: 88, radius: 8 }], []],
+  },
+  10,
+);
+assert.equal(roundedBridge, "M0 0L80 0A8 8 0 0 1 96 0L97 0Q100 0 100 3L100 80");
+const { alignAxis } = require("./routes");
+assert.deepEqual(alignAxis({ x: 3, y: 9 }, { x: 23, y: 12 }), { x: 23, y: 9 });
+assert.deepEqual(alignAxis({ x: 3, y: 9 }, { x: 0, y: -11 }), { x: 3, y: -11 });
+assert.deepEqual(bendAt([start, end], { x: 60, y: 30 }, 0, true), [
+  { x: 60, y: 0 },
+]);
+assert.match(serialize(parse("wiring advanced")), /wiring perpendicular/);
+const packageText = require("./ai-package").aiPackage(oled);
+assert(packageText.includes(serialize(oled)));
+assert(packageText.includes('"flux-connectivity-v2"'));
+assert(packageText.includes('"OLEDI2C"'));
+assert(packageText.includes(guide.trim()));
+const namedSource = `${crossing}\nwire-labels on\nwire a b @name=V_OUT @color=blue`;
+const named = parse(namedSource);
+assert.equal(named.wires.at(-1)[7], "V_OUT");
+assert.deepEqual(parse(serialize(named)), named);
+for (const suffix of [
+  "@name=",
+  "@name=<script>",
+  "@name=X @name=Y",
+  `@name=${"X".repeat(25)}`,
+])
+  assert.throws(() => parse(`${crossing}\nwire a b ${suffix}`), /Line/);
+for (const tech of [true, false]) {
+  const draw = (doc) => renderDrawing({ doc, tech, edit: false });
+  assert(draw(named).includes(">V_OUT</text>"));
+  assert(draw(named).includes('stroke="#245988"'));
+  const hidden = parse(namedSource + "\nwire-labels off");
+  assert(!draw(hidden).includes("V_OUT"));
+  assert(!draw(hidden).includes('stroke="#245988"'));
+  assert.deepEqual(connectivity(hidden), connectivity(named));
+}
 new (require("vm").Script)(bundle());
 assert(standalone().includes("function renderDrawing"));
 console.log(
-  "PASS: documentation, prompt, legacy circuit, symbols, registry, annotation validation, export markup, scaling, wire bridges and package syntax",
+  "PASS: documentation, prompt, legacy circuit, symbols, registry, annotation validation, export markup, scaling, wire bridges, practical parts, net export and package syntax",
 );

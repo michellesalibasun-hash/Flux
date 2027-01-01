@@ -7,9 +7,37 @@
 1. On the example filter, press **B**, then drag a dotted frame around the feedback resistor. Select the border, type `Feedback`, press Enter and choose a colour using the square swatch.
 2. Press **K** and drag from one corner of a circuit section to the other. The highlight is translucent. Try moving a resistor inside it: the wire follows the resistor, not the highlight.
 3. Press **N**, click an empty spot and type a reminder. Enter adds a line; click outside or use Ctrl/⌘ + Enter to commit. Drag a corner to make more room.
-4. Try **Technical** and **Academic** at the bottom. Press **F** to fit. Choose **Export → SVG** for a figure and **Export → FluxScript** for the editable source.
+4. Try **Academic**, **Technical**, and **Practical** at the bottom. Press **F** to fit. Choose **Export → SVG** for a figure and **Export → FluxScript** for the editable source.
 
 **Back up your drawing before switching projects.** Flux remembers one current drawing and its style in browser storage when available. It is not a project library or a cloud backup. A different browser, file location or local server may have separate storage. Private browsing and clearing storage may remove your work. Undo history and unapplied code are not saved across reloads. If you see “Not saved”, export immediately.
+
+## What’s new in Flux 2.0
+
+The frozen [Flux V1 release](flux%20V1/Flux.html) is in `flux V1/`. On the same browser origin, Flux 2.0 can read a V1 drawing on first launch but saves to a separate key, so changes in 2.0 do not overwrite V1. Export FluxScript before switching files or origins.
+
+- **Components** stays available in every view. Search by name, type code, or common aliases. Includes IEC and ANSI resistor/fuse variants, power sources, passive and protection variants, logic gates, RF connectors and loads, DIP packages, specific ICs, Arduino Uno/Nano, and 15- and 31-column breadboards. **ACSINE** is an unconnected sine-wave glyph; use **AC** for a wired AC source.
+- **Practical** uses board and package artwork while sharing the same circuit and pin coordinates as Academic and Technical. Use **Diagrams** in any view for editable Arduino LED, 555 oscillator, and bridge rectifier examples. Opening a template replaces the active drawing after confirmation; undo restores the previous drawing.
+- **Code → Simple** gives the basic workflow; **Go crazy** adds the searchable **Pin directory**, a [Part catalog JSON](FluxParts.json) download and **Connectivity JSON** for the applied drawing. Both edit the same FluxScript; switching modes or panels keeps the same draft. JSON exports are for inspection/automation, not a second import language. **Download AI package** creates one text file with the guide, full part and pin catalog, your applied FluxScript and its connectivity. Attach it to a chat with your request. It excludes unapplied drafts and uploads nothing by itself. Use **Theme → Bookish** for a retro physics-plate workspace with ochre paper, blue-black ink, and typewriter keys, or **Classic** for the original palette. The theme is saved in this browser without changing the drawing or its exports.
+
+### Simple and Perpendicular wiring
+
+**Simple** keeps the original two-pin orthogonal workflow. The **Bend** tool works independently of the Wiring selector. Press **E** or click **Bend**, then click a wire to insert a movable point. With that wire selected, click anywhere to route it through that point. Drag a square handle to move it, or **Alt-click** it to remove it. A bend never joins nets. For **Perpendicular** wiring, press **W**, click the first pin, click open space to place waypoints, and click the destination. **Esc** cancels. Hold **Shift** to snap the next waypoint onto the horizontal or vertical axis from the previous point, or to constrain a bend drag. Shift-click commits a right-angle route even in Rounded mode. Legacy `wiring advanced` loads as `wiring perpendicular`.
+
+In **Practical**, switch on **Rounded** for gently curved corners and click-to-route jumpers: click the first pin, add free-angle waypoints, then click the other pin. Turning Rounded off leaves the saved route and endpoints intact. The small colored contact dots mark actual wire ends, even when a board or module has its pads inside its outline. Try **Diagrams → I²C OLED · Arduino wire-up**. The module drawing is generic; check the actual pin order, supply voltage and logic levels before wiring hardware.
+
+In **Academic** and **Technical**, switch on **Wire labels** to show wire colors and names. Select a wire to name it (for example `V_OUT`) or choose a color. Unnamed wires get `W1`, `W2`, etc. Turning the overlay off leaves the saved names and colors intact. Labels and colors export when the overlay is enabled. Names are visual only and never join nets.
+
+**Wire-up** adds wire numbers and a clickable pin-to-pin list in **Diagrams**. **Space unrouted wires** suggests right-angle lanes and tries to avoid intervening parts, without overwriting wire routes. It is not a full autorouter or a rules checker.
+
+FluxScript controls all of this: `wiring perpendicular`, `wire-style rounded`, and `wireup on` are separate directives. `wire Uno.D9 U1.14 @via=-100,-80;240,-80 @color=blue` specifies right-angle waypoints. Use `@cable=-100,-80;240,-80` for free-angle jumpers, or `@cable=` for a direct jumper. Coordinates are SVG world units, 20 per grid cell, with up to 3 decimal places and 128 points per wire. Colors are `red`, `blue`, `green`, `amber`, `purple`, `teal`, and `black`.
+
+**Drawing references:** [IEC 61082-1](https://webstore.iec.ch/en/publication/4469) covers electrotechnical diagram presentation; [IEC 60617](https://std.iec.ch/iec60617) covers graphical symbols. Technical drawings keep angular routes and explicit junctions, consistent with [KiCad’s schematic conventions](https://docs.kicad.org/8.0/en/eeschema/eeschema.html). The optional Practical jumper style is inspired by [Tinkercad Circuits](https://www.tinkercad.com/help-center/wiring), not an IEC requirement. Flux is not certified for IEC compliance.
+
+### Practical wiring
+
+Place **UNO** (R3) or **NANO** (classic), a **BB15** or **BB31**, and components. Press **W** to select pins and holes; zoom in if needed. Or use `wire Uno.D9 Board.a5`. Arduino pins are named, e.g. `D9`, `A0`, `V5`, `V3V3`, `GND1`. DIP IC references are physical pin numbers (e.g. `Timer.3` on NE555 is OUT). Shapes are diagrammatic, not mechanical footprints. Check the exact package/module datasheet before building.
+
+For each board column, holes **a–e** are one connected strip and **f–j** are another. Power prefixes **tp**, **tn**, **bp**, **bn** identify top/bottom positive/negative rails (polarity markings only). BB15 rails are continuous; BB31 rails have a break and no power hole at column 16. The connectivity export includes these fixed links and defined board aliases, but not semiconductor behavior or power checks. A wire must explicitly name or click a hole. Overlapping parts, pins, and wires do not make a connection. Flux does not simulate circuits or produce a PCB layout.
 
 ## Start a circuit from scratch
 
@@ -20,7 +48,7 @@ For a voltage divider, put an input and resistor horizontally, a junction on the
 ## Wiring and selection
 
 - **V** selects. Drag empty canvas to select by component centre or annotation top-left. Shift-click toggles membership. Drag the selection to move; arrows nudge one cell, Shift + arrows five. Ctrl/⌘ + A selects all items. **D** duplicates including internal connections; check new display labels because copied labels can repeat. Delete/Backspace removes selected parts and attached wires. Ctrl/⌘ + Z undoes, Shift + Ctrl/⌘ + Z redoes.
-- **W** connects pins. A crossing or shared coordinate is **not** an electrical connection. Neither are identical labels. Use **J** to place a junction or double-click a wire in Select mode, then click the new branch destination. A two-connection junction can appear as an unmarked bend.
+- **W** connects pins. A crossing or shared coordinate is **not** an electrical connection. Neither are identical labels. Use **J** to place a junction. In Simple wiring, double-click a legacy wire in Select mode to branch, then click the new branch destination. A two-connection junction can appear as an unmarked bend.
 - Drag a wire segment sideways to change its route. Select a wire for **Flip bend**, **Auto route** and Delete. Click an endpoint circle, then a different pin to reconnect; Esc cancels. Avoid routing across component bodies manually. Flux draws connections; it does not simulate or check electrical correctness.
 - **H** or hold Space to pan. Wheel or +/− zooms, the percentage resets zoom, **F** fits the drawing, **G** hides/shows dots. Snapping is independent of grid visibility.
 
@@ -116,6 +144,6 @@ One command per line. `#` at the start of a line is a comment. IDs start with an
 
 ## Export and troubleshooting
 
-Academic uses serif notation and zigzag resistors. Technical uses sans-serif labels and rectangular resistors. Export **SVG** for scalable figures, **PNG** for a white-background raster image, and **FluxScript** for editing. Images exclude selection handles, grid and editor chrome. Fonts may vary across machines. The style is a browser preference, not part of FluxScript.
+Academic uses serif notation and zigzag resistors. Technical uses sans-serif labels and rectangular resistors. Practical adds physical-style board and package artwork. Export **SVG** for scalable figures, **PNG** for a white-background raster image, and **FluxScript** for editing. Images exclude selection handles, grid and editor chrome. Fonts may vary across machines. The style is a browser preference, not part of FluxScript.
 
 If the diagram vanishes, press F. If clicks are placing items, press Esc. If a box won't move, grab its border in Select mode. If a wire appears detached, check actual pin IDs in Code. If a symbol isn't recognised, check case and the table above. If you edited the source but the standalone file didn't change, rebuild following [the developer guide](DEVELOPMENT.md).

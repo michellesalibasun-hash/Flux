@@ -1,0 +1,10037 @@
+{
+  "format": "flux-parts-v2",
+  "parts": [
+    {
+      "type": "R",
+      "name": "Resistor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "C",
+      "name": "Capacitor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "L",
+      "name": "Inductor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "POT",
+      "name": "Variable R",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CP",
+      "name": "Polarized",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CRY",
+      "name": "Crystal",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "RIEC",
+      "name": "Resistor · IEC",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "RANSI",
+      "name": "Resistor · ANSI",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "RHEO",
+      "name": "Rheostat",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "POT3",
+      "name": "Potentiometer · 3 pin",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "key": "w",
+          "x": 0,
+          "y": -40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NTC",
+      "name": "NTC thermistor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PTC",
+      "name": "PTC thermistor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LDR",
+      "name": "Photoresistor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -43,
+        92,
+        76
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "MOV",
+      "name": "Varistor · MOV",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CVAR",
+      "name": "Variable capacitor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CTRI",
+      "name": "Trimmer capacitor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CSUPER",
+      "name": "Supercapacitor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "FEED",
+      "name": "Feedthrough capacitor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "key": "g",
+          "x": 0,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LCORE",
+      "name": "Iron-core inductor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LVAR",
+      "name": "Variable inductor",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "BEAD",
+      "name": "Ferrite bead",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "XFMR",
+      "name": "Transformer",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": 20
+        },
+        {
+          "key": "3",
+          "x": 40,
+          "y": -20
+        },
+        {
+          "key": "4",
+          "x": 40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CHOKE",
+      "name": "Common-mode choke",
+      "group": "Passive",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": 20
+        },
+        {
+          "key": "3",
+          "x": 40,
+          "y": -20
+        },
+        {
+          "key": "4",
+          "x": 40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "V",
+      "name": "DC voltage",
+      "group": "Sources",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "AC",
+      "name": "AC voltage",
+      "group": "Sources",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "I",
+      "name": "Current",
+      "group": "Sources",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "BAT",
+      "name": "Battery",
+      "group": "Sources",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "GND",
+      "name": "Ground",
+      "group": "Sources",
+      "aliases": "",
+      "bounds": [
+        -24,
+        -5,
+        48,
+        36
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "VCC",
+      "name": "Supply",
+      "group": "Sources",
+      "aliases": "",
+      "bounds": [
+        -25,
+        -28,
+        50,
+        37
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "AM",
+      "name": "Ammeter",
+      "group": "Meters",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "VM",
+      "name": "Voltmeter",
+      "group": "Meters",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "WM",
+      "name": "Wattmeter",
+      "group": "Meters",
+      "aliases": "",
+      "bounds": [
+        -44,
+        -44,
+        88,
+        88
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "key": "3",
+          "x": 0,
+          "y": -40
+        },
+        {
+          "key": "4",
+          "x": 0,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "WMC",
+      "name": "Coil wattmeter",
+      "group": "Meters",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -37,
+        92,
+        74
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": -20
+        },
+        {
+          "key": "3",
+          "x": -40,
+          "y": 20
+        },
+        {
+          "key": "4",
+          "x": 40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "D",
+      "name": "Diode",
+      "group": "Semiconductors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LED",
+      "name": "LED",
+      "group": "Semiconductors",
+      "aliases": "",
+      "bounds": [
+        -45,
+        -39,
+        90,
+        60
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "ZD",
+      "name": "Zener",
+      "group": "Semiconductors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "OP",
+      "name": "Op-amp",
+      "group": "Semiconductors",
+      "aliases": "",
+      "bounds": [
+        -86,
+        -86,
+        172,
+        172
+      ],
+      "pins": [
+        {
+          "key": "neg",
+          "x": -80,
+          "y": -40
+        },
+        {
+          "key": "pos",
+          "x": -80,
+          "y": 40
+        },
+        {
+          "key": "out",
+          "x": 80,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NPN",
+      "name": "NPN",
+      "group": "Semiconductors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "b",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "c",
+          "x": 20,
+          "y": -40
+        },
+        {
+          "key": "e",
+          "x": 20,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PNP",
+      "name": "PNP",
+      "group": "Semiconductors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "b",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "c",
+          "x": 20,
+          "y": -40
+        },
+        {
+          "key": "e",
+          "x": 20,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "IN",
+      "name": "Input",
+      "group": "Connections",
+      "aliases": "",
+      "bounds": [
+        -15,
+        -15,
+        30,
+        30
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "OUT",
+      "name": "Output",
+      "group": "Connections",
+      "aliases": "",
+      "bounds": [
+        -15,
+        -15,
+        30,
+        30
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NODE",
+      "name": "Junction",
+      "group": "Connections",
+      "aliases": "",
+      "bounds": [
+        -15,
+        -15,
+        30,
+        30
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SW",
+      "name": "Switch",
+      "group": "Connections",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "FUSE",
+      "name": "Fuse",
+      "group": "Connections",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TEXT",
+      "name": "Label",
+      "group": "Connections",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [],
+      "links": []
+    },
+    {
+      "type": "ACSINE",
+      "name": "AC sine glyph · standalone",
+      "group": "Sources & power",
+      "aliases": "wave alternating signal tilde ac",
+      "bounds": [
+        -38,
+        -24,
+        76,
+        48
+      ],
+      "pins": [],
+      "links": []
+    },
+    {
+      "type": "PULSE",
+      "name": "Pulse source",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TRIANGLE",
+      "name": "Triangle-wave source",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "VDEP",
+      "name": "Dependent voltage source",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "IDEP",
+      "name": "Dependent current source",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "ISINK",
+      "name": "Current sink",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CELL",
+      "name": "Single cell",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SOLAR",
+      "name": "Photovoltaic cell",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "EARTH",
+      "name": "Protective earth",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CHASSIS",
+      "name": "Chassis ground",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DGND",
+      "name": "Digital ground",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "AGND",
+      "name": "Analog ground",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PWRARROW",
+      "name": "Supply arrow",
+      "group": "Sources & power",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SCHOTTKY",
+      "name": "Schottky diode",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TVS",
+      "name": "Bidirectional TVS",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "VARACTOR",
+      "name": "Varactor",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PHOTOD",
+      "name": "Photodiode",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TUNNEL",
+      "name": "Tunnel diode",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NMOS",
+      "name": "N-channel MOSFET",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "g",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "d",
+          "x": 20,
+          "y": -40
+        },
+        {
+          "key": "s",
+          "x": 20,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PMOS",
+      "name": "P-channel MOSFET",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "g",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "d",
+          "x": 20,
+          "y": -40
+        },
+        {
+          "key": "s",
+          "x": 20,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NJFET",
+      "name": "N-channel JFET",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "g",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "d",
+          "x": 20,
+          "y": -40
+        },
+        {
+          "key": "s",
+          "x": 20,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PJFET",
+      "name": "P-channel JFET",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "g",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "d",
+          "x": 20,
+          "y": -40
+        },
+        {
+          "key": "s",
+          "x": 20,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SCR",
+      "name": "SCR thyristor",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "key": "g",
+          "x": 10,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TRIAC",
+      "name": "Triac",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "key": "g",
+          "x": 6,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DIAC",
+      "name": "Diac",
+      "group": "Diodes & transistors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SPSTNC",
+      "name": "SPST normally closed",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PUSHNO",
+      "name": "Pushbutton · normally open",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "PUSHNC",
+      "name": "Pushbutton · normally closed",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SPDT",
+      "name": "SPDT changeover",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "com",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "nc",
+          "x": 40,
+          "y": -20
+        },
+        {
+          "key": "no",
+          "x": 40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DPST",
+      "name": "DPST ganged switch",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -35,
+        92,
+        65
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": -20
+        },
+        {
+          "key": "3",
+          "x": -40,
+          "y": 20
+        },
+        {
+          "key": "4",
+          "x": 40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "RELAY",
+      "name": "Relay · SPDT",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -48,
+        -30,
+        96,
+        79
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "b",
+          "x": 0,
+          "y": -20
+        },
+        {
+          "key": "com",
+          "x": -32,
+          "y": 25
+        },
+        {
+          "key": "nc",
+          "x": 40,
+          "y": 7
+        },
+        {
+          "key": "no",
+          "x": 40,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "BREAKER",
+      "name": "Circuit breaker",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "FUSEIEC",
+      "name": "Fuse · IEC",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "FUSEUS",
+      "name": "Fuse · alternate",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LAMP",
+      "name": "Incandescent lamp",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "MOTOR",
+      "name": "DC motor",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SPEAKER",
+      "name": "Loudspeaker",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "BUZZER",
+      "name": "Piezo buzzer",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HEATER",
+      "name": "Heating element",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "SOLENOID",
+      "name": "Solenoid coil",
+      "group": "Switches, relays & loads",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TP",
+      "name": "Test point",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "ANT",
+      "name": "Antenna",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -23,
+        -49,
+        46,
+        54
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "COAX",
+      "name": "Coax connector",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "sig",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "shield",
+          "x": 0,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "JACK",
+      "name": "Mono jack",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "tip",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "sleeve",
+          "x": -40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "MIC",
+      "name": "Microphone",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LSCOPE",
+      "name": "Oscilloscope input",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NETTAG",
+      "name": "Net marker",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "p",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DELTA",
+      "name": "Delta load · three phase",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "u",
+          "x": 0,
+          "y": -40
+        },
+        {
+          "key": "v",
+          "x": 40,
+          "y": 20
+        },
+        {
+          "key": "w",
+          "x": -40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "WYE",
+      "name": "Wye load · three phase",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "u",
+          "x": 0,
+          "y": -40
+        },
+        {
+          "key": "v",
+          "x": 40,
+          "y": 20
+        },
+        {
+          "key": "w",
+          "x": -40,
+          "y": 20
+        },
+        {
+          "key": "n",
+          "x": 0,
+          "y": 40
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HDR2",
+      "name": "Header · 2 pin",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -25,
+        92,
+        50
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -10
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": 10
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HDR3",
+      "name": "Header · 3 pin",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -35,
+        92,
+        70
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "3",
+          "x": -40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HDR4",
+      "name": "Header · 4 pin",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -30
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": -10
+        },
+        {
+          "key": "3",
+          "x": -40,
+          "y": 10
+        },
+        {
+          "key": "4",
+          "x": -40,
+          "y": 30
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HDR6",
+      "name": "Header · 6 pin",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -65,
+        92,
+        130
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -50
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": -30
+        },
+        {
+          "key": "3",
+          "x": -40,
+          "y": -10
+        },
+        {
+          "key": "4",
+          "x": -40,
+          "y": 10
+        },
+        {
+          "key": "5",
+          "x": -40,
+          "y": 30
+        },
+        {
+          "key": "6",
+          "x": -40,
+          "y": 50
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TERM2",
+      "name": "Screw terminal · 2 pin",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -25,
+        92,
+        50
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -10
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": 10
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TERM3",
+      "name": "Screw terminal · 3 pin",
+      "group": "Probes, RF & connectors",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -35,
+        92,
+        70
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "2",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "3",
+          "x": -40,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "AND",
+      "name": "AND gate",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": -12
+        },
+        {
+          "key": "b",
+          "x": -40,
+          "y": 12
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NAND",
+      "name": "NAND gate",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": -12
+        },
+        {
+          "key": "b",
+          "x": -40,
+          "y": 12
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "OR",
+      "name": "OR gate",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": -12
+        },
+        {
+          "key": "b",
+          "x": -40,
+          "y": 12
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NOR",
+      "name": "NOR gate",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": -12
+        },
+        {
+          "key": "b",
+          "x": -40,
+          "y": 12
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "XOR",
+      "name": "XOR gate",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": -12
+        },
+        {
+          "key": "b",
+          "x": -40,
+          "y": 12
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "XNOR",
+      "name": "XNOR gate",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": -12
+        },
+        {
+          "key": "b",
+          "x": -40,
+          "y": 12
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "BUF",
+      "name": "Buffer",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "INV",
+      "name": "NOT · inverter",
+      "group": "Logic gates",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "a",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "y",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "L7805",
+      "name": "L7805 · TO-220",
+      "group": "Regulators",
+      "aliases": "5V linear regulator",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 0,
+          "y": 40
+        },
+        {
+          "key": "3",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LM317",
+      "name": "LM317 · TO-220",
+      "group": "Regulators",
+      "aliases": "adjustable linear regulator",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": 0,
+          "y": 40
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "key": "3",
+          "x": -40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LEDIR",
+      "name": "Infrared LED",
+      "group": "Optoelectronics",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LASER",
+      "name": "Laser diode",
+      "group": "Optoelectronics",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "2",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "RGBLED",
+      "name": "RGB LED · common cathode",
+      "group": "Optoelectronics",
+      "aliases": "",
+      "bounds": [
+        -46,
+        -45,
+        92,
+        90
+      ],
+      "pins": [
+        {
+          "key": "r",
+          "x": -40,
+          "y": -20
+        },
+        {
+          "key": "g",
+          "x": -40,
+          "y": 0
+        },
+        {
+          "key": "b",
+          "x": -40,
+          "y": 20
+        },
+        {
+          "key": "k",
+          "x": 40,
+          "y": 0
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DIP8",
+      "name": "DIP-8 · generic",
+      "group": "Packages",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DIP14",
+      "name": "DIP-14 · generic",
+      "group": "Packages",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DIP16",
+      "name": "DIP-16 · generic",
+      "group": "Packages",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -96,
+        180,
+        192
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -70
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -50
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -30
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -10
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 10
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 30
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 50
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 70
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 70
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 50
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 30
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": 10
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -10
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -30
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": -50
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": -70
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "DIP28",
+      "name": "DIP-28 · generic",
+      "group": "Packages",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -156,
+        180,
+        312
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -130
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -110
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -90
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -70
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": -50
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": -30
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": -10
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 10
+        },
+        {
+          "key": "9",
+          "x": -84,
+          "y": 30
+        },
+        {
+          "key": "10",
+          "x": -84,
+          "y": 50
+        },
+        {
+          "key": "11",
+          "x": -84,
+          "y": 70
+        },
+        {
+          "key": "12",
+          "x": -84,
+          "y": 90
+        },
+        {
+          "key": "13",
+          "x": -84,
+          "y": 110
+        },
+        {
+          "key": "14",
+          "x": -84,
+          "y": 130
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": 130
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": 110
+        },
+        {
+          "key": "17",
+          "x": 84,
+          "y": 90
+        },
+        {
+          "key": "18",
+          "x": 84,
+          "y": 70
+        },
+        {
+          "key": "19",
+          "x": 84,
+          "y": 50
+        },
+        {
+          "key": "20",
+          "x": 84,
+          "y": 30
+        },
+        {
+          "key": "21",
+          "x": 84,
+          "y": 10
+        },
+        {
+          "key": "22",
+          "x": 84,
+          "y": -10
+        },
+        {
+          "key": "23",
+          "x": 84,
+          "y": -30
+        },
+        {
+          "key": "24",
+          "x": 84,
+          "y": -50
+        },
+        {
+          "key": "25",
+          "x": 84,
+          "y": -70
+        },
+        {
+          "key": "26",
+          "x": 84,
+          "y": -90
+        },
+        {
+          "key": "27",
+          "x": 84,
+          "y": -110
+        },
+        {
+          "key": "28",
+          "x": 84,
+          "y": -130
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "NE555",
+      "name": "NE555 · timer",
+      "group": "ICs · analog & power",
+      "aliases": "dip package LM555 555 timer",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30,
+          "name": "GND"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10,
+          "name": "TRIG"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10,
+          "name": "OUT"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30,
+          "name": "RESET"
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30,
+          "name": "CTRL"
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10,
+          "name": "THR"
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10,
+          "name": "DISCH"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LM358",
+      "name": "LM358 · dual op-amp",
+      "group": "ICs · analog & power",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30,
+          "name": "OUT A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10,
+          "name": "−IN A"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10,
+          "name": "+IN A"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30,
+          "name": "V−"
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30,
+          "name": "+IN B"
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10,
+          "name": "−IN B"
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10,
+          "name": "OUT B"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30,
+          "name": "V+"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LM393",
+      "name": "LM393 · dual comparator",
+      "group": "ICs · analog & power",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30,
+          "name": "OUT A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10,
+          "name": "−IN A"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10,
+          "name": "+IN A"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30,
+          "name": "GND"
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30,
+          "name": "+IN B"
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10,
+          "name": "−IN B"
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10,
+          "name": "OUT B"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "TL072",
+      "name": "TL072 · dual JFET op-amp",
+      "group": "ICs · analog & power",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30,
+          "name": "OUT A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10,
+          "name": "−IN A"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10,
+          "name": "+IN A"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30,
+          "name": "V−"
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30,
+          "name": "+IN B"
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10,
+          "name": "−IN B"
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10,
+          "name": "OUT B"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30,
+          "name": "V+"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LM741",
+      "name": "LM741 · op-amp",
+      "group": "ICs · analog & power",
+      "aliases": "dip package uA741",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30,
+          "name": "OFFSET"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10,
+          "name": "−IN"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10,
+          "name": "+IN"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30,
+          "name": "V−"
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30,
+          "name": "OFFSET"
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10,
+          "name": "OUT"
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10,
+          "name": "V+"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30,
+          "name": "NC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "LM386",
+      "name": "LM386 · audio amplifier",
+      "group": "ICs · analog & power",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30,
+          "name": "GAIN"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10,
+          "name": "−IN"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10,
+          "name": "+IN"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30,
+          "name": "GND"
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30,
+          "name": "OUT"
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10,
+          "name": "VS"
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10,
+          "name": "BYPASS"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30,
+          "name": "GAIN"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "OPTO817",
+      "name": "PC817 · optocoupler",
+      "group": "ICs · analog & power",
+      "aliases": "dip package EL817 isolation",
+      "bounds": [
+        -90,
+        -36,
+        180,
+        72
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -10,
+          "name": "A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": 10,
+          "name": "K"
+        },
+        {
+          "key": "3",
+          "x": 84,
+          "y": 10,
+          "name": "E"
+        },
+        {
+          "key": "4",
+          "x": 84,
+          "y": -10,
+          "name": "C"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "ULN2003",
+      "name": "ULN2003A · Darlington array",
+      "group": "ICs · analog & power",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -96,
+        180,
+        192
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -70,
+          "name": "IN1"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -50,
+          "name": "IN2"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -30,
+          "name": "IN3"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -10,
+          "name": "IN4"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 10,
+          "name": "IN5"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 30,
+          "name": "IN6"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 50,
+          "name": "IN7"
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 70,
+          "name": "GND"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 70,
+          "name": "COM"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 50,
+          "name": "OUT7"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 30,
+          "name": "OUT6"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": 10,
+          "name": "OUT5"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -10,
+          "name": "OUT4"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -30,
+          "name": "OUT3"
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": -50,
+          "name": "OUT2"
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": -70,
+          "name": "OUT1"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "L293D",
+      "name": "L293D · motor driver",
+      "group": "ICs · analog & power",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -96,
+        180,
+        192
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -70,
+          "name": "EN12"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -50,
+          "name": "IN1"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -30,
+          "name": "OUT1"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -10,
+          "name": "GND"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 10,
+          "name": "GND"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 30,
+          "name": "OUT2"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 50,
+          "name": "IN2"
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 70,
+          "name": "VS"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 70,
+          "name": "EN34"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 50,
+          "name": "IN3"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 30,
+          "name": "OUT3"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": 10,
+          "name": "GND"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -10,
+          "name": "GND"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -30,
+          "name": "OUT4"
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": -50,
+          "name": "IN4"
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": -70,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "MCP3008",
+      "name": "MCP3008 · SPI ADC",
+      "group": "ICs · analog & power",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -96,
+        180,
+        192
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -70,
+          "name": "CH0"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -50,
+          "name": "CH1"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -30,
+          "name": "CH2"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -10,
+          "name": "CH3"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 10,
+          "name": "CH4"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 30,
+          "name": "CH5"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 50,
+          "name": "CH6"
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 70,
+          "name": "CH7"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 70,
+          "name": "DGND"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 50,
+          "name": "CS"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 30,
+          "name": "DIN"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": 10,
+          "name": "DOUT"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -10,
+          "name": "CLK"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -30,
+          "name": "AGND"
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": -50,
+          "name": "VREF"
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": -70,
+          "name": "VDD"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC00",
+      "name": "74HC00 · quad NAND",
+      "group": "ICs · digital",
+      "aliases": "dip package 7400 74LS00",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1B"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "1Y"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "2A"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "2B"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "2Y"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "GND"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "3Y"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "3A"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "3B"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "4Y"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "4A"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "4B"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC08",
+      "name": "74HC08 · quad AND",
+      "group": "ICs · digital",
+      "aliases": "dip package 7408",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1B"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "1Y"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "2A"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "2B"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "2Y"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "GND"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "3Y"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "3A"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "3B"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "4Y"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "4A"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "4B"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC32",
+      "name": "74HC32 · quad OR",
+      "group": "ICs · digital",
+      "aliases": "dip package 7432",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1B"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "1Y"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "2A"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "2B"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "2Y"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "GND"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "3Y"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "3A"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "3B"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "4Y"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "4A"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "4B"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC86",
+      "name": "74HC86 · quad XOR",
+      "group": "ICs · digital",
+      "aliases": "dip package 7486",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1B"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "1Y"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "2A"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "2B"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "2Y"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "GND"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "3Y"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "3A"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "3B"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "4Y"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "4A"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "4B"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC04",
+      "name": "74HC04 · hex inverter",
+      "group": "ICs · digital",
+      "aliases": "dip package 7404 NOT",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1Y"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "2A"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "2Y"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "3A"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "3Y"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "GND"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "4Y"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "4A"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "5Y"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "5A"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "6Y"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "6A"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC14",
+      "name": "74HC14 · Schmitt inverter",
+      "group": "ICs · digital",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1Y"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "2A"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "2Y"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "3A"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "3Y"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "GND"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "4Y"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "4A"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "5Y"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "5A"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "6Y"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "6A"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC74",
+      "name": "74HC74 · dual D flip-flop",
+      "group": "ICs · digital",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1CLR"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1D"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "1CLK"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "1PRE"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "1Q"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "1/Q"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "GND"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "2/Q"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "2Q"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "2PRE"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "2CLK"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "2D"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "2CLR"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC595",
+      "name": "74HC595 · shift register",
+      "group": "ICs · digital",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -96,
+        180,
+        192
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -70,
+          "name": "QB"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -50,
+          "name": "QC"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -30,
+          "name": "QD"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -10,
+          "name": "QE"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 10,
+          "name": "QF"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 30,
+          "name": "QG"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 50,
+          "name": "QH"
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 70,
+          "name": "GND"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 70,
+          "name": "QH′"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 50,
+          "name": "SRCLR"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 30,
+          "name": "SRCLK"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": 10,
+          "name": "RCLK"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -10,
+          "name": "OE"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -30,
+          "name": "SER"
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": -50,
+          "name": "QA"
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": -70,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HC138",
+      "name": "74HC138 · 3-to-8 decoder",
+      "group": "ICs · digital",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -96,
+        180,
+        192
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -70,
+          "name": "A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -50,
+          "name": "B"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -30,
+          "name": "C"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -10,
+          "name": "G2A"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 10,
+          "name": "G2B"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 30,
+          "name": "G1"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 50,
+          "name": "Y7"
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 70,
+          "name": "GND"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 70,
+          "name": "Y6"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 50,
+          "name": "Y5"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 30,
+          "name": "Y4"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": 10,
+          "name": "Y3"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -10,
+          "name": "Y2"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -30,
+          "name": "Y1"
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": -50,
+          "name": "Y0"
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": -70,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CD4017",
+      "name": "CD4017 · decade counter",
+      "group": "ICs · digital",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -96,
+        180,
+        192
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -70,
+          "name": "Q5"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -50,
+          "name": "Q1"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -30,
+          "name": "Q0"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -10,
+          "name": "Q2"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 10,
+          "name": "Q6"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 30,
+          "name": "Q7"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 50,
+          "name": "Q3"
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 70,
+          "name": "VSS"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 70,
+          "name": "Q8"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 50,
+          "name": "Q4"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 30,
+          "name": "Q9"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": 10,
+          "name": "CARRY"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -10,
+          "name": "INH"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -30,
+          "name": "CLK"
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": -50,
+          "name": "RESET"
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": -70,
+          "name": "VDD"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "CD4066",
+      "name": "CD4066 · analog switches",
+      "group": "ICs · digital",
+      "aliases": "dip package ",
+      "bounds": [
+        -90,
+        -86,
+        180,
+        172
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -60,
+          "name": "1A"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -40,
+          "name": "1B"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -20,
+          "name": "2B"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 0,
+          "name": "2A"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": 20,
+          "name": "2CTL"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": 40,
+          "name": "3CTL"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": 60,
+          "name": "VSS"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": 60,
+          "name": "3A"
+        },
+        {
+          "key": "9",
+          "x": 84,
+          "y": 40,
+          "name": "3B"
+        },
+        {
+          "key": "10",
+          "x": 84,
+          "y": 20,
+          "name": "4B"
+        },
+        {
+          "key": "11",
+          "x": 84,
+          "y": 0,
+          "name": "4A"
+        },
+        {
+          "key": "12",
+          "x": 84,
+          "y": -20,
+          "name": "4CTL"
+        },
+        {
+          "key": "13",
+          "x": 84,
+          "y": -40,
+          "name": "1CTL"
+        },
+        {
+          "key": "14",
+          "x": 84,
+          "y": -60,
+          "name": "VDD"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "ATMEGA328P",
+      "name": "ATmega328P · DIP-28 MCU",
+      "group": "ICs · digital",
+      "aliases": "dip package arduino uno AVR microcontroller",
+      "bounds": [
+        -90,
+        -156,
+        180,
+        312
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -130,
+          "name": "RESET"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -110,
+          "name": "PD0"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": -90,
+          "name": "PD1"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": -70,
+          "name": "PD2"
+        },
+        {
+          "key": "5",
+          "x": -84,
+          "y": -50,
+          "name": "PD3"
+        },
+        {
+          "key": "6",
+          "x": -84,
+          "y": -30,
+          "name": "PD4"
+        },
+        {
+          "key": "7",
+          "x": -84,
+          "y": -10,
+          "name": "VCC"
+        },
+        {
+          "key": "8",
+          "x": -84,
+          "y": 10,
+          "name": "GND"
+        },
+        {
+          "key": "9",
+          "x": -84,
+          "y": 30,
+          "name": "PB6"
+        },
+        {
+          "key": "10",
+          "x": -84,
+          "y": 50,
+          "name": "PB7"
+        },
+        {
+          "key": "11",
+          "x": -84,
+          "y": 70,
+          "name": "PD5"
+        },
+        {
+          "key": "12",
+          "x": -84,
+          "y": 90,
+          "name": "PD6"
+        },
+        {
+          "key": "13",
+          "x": -84,
+          "y": 110,
+          "name": "PD7"
+        },
+        {
+          "key": "14",
+          "x": -84,
+          "y": 130,
+          "name": "PB0"
+        },
+        {
+          "key": "15",
+          "x": 84,
+          "y": 130,
+          "name": "PB1"
+        },
+        {
+          "key": "16",
+          "x": 84,
+          "y": 110,
+          "name": "PB2"
+        },
+        {
+          "key": "17",
+          "x": 84,
+          "y": 90,
+          "name": "PB3"
+        },
+        {
+          "key": "18",
+          "x": 84,
+          "y": 70,
+          "name": "PB4"
+        },
+        {
+          "key": "19",
+          "x": 84,
+          "y": 50,
+          "name": "PB5"
+        },
+        {
+          "key": "20",
+          "x": 84,
+          "y": 30,
+          "name": "AVCC"
+        },
+        {
+          "key": "21",
+          "x": 84,
+          "y": 10,
+          "name": "AREF"
+        },
+        {
+          "key": "22",
+          "x": 84,
+          "y": -10,
+          "name": "GND"
+        },
+        {
+          "key": "23",
+          "x": 84,
+          "y": -30,
+          "name": "PC0"
+        },
+        {
+          "key": "24",
+          "x": 84,
+          "y": -50,
+          "name": "PC1"
+        },
+        {
+          "key": "25",
+          "x": 84,
+          "y": -70,
+          "name": "PC2"
+        },
+        {
+          "key": "26",
+          "x": 84,
+          "y": -90,
+          "name": "PC3"
+        },
+        {
+          "key": "27",
+          "x": 84,
+          "y": -110,
+          "name": "PC4"
+        },
+        {
+          "key": "28",
+          "x": 84,
+          "y": -130,
+          "name": "PC5"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "ATTINY85",
+      "name": "ATtiny85 · DIP-8 MCU",
+      "group": "ICs · digital",
+      "aliases": "dip package AVR microcontroller",
+      "bounds": [
+        -90,
+        -56,
+        180,
+        112
+      ],
+      "pins": [
+        {
+          "key": "1",
+          "x": -84,
+          "y": -30,
+          "name": "PB5/RST"
+        },
+        {
+          "key": "2",
+          "x": -84,
+          "y": -10,
+          "name": "PB3"
+        },
+        {
+          "key": "3",
+          "x": -84,
+          "y": 10,
+          "name": "PB4"
+        },
+        {
+          "key": "4",
+          "x": -84,
+          "y": 30,
+          "name": "GND"
+        },
+        {
+          "key": "5",
+          "x": 84,
+          "y": 30,
+          "name": "PB0"
+        },
+        {
+          "key": "6",
+          "x": 84,
+          "y": 10,
+          "name": "PB1"
+        },
+        {
+          "key": "7",
+          "x": 84,
+          "y": -10,
+          "name": "PB2"
+        },
+        {
+          "key": "8",
+          "x": 84,
+          "y": -30,
+          "name": "VCC"
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "UNO",
+      "name": "Arduino Uno · R3",
+      "group": "Arduino & modules",
+      "aliases": "uno r3 atmega328 prototyping",
+      "bounds": [
+        -115,
+        -201,
+        230,
+        402
+      ],
+      "pins": [
+        {
+          "key": "IOREF",
+          "x": -97,
+          "y": -120
+        },
+        {
+          "key": "RESET",
+          "x": -97,
+          "y": -100
+        },
+        {
+          "key": "V3V3",
+          "x": -97,
+          "y": -80
+        },
+        {
+          "key": "V5",
+          "x": -97,
+          "y": -60
+        },
+        {
+          "key": "GND1",
+          "x": -97,
+          "y": -40
+        },
+        {
+          "key": "GND2",
+          "x": -97,
+          "y": -20
+        },
+        {
+          "key": "VIN",
+          "x": -97,
+          "y": 0
+        },
+        {
+          "key": "A0",
+          "x": -97,
+          "y": 20
+        },
+        {
+          "key": "A1",
+          "x": -97,
+          "y": 40
+        },
+        {
+          "key": "A2",
+          "x": -97,
+          "y": 60
+        },
+        {
+          "key": "A3",
+          "x": -97,
+          "y": 80
+        },
+        {
+          "key": "A4",
+          "x": -97,
+          "y": 100
+        },
+        {
+          "key": "A5",
+          "x": -97,
+          "y": 120
+        },
+        {
+          "key": "SCL",
+          "x": 97,
+          "y": -170
+        },
+        {
+          "key": "SDA",
+          "x": 97,
+          "y": -150
+        },
+        {
+          "key": "AREF",
+          "x": 97,
+          "y": -130
+        },
+        {
+          "key": "GND3",
+          "x": 97,
+          "y": -110
+        },
+        {
+          "key": "D13",
+          "x": 97,
+          "y": -90
+        },
+        {
+          "key": "D12",
+          "x": 97,
+          "y": -70
+        },
+        {
+          "key": "D11",
+          "x": 97,
+          "y": -50
+        },
+        {
+          "key": "D10",
+          "x": 97,
+          "y": -30
+        },
+        {
+          "key": "D9",
+          "x": 97,
+          "y": -10
+        },
+        {
+          "key": "D8",
+          "x": 97,
+          "y": 10
+        },
+        {
+          "key": "D7",
+          "x": 97,
+          "y": 30
+        },
+        {
+          "key": "D6",
+          "x": 97,
+          "y": 50
+        },
+        {
+          "key": "D5",
+          "x": 97,
+          "y": 70
+        },
+        {
+          "key": "D4",
+          "x": 97,
+          "y": 90
+        },
+        {
+          "key": "D3",
+          "x": 97,
+          "y": 110
+        },
+        {
+          "key": "D2",
+          "x": 97,
+          "y": 130
+        },
+        {
+          "key": "D1",
+          "x": 97,
+          "y": 150
+        },
+        {
+          "key": "D0",
+          "x": 97,
+          "y": 170
+        }
+      ],
+      "links": [
+        [
+          "GND1",
+          "GND2",
+          "GND3"
+        ],
+        [
+          "A4",
+          "SDA"
+        ],
+        [
+          "A5",
+          "SCL"
+        ]
+      ]
+    },
+    {
+      "type": "NANO",
+      "name": "Arduino Nano · classic",
+      "group": "Arduino & modules",
+      "aliases": "nano atmega328 prototyping",
+      "bounds": [
+        -81,
+        -171,
+        162,
+        342
+      ],
+      "pins": [
+        {
+          "key": "D1",
+          "x": -63,
+          "y": -140
+        },
+        {
+          "key": "D0",
+          "x": -63,
+          "y": -120
+        },
+        {
+          "key": "RESET1",
+          "x": -63,
+          "y": -100
+        },
+        {
+          "key": "GND1",
+          "x": -63,
+          "y": -80
+        },
+        {
+          "key": "D2",
+          "x": -63,
+          "y": -60
+        },
+        {
+          "key": "D3",
+          "x": -63,
+          "y": -40
+        },
+        {
+          "key": "D4",
+          "x": -63,
+          "y": -20
+        },
+        {
+          "key": "D5",
+          "x": -63,
+          "y": 0
+        },
+        {
+          "key": "D6",
+          "x": -63,
+          "y": 20
+        },
+        {
+          "key": "D7",
+          "x": -63,
+          "y": 40
+        },
+        {
+          "key": "D8",
+          "x": -63,
+          "y": 60
+        },
+        {
+          "key": "D9",
+          "x": -63,
+          "y": 80
+        },
+        {
+          "key": "D10",
+          "x": -63,
+          "y": 100
+        },
+        {
+          "key": "D11",
+          "x": -63,
+          "y": 120
+        },
+        {
+          "key": "D12",
+          "x": -63,
+          "y": 140
+        },
+        {
+          "key": "VIN",
+          "x": 63,
+          "y": -140
+        },
+        {
+          "key": "GND2",
+          "x": 63,
+          "y": -120
+        },
+        {
+          "key": "RESET2",
+          "x": 63,
+          "y": -100
+        },
+        {
+          "key": "V5",
+          "x": 63,
+          "y": -80
+        },
+        {
+          "key": "A7",
+          "x": 63,
+          "y": -60
+        },
+        {
+          "key": "A6",
+          "x": 63,
+          "y": -40
+        },
+        {
+          "key": "A5",
+          "x": 63,
+          "y": -20
+        },
+        {
+          "key": "A4",
+          "x": 63,
+          "y": 0
+        },
+        {
+          "key": "A3",
+          "x": 63,
+          "y": 20
+        },
+        {
+          "key": "A2",
+          "x": 63,
+          "y": 40
+        },
+        {
+          "key": "A1",
+          "x": 63,
+          "y": 60
+        },
+        {
+          "key": "A0",
+          "x": 63,
+          "y": 80
+        },
+        {
+          "key": "AREF",
+          "x": 63,
+          "y": 100
+        },
+        {
+          "key": "V3V3",
+          "x": 63,
+          "y": 120
+        },
+        {
+          "key": "D13",
+          "x": 63,
+          "y": 140
+        }
+      ],
+      "links": [
+        [
+          "GND1",
+          "GND2"
+        ],
+        [
+          "RESET1",
+          "RESET2"
+        ]
+      ]
+    },
+    {
+      "type": "HC05",
+      "name": "HC-05 · serial Bluetooth",
+      "group": "Arduino & modules",
+      "aliases": "bluetooth uart module",
+      "bounds": [
+        -81,
+        -51,
+        162,
+        102
+      ],
+      "pins": [
+        {
+          "key": "EN",
+          "x": -63,
+          "y": -20
+        },
+        {
+          "key": "VCC",
+          "x": -63,
+          "y": 0
+        },
+        {
+          "key": "GND",
+          "x": -63,
+          "y": 20
+        },
+        {
+          "key": "TXD",
+          "x": 63,
+          "y": -20
+        },
+        {
+          "key": "RXD",
+          "x": 63,
+          "y": 0
+        },
+        {
+          "key": "STATE",
+          "x": 63,
+          "y": 20
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "HCSR04",
+      "name": "HC-SR04 · ultrasonic module",
+      "group": "Arduino & modules",
+      "aliases": "sonar distance sensor",
+      "bounds": [
+        -81,
+        -41,
+        162,
+        82
+      ],
+      "pins": [
+        {
+          "key": "VCC",
+          "x": -63,
+          "y": -10
+        },
+        {
+          "key": "TRIG",
+          "x": -63,
+          "y": 10
+        },
+        {
+          "key": "ECHO",
+          "x": 63,
+          "y": -10
+        },
+        {
+          "key": "GND",
+          "x": 63,
+          "y": 10
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "OLEDI2C",
+      "name": "OLED · I²C module",
+      "group": "Arduino & modules",
+      "aliases": "ssd1306 oled i2c display",
+      "bounds": [
+        -81,
+        -41,
+        162,
+        82
+      ],
+      "pins": [
+        {
+          "key": "GND",
+          "x": -63,
+          "y": -10
+        },
+        {
+          "key": "VCC",
+          "x": -63,
+          "y": 10
+        },
+        {
+          "key": "SCL",
+          "x": 63,
+          "y": -10
+        },
+        {
+          "key": "SDA",
+          "x": 63,
+          "y": 10
+        }
+      ],
+      "links": []
+    },
+    {
+      "type": "BB15",
+      "name": "Breadboard · 15 columns",
+      "group": "Breadboards",
+      "aliases": "solderless protoboard bread board terminal strip power rails",
+      "bounds": [
+        -166,
+        -147,
+        332,
+        294
+      ],
+      "pins": [
+        {
+          "key": "a1",
+          "x": -140,
+          "y": -100
+        },
+        {
+          "key": "b1",
+          "x": -140,
+          "y": -82
+        },
+        {
+          "key": "c1",
+          "x": -140,
+          "y": -64
+        },
+        {
+          "key": "d1",
+          "x": -140,
+          "y": -46
+        },
+        {
+          "key": "e1",
+          "x": -140,
+          "y": -28
+        },
+        {
+          "key": "f1",
+          "x": -140,
+          "y": 28
+        },
+        {
+          "key": "g1",
+          "x": -140,
+          "y": 46
+        },
+        {
+          "key": "h1",
+          "x": -140,
+          "y": 64
+        },
+        {
+          "key": "i1",
+          "x": -140,
+          "y": 82
+        },
+        {
+          "key": "j1",
+          "x": -140,
+          "y": 100
+        },
+        {
+          "key": "a2",
+          "x": -120,
+          "y": -100
+        },
+        {
+          "key": "b2",
+          "x": -120,
+          "y": -82
+        },
+        {
+          "key": "c2",
+          "x": -120,
+          "y": -64
+        },
+        {
+          "key": "d2",
+          "x": -120,
+          "y": -46
+        },
+        {
+          "key": "e2",
+          "x": -120,
+          "y": -28
+        },
+        {
+          "key": "f2",
+          "x": -120,
+          "y": 28
+        },
+        {
+          "key": "g2",
+          "x": -120,
+          "y": 46
+        },
+        {
+          "key": "h2",
+          "x": -120,
+          "y": 64
+        },
+        {
+          "key": "i2",
+          "x": -120,
+          "y": 82
+        },
+        {
+          "key": "j2",
+          "x": -120,
+          "y": 100
+        },
+        {
+          "key": "a3",
+          "x": -100,
+          "y": -100
+        },
+        {
+          "key": "b3",
+          "x": -100,
+          "y": -82
+        },
+        {
+          "key": "c3",
+          "x": -100,
+          "y": -64
+        },
+        {
+          "key": "d3",
+          "x": -100,
+          "y": -46
+        },
+        {
+          "key": "e3",
+          "x": -100,
+          "y": -28
+        },
+        {
+          "key": "f3",
+          "x": -100,
+          "y": 28
+        },
+        {
+          "key": "g3",
+          "x": -100,
+          "y": 46
+        },
+        {
+          "key": "h3",
+          "x": -100,
+          "y": 64
+        },
+        {
+          "key": "i3",
+          "x": -100,
+          "y": 82
+        },
+        {
+          "key": "j3",
+          "x": -100,
+          "y": 100
+        },
+        {
+          "key": "a4",
+          "x": -80,
+          "y": -100
+        },
+        {
+          "key": "b4",
+          "x": -80,
+          "y": -82
+        },
+        {
+          "key": "c4",
+          "x": -80,
+          "y": -64
+        },
+        {
+          "key": "d4",
+          "x": -80,
+          "y": -46
+        },
+        {
+          "key": "e4",
+          "x": -80,
+          "y": -28
+        },
+        {
+          "key": "f4",
+          "x": -80,
+          "y": 28
+        },
+        {
+          "key": "g4",
+          "x": -80,
+          "y": 46
+        },
+        {
+          "key": "h4",
+          "x": -80,
+          "y": 64
+        },
+        {
+          "key": "i4",
+          "x": -80,
+          "y": 82
+        },
+        {
+          "key": "j4",
+          "x": -80,
+          "y": 100
+        },
+        {
+          "key": "a5",
+          "x": -60,
+          "y": -100
+        },
+        {
+          "key": "b5",
+          "x": -60,
+          "y": -82
+        },
+        {
+          "key": "c5",
+          "x": -60,
+          "y": -64
+        },
+        {
+          "key": "d5",
+          "x": -60,
+          "y": -46
+        },
+        {
+          "key": "e5",
+          "x": -60,
+          "y": -28
+        },
+        {
+          "key": "f5",
+          "x": -60,
+          "y": 28
+        },
+        {
+          "key": "g5",
+          "x": -60,
+          "y": 46
+        },
+        {
+          "key": "h5",
+          "x": -60,
+          "y": 64
+        },
+        {
+          "key": "i5",
+          "x": -60,
+          "y": 82
+        },
+        {
+          "key": "j5",
+          "x": -60,
+          "y": 100
+        },
+        {
+          "key": "a6",
+          "x": -40,
+          "y": -100
+        },
+        {
+          "key": "b6",
+          "x": -40,
+          "y": -82
+        },
+        {
+          "key": "c6",
+          "x": -40,
+          "y": -64
+        },
+        {
+          "key": "d6",
+          "x": -40,
+          "y": -46
+        },
+        {
+          "key": "e6",
+          "x": -40,
+          "y": -28
+        },
+        {
+          "key": "f6",
+          "x": -40,
+          "y": 28
+        },
+        {
+          "key": "g6",
+          "x": -40,
+          "y": 46
+        },
+        {
+          "key": "h6",
+          "x": -40,
+          "y": 64
+        },
+        {
+          "key": "i6",
+          "x": -40,
+          "y": 82
+        },
+        {
+          "key": "j6",
+          "x": -40,
+          "y": 100
+        },
+        {
+          "key": "a7",
+          "x": -20,
+          "y": -100
+        },
+        {
+          "key": "b7",
+          "x": -20,
+          "y": -82
+        },
+        {
+          "key": "c7",
+          "x": -20,
+          "y": -64
+        },
+        {
+          "key": "d7",
+          "x": -20,
+          "y": -46
+        },
+        {
+          "key": "e7",
+          "x": -20,
+          "y": -28
+        },
+        {
+          "key": "f7",
+          "x": -20,
+          "y": 28
+        },
+        {
+          "key": "g7",
+          "x": -20,
+          "y": 46
+        },
+        {
+          "key": "h7",
+          "x": -20,
+          "y": 64
+        },
+        {
+          "key": "i7",
+          "x": -20,
+          "y": 82
+        },
+        {
+          "key": "j7",
+          "x": -20,
+          "y": 100
+        },
+        {
+          "key": "a8",
+          "x": 0,
+          "y": -100
+        },
+        {
+          "key": "b8",
+          "x": 0,
+          "y": -82
+        },
+        {
+          "key": "c8",
+          "x": 0,
+          "y": -64
+        },
+        {
+          "key": "d8",
+          "x": 0,
+          "y": -46
+        },
+        {
+          "key": "e8",
+          "x": 0,
+          "y": -28
+        },
+        {
+          "key": "f8",
+          "x": 0,
+          "y": 28
+        },
+        {
+          "key": "g8",
+          "x": 0,
+          "y": 46
+        },
+        {
+          "key": "h8",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "key": "i8",
+          "x": 0,
+          "y": 82
+        },
+        {
+          "key": "j8",
+          "x": 0,
+          "y": 100
+        },
+        {
+          "key": "a9",
+          "x": 20,
+          "y": -100
+        },
+        {
+          "key": "b9",
+          "x": 20,
+          "y": -82
+        },
+        {
+          "key": "c9",
+          "x": 20,
+          "y": -64
+        },
+        {
+          "key": "d9",
+          "x": 20,
+          "y": -46
+        },
+        {
+          "key": "e9",
+          "x": 20,
+          "y": -28
+        },
+        {
+          "key": "f9",
+          "x": 20,
+          "y": 28
+        },
+        {
+          "key": "g9",
+          "x": 20,
+          "y": 46
+        },
+        {
+          "key": "h9",
+          "x": 20,
+          "y": 64
+        },
+        {
+          "key": "i9",
+          "x": 20,
+          "y": 82
+        },
+        {
+          "key": "j9",
+          "x": 20,
+          "y": 100
+        },
+        {
+          "key": "a10",
+          "x": 40,
+          "y": -100
+        },
+        {
+          "key": "b10",
+          "x": 40,
+          "y": -82
+        },
+        {
+          "key": "c10",
+          "x": 40,
+          "y": -64
+        },
+        {
+          "key": "d10",
+          "x": 40,
+          "y": -46
+        },
+        {
+          "key": "e10",
+          "x": 40,
+          "y": -28
+        },
+        {
+          "key": "f10",
+          "x": 40,
+          "y": 28
+        },
+        {
+          "key": "g10",
+          "x": 40,
+          "y": 46
+        },
+        {
+          "key": "h10",
+          "x": 40,
+          "y": 64
+        },
+        {
+          "key": "i10",
+          "x": 40,
+          "y": 82
+        },
+        {
+          "key": "j10",
+          "x": 40,
+          "y": 100
+        },
+        {
+          "key": "a11",
+          "x": 60,
+          "y": -100
+        },
+        {
+          "key": "b11",
+          "x": 60,
+          "y": -82
+        },
+        {
+          "key": "c11",
+          "x": 60,
+          "y": -64
+        },
+        {
+          "key": "d11",
+          "x": 60,
+          "y": -46
+        },
+        {
+          "key": "e11",
+          "x": 60,
+          "y": -28
+        },
+        {
+          "key": "f11",
+          "x": 60,
+          "y": 28
+        },
+        {
+          "key": "g11",
+          "x": 60,
+          "y": 46
+        },
+        {
+          "key": "h11",
+          "x": 60,
+          "y": 64
+        },
+        {
+          "key": "i11",
+          "x": 60,
+          "y": 82
+        },
+        {
+          "key": "j11",
+          "x": 60,
+          "y": 100
+        },
+        {
+          "key": "a12",
+          "x": 80,
+          "y": -100
+        },
+        {
+          "key": "b12",
+          "x": 80,
+          "y": -82
+        },
+        {
+          "key": "c12",
+          "x": 80,
+          "y": -64
+        },
+        {
+          "key": "d12",
+          "x": 80,
+          "y": -46
+        },
+        {
+          "key": "e12",
+          "x": 80,
+          "y": -28
+        },
+        {
+          "key": "f12",
+          "x": 80,
+          "y": 28
+        },
+        {
+          "key": "g12",
+          "x": 80,
+          "y": 46
+        },
+        {
+          "key": "h12",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "key": "i12",
+          "x": 80,
+          "y": 82
+        },
+        {
+          "key": "j12",
+          "x": 80,
+          "y": 100
+        },
+        {
+          "key": "a13",
+          "x": 100,
+          "y": -100
+        },
+        {
+          "key": "b13",
+          "x": 100,
+          "y": -82
+        },
+        {
+          "key": "c13",
+          "x": 100,
+          "y": -64
+        },
+        {
+          "key": "d13",
+          "x": 100,
+          "y": -46
+        },
+        {
+          "key": "e13",
+          "x": 100,
+          "y": -28
+        },
+        {
+          "key": "f13",
+          "x": 100,
+          "y": 28
+        },
+        {
+          "key": "g13",
+          "x": 100,
+          "y": 46
+        },
+        {
+          "key": "h13",
+          "x": 100,
+          "y": 64
+        },
+        {
+          "key": "i13",
+          "x": 100,
+          "y": 82
+        },
+        {
+          "key": "j13",
+          "x": 100,
+          "y": 100
+        },
+        {
+          "key": "a14",
+          "x": 120,
+          "y": -100
+        },
+        {
+          "key": "b14",
+          "x": 120,
+          "y": -82
+        },
+        {
+          "key": "c14",
+          "x": 120,
+          "y": -64
+        },
+        {
+          "key": "d14",
+          "x": 120,
+          "y": -46
+        },
+        {
+          "key": "e14",
+          "x": 120,
+          "y": -28
+        },
+        {
+          "key": "f14",
+          "x": 120,
+          "y": 28
+        },
+        {
+          "key": "g14",
+          "x": 120,
+          "y": 46
+        },
+        {
+          "key": "h14",
+          "x": 120,
+          "y": 64
+        },
+        {
+          "key": "i14",
+          "x": 120,
+          "y": 82
+        },
+        {
+          "key": "j14",
+          "x": 120,
+          "y": 100
+        },
+        {
+          "key": "a15",
+          "x": 140,
+          "y": -100
+        },
+        {
+          "key": "b15",
+          "x": 140,
+          "y": -82
+        },
+        {
+          "key": "c15",
+          "x": 140,
+          "y": -64
+        },
+        {
+          "key": "d15",
+          "x": 140,
+          "y": -46
+        },
+        {
+          "key": "e15",
+          "x": 140,
+          "y": -28
+        },
+        {
+          "key": "f15",
+          "x": 140,
+          "y": 28
+        },
+        {
+          "key": "g15",
+          "x": 140,
+          "y": 46
+        },
+        {
+          "key": "h15",
+          "x": 140,
+          "y": 64
+        },
+        {
+          "key": "i15",
+          "x": 140,
+          "y": 82
+        },
+        {
+          "key": "j15",
+          "x": 140,
+          "y": 100
+        },
+        {
+          "key": "tp1",
+          "x": -140,
+          "y": -130
+        },
+        {
+          "key": "tp2",
+          "x": -120,
+          "y": -130
+        },
+        {
+          "key": "tp3",
+          "x": -100,
+          "y": -130
+        },
+        {
+          "key": "tp4",
+          "x": -80,
+          "y": -130
+        },
+        {
+          "key": "tp5",
+          "x": -60,
+          "y": -130
+        },
+        {
+          "key": "tp6",
+          "x": -40,
+          "y": -130
+        },
+        {
+          "key": "tp7",
+          "x": -20,
+          "y": -130
+        },
+        {
+          "key": "tp8",
+          "x": 0,
+          "y": -130
+        },
+        {
+          "key": "tp9",
+          "x": 20,
+          "y": -130
+        },
+        {
+          "key": "tp10",
+          "x": 40,
+          "y": -130
+        },
+        {
+          "key": "tp11",
+          "x": 60,
+          "y": -130
+        },
+        {
+          "key": "tp12",
+          "x": 80,
+          "y": -130
+        },
+        {
+          "key": "tp13",
+          "x": 100,
+          "y": -130
+        },
+        {
+          "key": "tp14",
+          "x": 120,
+          "y": -130
+        },
+        {
+          "key": "tp15",
+          "x": 140,
+          "y": -130
+        },
+        {
+          "key": "tn1",
+          "x": -140,
+          "y": -116
+        },
+        {
+          "key": "tn2",
+          "x": -120,
+          "y": -116
+        },
+        {
+          "key": "tn3",
+          "x": -100,
+          "y": -116
+        },
+        {
+          "key": "tn4",
+          "x": -80,
+          "y": -116
+        },
+        {
+          "key": "tn5",
+          "x": -60,
+          "y": -116
+        },
+        {
+          "key": "tn6",
+          "x": -40,
+          "y": -116
+        },
+        {
+          "key": "tn7",
+          "x": -20,
+          "y": -116
+        },
+        {
+          "key": "tn8",
+          "x": 0,
+          "y": -116
+        },
+        {
+          "key": "tn9",
+          "x": 20,
+          "y": -116
+        },
+        {
+          "key": "tn10",
+          "x": 40,
+          "y": -116
+        },
+        {
+          "key": "tn11",
+          "x": 60,
+          "y": -116
+        },
+        {
+          "key": "tn12",
+          "x": 80,
+          "y": -116
+        },
+        {
+          "key": "tn13",
+          "x": 100,
+          "y": -116
+        },
+        {
+          "key": "tn14",
+          "x": 120,
+          "y": -116
+        },
+        {
+          "key": "tn15",
+          "x": 140,
+          "y": -116
+        },
+        {
+          "key": "bp1",
+          "x": -140,
+          "y": 116
+        },
+        {
+          "key": "bp2",
+          "x": -120,
+          "y": 116
+        },
+        {
+          "key": "bp3",
+          "x": -100,
+          "y": 116
+        },
+        {
+          "key": "bp4",
+          "x": -80,
+          "y": 116
+        },
+        {
+          "key": "bp5",
+          "x": -60,
+          "y": 116
+        },
+        {
+          "key": "bp6",
+          "x": -40,
+          "y": 116
+        },
+        {
+          "key": "bp7",
+          "x": -20,
+          "y": 116
+        },
+        {
+          "key": "bp8",
+          "x": 0,
+          "y": 116
+        },
+        {
+          "key": "bp9",
+          "x": 20,
+          "y": 116
+        },
+        {
+          "key": "bp10",
+          "x": 40,
+          "y": 116
+        },
+        {
+          "key": "bp11",
+          "x": 60,
+          "y": 116
+        },
+        {
+          "key": "bp12",
+          "x": 80,
+          "y": 116
+        },
+        {
+          "key": "bp13",
+          "x": 100,
+          "y": 116
+        },
+        {
+          "key": "bp14",
+          "x": 120,
+          "y": 116
+        },
+        {
+          "key": "bp15",
+          "x": 140,
+          "y": 116
+        },
+        {
+          "key": "bn1",
+          "x": -140,
+          "y": 130
+        },
+        {
+          "key": "bn2",
+          "x": -120,
+          "y": 130
+        },
+        {
+          "key": "bn3",
+          "x": -100,
+          "y": 130
+        },
+        {
+          "key": "bn4",
+          "x": -80,
+          "y": 130
+        },
+        {
+          "key": "bn5",
+          "x": -60,
+          "y": 130
+        },
+        {
+          "key": "bn6",
+          "x": -40,
+          "y": 130
+        },
+        {
+          "key": "bn7",
+          "x": -20,
+          "y": 130
+        },
+        {
+          "key": "bn8",
+          "x": 0,
+          "y": 130
+        },
+        {
+          "key": "bn9",
+          "x": 20,
+          "y": 130
+        },
+        {
+          "key": "bn10",
+          "x": 40,
+          "y": 130
+        },
+        {
+          "key": "bn11",
+          "x": 60,
+          "y": 130
+        },
+        {
+          "key": "bn12",
+          "x": 80,
+          "y": 130
+        },
+        {
+          "key": "bn13",
+          "x": 100,
+          "y": 130
+        },
+        {
+          "key": "bn14",
+          "x": 120,
+          "y": 130
+        },
+        {
+          "key": "bn15",
+          "x": 140,
+          "y": 130
+        }
+      ],
+      "links": [
+        [
+          "a1",
+          "b1",
+          "c1",
+          "d1",
+          "e1"
+        ],
+        [
+          "f1",
+          "g1",
+          "h1",
+          "i1",
+          "j1"
+        ],
+        [
+          "a2",
+          "b2",
+          "c2",
+          "d2",
+          "e2"
+        ],
+        [
+          "f2",
+          "g2",
+          "h2",
+          "i2",
+          "j2"
+        ],
+        [
+          "a3",
+          "b3",
+          "c3",
+          "d3",
+          "e3"
+        ],
+        [
+          "f3",
+          "g3",
+          "h3",
+          "i3",
+          "j3"
+        ],
+        [
+          "a4",
+          "b4",
+          "c4",
+          "d4",
+          "e4"
+        ],
+        [
+          "f4",
+          "g4",
+          "h4",
+          "i4",
+          "j4"
+        ],
+        [
+          "a5",
+          "b5",
+          "c5",
+          "d5",
+          "e5"
+        ],
+        [
+          "f5",
+          "g5",
+          "h5",
+          "i5",
+          "j5"
+        ],
+        [
+          "a6",
+          "b6",
+          "c6",
+          "d6",
+          "e6"
+        ],
+        [
+          "f6",
+          "g6",
+          "h6",
+          "i6",
+          "j6"
+        ],
+        [
+          "a7",
+          "b7",
+          "c7",
+          "d7",
+          "e7"
+        ],
+        [
+          "f7",
+          "g7",
+          "h7",
+          "i7",
+          "j7"
+        ],
+        [
+          "a8",
+          "b8",
+          "c8",
+          "d8",
+          "e8"
+        ],
+        [
+          "f8",
+          "g8",
+          "h8",
+          "i8",
+          "j8"
+        ],
+        [
+          "a9",
+          "b9",
+          "c9",
+          "d9",
+          "e9"
+        ],
+        [
+          "f9",
+          "g9",
+          "h9",
+          "i9",
+          "j9"
+        ],
+        [
+          "a10",
+          "b10",
+          "c10",
+          "d10",
+          "e10"
+        ],
+        [
+          "f10",
+          "g10",
+          "h10",
+          "i10",
+          "j10"
+        ],
+        [
+          "a11",
+          "b11",
+          "c11",
+          "d11",
+          "e11"
+        ],
+        [
+          "f11",
+          "g11",
+          "h11",
+          "i11",
+          "j11"
+        ],
+        [
+          "a12",
+          "b12",
+          "c12",
+          "d12",
+          "e12"
+        ],
+        [
+          "f12",
+          "g12",
+          "h12",
+          "i12",
+          "j12"
+        ],
+        [
+          "a13",
+          "b13",
+          "c13",
+          "d13",
+          "e13"
+        ],
+        [
+          "f13",
+          "g13",
+          "h13",
+          "i13",
+          "j13"
+        ],
+        [
+          "a14",
+          "b14",
+          "c14",
+          "d14",
+          "e14"
+        ],
+        [
+          "f14",
+          "g14",
+          "h14",
+          "i14",
+          "j14"
+        ],
+        [
+          "a15",
+          "b15",
+          "c15",
+          "d15",
+          "e15"
+        ],
+        [
+          "f15",
+          "g15",
+          "h15",
+          "i15",
+          "j15"
+        ],
+        [
+          "tp1",
+          "tp2",
+          "tp3",
+          "tp4",
+          "tp5",
+          "tp6",
+          "tp7",
+          "tp8",
+          "tp9",
+          "tp10",
+          "tp11",
+          "tp12",
+          "tp13",
+          "tp14",
+          "tp15"
+        ],
+        [
+          "tn1",
+          "tn2",
+          "tn3",
+          "tn4",
+          "tn5",
+          "tn6",
+          "tn7",
+          "tn8",
+          "tn9",
+          "tn10",
+          "tn11",
+          "tn12",
+          "tn13",
+          "tn14",
+          "tn15"
+        ],
+        [
+          "bp1",
+          "bp2",
+          "bp3",
+          "bp4",
+          "bp5",
+          "bp6",
+          "bp7",
+          "bp8",
+          "bp9",
+          "bp10",
+          "bp11",
+          "bp12",
+          "bp13",
+          "bp14",
+          "bp15"
+        ],
+        [
+          "bn1",
+          "bn2",
+          "bn3",
+          "bn4",
+          "bn5",
+          "bn6",
+          "bn7",
+          "bn8",
+          "bn9",
+          "bn10",
+          "bn11",
+          "bn12",
+          "bn13",
+          "bn14",
+          "bn15"
+        ]
+      ]
+    },
+    {
+      "type": "BB31",
+      "name": "Breadboard · 31 columns",
+      "group": "Breadboards",
+      "aliases": "solderless protoboard bread board terminal strip power rails",
+      "bounds": [
+        -326,
+        -147,
+        652,
+        294
+      ],
+      "pins": [
+        {
+          "key": "a1",
+          "x": -300,
+          "y": -100
+        },
+        {
+          "key": "b1",
+          "x": -300,
+          "y": -82
+        },
+        {
+          "key": "c1",
+          "x": -300,
+          "y": -64
+        },
+        {
+          "key": "d1",
+          "x": -300,
+          "y": -46
+        },
+        {
+          "key": "e1",
+          "x": -300,
+          "y": -28
+        },
+        {
+          "key": "f1",
+          "x": -300,
+          "y": 28
+        },
+        {
+          "key": "g1",
+          "x": -300,
+          "y": 46
+        },
+        {
+          "key": "h1",
+          "x": -300,
+          "y": 64
+        },
+        {
+          "key": "i1",
+          "x": -300,
+          "y": 82
+        },
+        {
+          "key": "j1",
+          "x": -300,
+          "y": 100
+        },
+        {
+          "key": "a2",
+          "x": -280,
+          "y": -100
+        },
+        {
+          "key": "b2",
+          "x": -280,
+          "y": -82
+        },
+        {
+          "key": "c2",
+          "x": -280,
+          "y": -64
+        },
+        {
+          "key": "d2",
+          "x": -280,
+          "y": -46
+        },
+        {
+          "key": "e2",
+          "x": -280,
+          "y": -28
+        },
+        {
+          "key": "f2",
+          "x": -280,
+          "y": 28
+        },
+        {
+          "key": "g2",
+          "x": -280,
+          "y": 46
+        },
+        {
+          "key": "h2",
+          "x": -280,
+          "y": 64
+        },
+        {
+          "key": "i2",
+          "x": -280,
+          "y": 82
+        },
+        {
+          "key": "j2",
+          "x": -280,
+          "y": 100
+        },
+        {
+          "key": "a3",
+          "x": -260,
+          "y": -100
+        },
+        {
+          "key": "b3",
+          "x": -260,
+          "y": -82
+        },
+        {
+          "key": "c3",
+          "x": -260,
+          "y": -64
+        },
+        {
+          "key": "d3",
+          "x": -260,
+          "y": -46
+        },
+        {
+          "key": "e3",
+          "x": -260,
+          "y": -28
+        },
+        {
+          "key": "f3",
+          "x": -260,
+          "y": 28
+        },
+        {
+          "key": "g3",
+          "x": -260,
+          "y": 46
+        },
+        {
+          "key": "h3",
+          "x": -260,
+          "y": 64
+        },
+        {
+          "key": "i3",
+          "x": -260,
+          "y": 82
+        },
+        {
+          "key": "j3",
+          "x": -260,
+          "y": 100
+        },
+        {
+          "key": "a4",
+          "x": -240,
+          "y": -100
+        },
+        {
+          "key": "b4",
+          "x": -240,
+          "y": -82
+        },
+        {
+          "key": "c4",
+          "x": -240,
+          "y": -64
+        },
+        {
+          "key": "d4",
+          "x": -240,
+          "y": -46
+        },
+        {
+          "key": "e4",
+          "x": -240,
+          "y": -28
+        },
+        {
+          "key": "f4",
+          "x": -240,
+          "y": 28
+        },
+        {
+          "key": "g4",
+          "x": -240,
+          "y": 46
+        },
+        {
+          "key": "h4",
+          "x": -240,
+          "y": 64
+        },
+        {
+          "key": "i4",
+          "x": -240,
+          "y": 82
+        },
+        {
+          "key": "j4",
+          "x": -240,
+          "y": 100
+        },
+        {
+          "key": "a5",
+          "x": -220,
+          "y": -100
+        },
+        {
+          "key": "b5",
+          "x": -220,
+          "y": -82
+        },
+        {
+          "key": "c5",
+          "x": -220,
+          "y": -64
+        },
+        {
+          "key": "d5",
+          "x": -220,
+          "y": -46
+        },
+        {
+          "key": "e5",
+          "x": -220,
+          "y": -28
+        },
+        {
+          "key": "f5",
+          "x": -220,
+          "y": 28
+        },
+        {
+          "key": "g5",
+          "x": -220,
+          "y": 46
+        },
+        {
+          "key": "h5",
+          "x": -220,
+          "y": 64
+        },
+        {
+          "key": "i5",
+          "x": -220,
+          "y": 82
+        },
+        {
+          "key": "j5",
+          "x": -220,
+          "y": 100
+        },
+        {
+          "key": "a6",
+          "x": -200,
+          "y": -100
+        },
+        {
+          "key": "b6",
+          "x": -200,
+          "y": -82
+        },
+        {
+          "key": "c6",
+          "x": -200,
+          "y": -64
+        },
+        {
+          "key": "d6",
+          "x": -200,
+          "y": -46
+        },
+        {
+          "key": "e6",
+          "x": -200,
+          "y": -28
+        },
+        {
+          "key": "f6",
+          "x": -200,
+          "y": 28
+        },
+        {
+          "key": "g6",
+          "x": -200,
+          "y": 46
+        },
+        {
+          "key": "h6",
+          "x": -200,
+          "y": 64
+        },
+        {
+          "key": "i6",
+          "x": -200,
+          "y": 82
+        },
+        {
+          "key": "j6",
+          "x": -200,
+          "y": 100
+        },
+        {
+          "key": "a7",
+          "x": -180,
+          "y": -100
+        },
+        {
+          "key": "b7",
+          "x": -180,
+          "y": -82
+        },
+        {
+          "key": "c7",
+          "x": -180,
+          "y": -64
+        },
+        {
+          "key": "d7",
+          "x": -180,
+          "y": -46
+        },
+        {
+          "key": "e7",
+          "x": -180,
+          "y": -28
+        },
+        {
+          "key": "f7",
+          "x": -180,
+          "y": 28
+        },
+        {
+          "key": "g7",
+          "x": -180,
+          "y": 46
+        },
+        {
+          "key": "h7",
+          "x": -180,
+          "y": 64
+        },
+        {
+          "key": "i7",
+          "x": -180,
+          "y": 82
+        },
+        {
+          "key": "j7",
+          "x": -180,
+          "y": 100
+        },
+        {
+          "key": "a8",
+          "x": -160,
+          "y": -100
+        },
+        {
+          "key": "b8",
+          "x": -160,
+          "y": -82
+        },
+        {
+          "key": "c8",
+          "x": -160,
+          "y": -64
+        },
+        {
+          "key": "d8",
+          "x": -160,
+          "y": -46
+        },
+        {
+          "key": "e8",
+          "x": -160,
+          "y": -28
+        },
+        {
+          "key": "f8",
+          "x": -160,
+          "y": 28
+        },
+        {
+          "key": "g8",
+          "x": -160,
+          "y": 46
+        },
+        {
+          "key": "h8",
+          "x": -160,
+          "y": 64
+        },
+        {
+          "key": "i8",
+          "x": -160,
+          "y": 82
+        },
+        {
+          "key": "j8",
+          "x": -160,
+          "y": 100
+        },
+        {
+          "key": "a9",
+          "x": -140,
+          "y": -100
+        },
+        {
+          "key": "b9",
+          "x": -140,
+          "y": -82
+        },
+        {
+          "key": "c9",
+          "x": -140,
+          "y": -64
+        },
+        {
+          "key": "d9",
+          "x": -140,
+          "y": -46
+        },
+        {
+          "key": "e9",
+          "x": -140,
+          "y": -28
+        },
+        {
+          "key": "f9",
+          "x": -140,
+          "y": 28
+        },
+        {
+          "key": "g9",
+          "x": -140,
+          "y": 46
+        },
+        {
+          "key": "h9",
+          "x": -140,
+          "y": 64
+        },
+        {
+          "key": "i9",
+          "x": -140,
+          "y": 82
+        },
+        {
+          "key": "j9",
+          "x": -140,
+          "y": 100
+        },
+        {
+          "key": "a10",
+          "x": -120,
+          "y": -100
+        },
+        {
+          "key": "b10",
+          "x": -120,
+          "y": -82
+        },
+        {
+          "key": "c10",
+          "x": -120,
+          "y": -64
+        },
+        {
+          "key": "d10",
+          "x": -120,
+          "y": -46
+        },
+        {
+          "key": "e10",
+          "x": -120,
+          "y": -28
+        },
+        {
+          "key": "f10",
+          "x": -120,
+          "y": 28
+        },
+        {
+          "key": "g10",
+          "x": -120,
+          "y": 46
+        },
+        {
+          "key": "h10",
+          "x": -120,
+          "y": 64
+        },
+        {
+          "key": "i10",
+          "x": -120,
+          "y": 82
+        },
+        {
+          "key": "j10",
+          "x": -120,
+          "y": 100
+        },
+        {
+          "key": "a11",
+          "x": -100,
+          "y": -100
+        },
+        {
+          "key": "b11",
+          "x": -100,
+          "y": -82
+        },
+        {
+          "key": "c11",
+          "x": -100,
+          "y": -64
+        },
+        {
+          "key": "d11",
+          "x": -100,
+          "y": -46
+        },
+        {
+          "key": "e11",
+          "x": -100,
+          "y": -28
+        },
+        {
+          "key": "f11",
+          "x": -100,
+          "y": 28
+        },
+        {
+          "key": "g11",
+          "x": -100,
+          "y": 46
+        },
+        {
+          "key": "h11",
+          "x": -100,
+          "y": 64
+        },
+        {
+          "key": "i11",
+          "x": -100,
+          "y": 82
+        },
+        {
+          "key": "j11",
+          "x": -100,
+          "y": 100
+        },
+        {
+          "key": "a12",
+          "x": -80,
+          "y": -100
+        },
+        {
+          "key": "b12",
+          "x": -80,
+          "y": -82
+        },
+        {
+          "key": "c12",
+          "x": -80,
+          "y": -64
+        },
+        {
+          "key": "d12",
+          "x": -80,
+          "y": -46
+        },
+        {
+          "key": "e12",
+          "x": -80,
+          "y": -28
+        },
+        {
+          "key": "f12",
+          "x": -80,
+          "y": 28
+        },
+        {
+          "key": "g12",
+          "x": -80,
+          "y": 46
+        },
+        {
+          "key": "h12",
+          "x": -80,
+          "y": 64
+        },
+        {
+          "key": "i12",
+          "x": -80,
+          "y": 82
+        },
+        {
+          "key": "j12",
+          "x": -80,
+          "y": 100
+        },
+        {
+          "key": "a13",
+          "x": -60,
+          "y": -100
+        },
+        {
+          "key": "b13",
+          "x": -60,
+          "y": -82
+        },
+        {
+          "key": "c13",
+          "x": -60,
+          "y": -64
+        },
+        {
+          "key": "d13",
+          "x": -60,
+          "y": -46
+        },
+        {
+          "key": "e13",
+          "x": -60,
+          "y": -28
+        },
+        {
+          "key": "f13",
+          "x": -60,
+          "y": 28
+        },
+        {
+          "key": "g13",
+          "x": -60,
+          "y": 46
+        },
+        {
+          "key": "h13",
+          "x": -60,
+          "y": 64
+        },
+        {
+          "key": "i13",
+          "x": -60,
+          "y": 82
+        },
+        {
+          "key": "j13",
+          "x": -60,
+          "y": 100
+        },
+        {
+          "key": "a14",
+          "x": -40,
+          "y": -100
+        },
+        {
+          "key": "b14",
+          "x": -40,
+          "y": -82
+        },
+        {
+          "key": "c14",
+          "x": -40,
+          "y": -64
+        },
+        {
+          "key": "d14",
+          "x": -40,
+          "y": -46
+        },
+        {
+          "key": "e14",
+          "x": -40,
+          "y": -28
+        },
+        {
+          "key": "f14",
+          "x": -40,
+          "y": 28
+        },
+        {
+          "key": "g14",
+          "x": -40,
+          "y": 46
+        },
+        {
+          "key": "h14",
+          "x": -40,
+          "y": 64
+        },
+        {
+          "key": "i14",
+          "x": -40,
+          "y": 82
+        },
+        {
+          "key": "j14",
+          "x": -40,
+          "y": 100
+        },
+        {
+          "key": "a15",
+          "x": -20,
+          "y": -100
+        },
+        {
+          "key": "b15",
+          "x": -20,
+          "y": -82
+        },
+        {
+          "key": "c15",
+          "x": -20,
+          "y": -64
+        },
+        {
+          "key": "d15",
+          "x": -20,
+          "y": -46
+        },
+        {
+          "key": "e15",
+          "x": -20,
+          "y": -28
+        },
+        {
+          "key": "f15",
+          "x": -20,
+          "y": 28
+        },
+        {
+          "key": "g15",
+          "x": -20,
+          "y": 46
+        },
+        {
+          "key": "h15",
+          "x": -20,
+          "y": 64
+        },
+        {
+          "key": "i15",
+          "x": -20,
+          "y": 82
+        },
+        {
+          "key": "j15",
+          "x": -20,
+          "y": 100
+        },
+        {
+          "key": "a16",
+          "x": 0,
+          "y": -100
+        },
+        {
+          "key": "b16",
+          "x": 0,
+          "y": -82
+        },
+        {
+          "key": "c16",
+          "x": 0,
+          "y": -64
+        },
+        {
+          "key": "d16",
+          "x": 0,
+          "y": -46
+        },
+        {
+          "key": "e16",
+          "x": 0,
+          "y": -28
+        },
+        {
+          "key": "f16",
+          "x": 0,
+          "y": 28
+        },
+        {
+          "key": "g16",
+          "x": 0,
+          "y": 46
+        },
+        {
+          "key": "h16",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "key": "i16",
+          "x": 0,
+          "y": 82
+        },
+        {
+          "key": "j16",
+          "x": 0,
+          "y": 100
+        },
+        {
+          "key": "a17",
+          "x": 20,
+          "y": -100
+        },
+        {
+          "key": "b17",
+          "x": 20,
+          "y": -82
+        },
+        {
+          "key": "c17",
+          "x": 20,
+          "y": -64
+        },
+        {
+          "key": "d17",
+          "x": 20,
+          "y": -46
+        },
+        {
+          "key": "e17",
+          "x": 20,
+          "y": -28
+        },
+        {
+          "key": "f17",
+          "x": 20,
+          "y": 28
+        },
+        {
+          "key": "g17",
+          "x": 20,
+          "y": 46
+        },
+        {
+          "key": "h17",
+          "x": 20,
+          "y": 64
+        },
+        {
+          "key": "i17",
+          "x": 20,
+          "y": 82
+        },
+        {
+          "key": "j17",
+          "x": 20,
+          "y": 100
+        },
+        {
+          "key": "a18",
+          "x": 40,
+          "y": -100
+        },
+        {
+          "key": "b18",
+          "x": 40,
+          "y": -82
+        },
+        {
+          "key": "c18",
+          "x": 40,
+          "y": -64
+        },
+        {
+          "key": "d18",
+          "x": 40,
+          "y": -46
+        },
+        {
+          "key": "e18",
+          "x": 40,
+          "y": -28
+        },
+        {
+          "key": "f18",
+          "x": 40,
+          "y": 28
+        },
+        {
+          "key": "g18",
+          "x": 40,
+          "y": 46
+        },
+        {
+          "key": "h18",
+          "x": 40,
+          "y": 64
+        },
+        {
+          "key": "i18",
+          "x": 40,
+          "y": 82
+        },
+        {
+          "key": "j18",
+          "x": 40,
+          "y": 100
+        },
+        {
+          "key": "a19",
+          "x": 60,
+          "y": -100
+        },
+        {
+          "key": "b19",
+          "x": 60,
+          "y": -82
+        },
+        {
+          "key": "c19",
+          "x": 60,
+          "y": -64
+        },
+        {
+          "key": "d19",
+          "x": 60,
+          "y": -46
+        },
+        {
+          "key": "e19",
+          "x": 60,
+          "y": -28
+        },
+        {
+          "key": "f19",
+          "x": 60,
+          "y": 28
+        },
+        {
+          "key": "g19",
+          "x": 60,
+          "y": 46
+        },
+        {
+          "key": "h19",
+          "x": 60,
+          "y": 64
+        },
+        {
+          "key": "i19",
+          "x": 60,
+          "y": 82
+        },
+        {
+          "key": "j19",
+          "x": 60,
+          "y": 100
+        },
+        {
+          "key": "a20",
+          "x": 80,
+          "y": -100
+        },
+        {
+          "key": "b20",
+          "x": 80,
+          "y": -82
+        },
+        {
+          "key": "c20",
+          "x": 80,
+          "y": -64
+        },
+        {
+          "key": "d20",
+          "x": 80,
+          "y": -46
+        },
+        {
+          "key": "e20",
+          "x": 80,
+          "y": -28
+        },
+        {
+          "key": "f20",
+          "x": 80,
+          "y": 28
+        },
+        {
+          "key": "g20",
+          "x": 80,
+          "y": 46
+        },
+        {
+          "key": "h20",
+          "x": 80,
+          "y": 64
+        },
+        {
+          "key": "i20",
+          "x": 80,
+          "y": 82
+        },
+        {
+          "key": "j20",
+          "x": 80,
+          "y": 100
+        },
+        {
+          "key": "a21",
+          "x": 100,
+          "y": -100
+        },
+        {
+          "key": "b21",
+          "x": 100,
+          "y": -82
+        },
+        {
+          "key": "c21",
+          "x": 100,
+          "y": -64
+        },
+        {
+          "key": "d21",
+          "x": 100,
+          "y": -46
+        },
+        {
+          "key": "e21",
+          "x": 100,
+          "y": -28
+        },
+        {
+          "key": "f21",
+          "x": 100,
+          "y": 28
+        },
+        {
+          "key": "g21",
+          "x": 100,
+          "y": 46
+        },
+        {
+          "key": "h21",
+          "x": 100,
+          "y": 64
+        },
+        {
+          "key": "i21",
+          "x": 100,
+          "y": 82
+        },
+        {
+          "key": "j21",
+          "x": 100,
+          "y": 100
+        },
+        {
+          "key": "a22",
+          "x": 120,
+          "y": -100
+        },
+        {
+          "key": "b22",
+          "x": 120,
+          "y": -82
+        },
+        {
+          "key": "c22",
+          "x": 120,
+          "y": -64
+        },
+        {
+          "key": "d22",
+          "x": 120,
+          "y": -46
+        },
+        {
+          "key": "e22",
+          "x": 120,
+          "y": -28
+        },
+        {
+          "key": "f22",
+          "x": 120,
+          "y": 28
+        },
+        {
+          "key": "g22",
+          "x": 120,
+          "y": 46
+        },
+        {
+          "key": "h22",
+          "x": 120,
+          "y": 64
+        },
+        {
+          "key": "i22",
+          "x": 120,
+          "y": 82
+        },
+        {
+          "key": "j22",
+          "x": 120,
+          "y": 100
+        },
+        {
+          "key": "a23",
+          "x": 140,
+          "y": -100
+        },
+        {
+          "key": "b23",
+          "x": 140,
+          "y": -82
+        },
+        {
+          "key": "c23",
+          "x": 140,
+          "y": -64
+        },
+        {
+          "key": "d23",
+          "x": 140,
+          "y": -46
+        },
+        {
+          "key": "e23",
+          "x": 140,
+          "y": -28
+        },
+        {
+          "key": "f23",
+          "x": 140,
+          "y": 28
+        },
+        {
+          "key": "g23",
+          "x": 140,
+          "y": 46
+        },
+        {
+          "key": "h23",
+          "x": 140,
+          "y": 64
+        },
+        {
+          "key": "i23",
+          "x": 140,
+          "y": 82
+        },
+        {
+          "key": "j23",
+          "x": 140,
+          "y": 100
+        },
+        {
+          "key": "a24",
+          "x": 160,
+          "y": -100
+        },
+        {
+          "key": "b24",
+          "x": 160,
+          "y": -82
+        },
+        {
+          "key": "c24",
+          "x": 160,
+          "y": -64
+        },
+        {
+          "key": "d24",
+          "x": 160,
+          "y": -46
+        },
+        {
+          "key": "e24",
+          "x": 160,
+          "y": -28
+        },
+        {
+          "key": "f24",
+          "x": 160,
+          "y": 28
+        },
+        {
+          "key": "g24",
+          "x": 160,
+          "y": 46
+        },
+        {
+          "key": "h24",
+          "x": 160,
+          "y": 64
+        },
+        {
+          "key": "i24",
+          "x": 160,
+          "y": 82
+        },
+        {
+          "key": "j24",
+          "x": 160,
+          "y": 100
+        },
+        {
+          "key": "a25",
+          "x": 180,
+          "y": -100
+        },
+        {
+          "key": "b25",
+          "x": 180,
+          "y": -82
+        },
+        {
+          "key": "c25",
+          "x": 180,
+          "y": -64
+        },
+        {
+          "key": "d25",
+          "x": 180,
+          "y": -46
+        },
+        {
+          "key": "e25",
+          "x": 180,
+          "y": -28
+        },
+        {
+          "key": "f25",
+          "x": 180,
+          "y": 28
+        },
+        {
+          "key": "g25",
+          "x": 180,
+          "y": 46
+        },
+        {
+          "key": "h25",
+          "x": 180,
+          "y": 64
+        },
+        {
+          "key": "i25",
+          "x": 180,
+          "y": 82
+        },
+        {
+          "key": "j25",
+          "x": 180,
+          "y": 100
+        },
+        {
+          "key": "a26",
+          "x": 200,
+          "y": -100
+        },
+        {
+          "key": "b26",
+          "x": 200,
+          "y": -82
+        },
+        {
+          "key": "c26",
+          "x": 200,
+          "y": -64
+        },
+        {
+          "key": "d26",
+          "x": 200,
+          "y": -46
+        },
+        {
+          "key": "e26",
+          "x": 200,
+          "y": -28
+        },
+        {
+          "key": "f26",
+          "x": 200,
+          "y": 28
+        },
+        {
+          "key": "g26",
+          "x": 200,
+          "y": 46
+        },
+        {
+          "key": "h26",
+          "x": 200,
+          "y": 64
+        },
+        {
+          "key": "i26",
+          "x": 200,
+          "y": 82
+        },
+        {
+          "key": "j26",
+          "x": 200,
+          "y": 100
+        },
+        {
+          "key": "a27",
+          "x": 220,
+          "y": -100
+        },
+        {
+          "key": "b27",
+          "x": 220,
+          "y": -82
+        },
+        {
+          "key": "c27",
+          "x": 220,
+          "y": -64
+        },
+        {
+          "key": "d27",
+          "x": 220,
+          "y": -46
+        },
+        {
+          "key": "e27",
+          "x": 220,
+          "y": -28
+        },
+        {
+          "key": "f27",
+          "x": 220,
+          "y": 28
+        },
+        {
+          "key": "g27",
+          "x": 220,
+          "y": 46
+        },
+        {
+          "key": "h27",
+          "x": 220,
+          "y": 64
+        },
+        {
+          "key": "i27",
+          "x": 220,
+          "y": 82
+        },
+        {
+          "key": "j27",
+          "x": 220,
+          "y": 100
+        },
+        {
+          "key": "a28",
+          "x": 240,
+          "y": -100
+        },
+        {
+          "key": "b28",
+          "x": 240,
+          "y": -82
+        },
+        {
+          "key": "c28",
+          "x": 240,
+          "y": -64
+        },
+        {
+          "key": "d28",
+          "x": 240,
+          "y": -46
+        },
+        {
+          "key": "e28",
+          "x": 240,
+          "y": -28
+        },
+        {
+          "key": "f28",
+          "x": 240,
+          "y": 28
+        },
+        {
+          "key": "g28",
+          "x": 240,
+          "y": 46
+        },
+        {
+          "key": "h28",
+          "x": 240,
+          "y": 64
+        },
+        {
+          "key": "i28",
+          "x": 240,
+          "y": 82
+        },
+        {
+          "key": "j28",
+          "x": 240,
+          "y": 100
+        },
+        {
+          "key": "a29",
+          "x": 260,
+          "y": -100
+        },
+        {
+          "key": "b29",
+          "x": 260,
+          "y": -82
+        },
+        {
+          "key": "c29",
+          "x": 260,
+          "y": -64
+        },
+        {
+          "key": "d29",
+          "x": 260,
+          "y": -46
+        },
+        {
+          "key": "e29",
+          "x": 260,
+          "y": -28
+        },
+        {
+          "key": "f29",
+          "x": 260,
+          "y": 28
+        },
+        {
+          "key": "g29",
+          "x": 260,
+          "y": 46
+        },
+        {
+          "key": "h29",
+          "x": 260,
+          "y": 64
+        },
+        {
+          "key": "i29",
+          "x": 260,
+          "y": 82
+        },
+        {
+          "key": "j29",
+          "x": 260,
+          "y": 100
+        },
+        {
+          "key": "a30",
+          "x": 280,
+          "y": -100
+        },
+        {
+          "key": "b30",
+          "x": 280,
+          "y": -82
+        },
+        {
+          "key": "c30",
+          "x": 280,
+          "y": -64
+        },
+        {
+          "key": "d30",
+          "x": 280,
+          "y": -46
+        },
+        {
+          "key": "e30",
+          "x": 280,
+          "y": -28
+        },
+        {
+          "key": "f30",
+          "x": 280,
+          "y": 28
+        },
+        {
+          "key": "g30",
+          "x": 280,
+          "y": 46
+        },
+        {
+          "key": "h30",
+          "x": 280,
+          "y": 64
+        },
+        {
+          "key": "i30",
+          "x": 280,
+          "y": 82
+        },
+        {
+          "key": "j30",
+          "x": 280,
+          "y": 100
+        },
+        {
+          "key": "a31",
+          "x": 300,
+          "y": -100
+        },
+        {
+          "key": "b31",
+          "x": 300,
+          "y": -82
+        },
+        {
+          "key": "c31",
+          "x": 300,
+          "y": -64
+        },
+        {
+          "key": "d31",
+          "x": 300,
+          "y": -46
+        },
+        {
+          "key": "e31",
+          "x": 300,
+          "y": -28
+        },
+        {
+          "key": "f31",
+          "x": 300,
+          "y": 28
+        },
+        {
+          "key": "g31",
+          "x": 300,
+          "y": 46
+        },
+        {
+          "key": "h31",
+          "x": 300,
+          "y": 64
+        },
+        {
+          "key": "i31",
+          "x": 300,
+          "y": 82
+        },
+        {
+          "key": "j31",
+          "x": 300,
+          "y": 100
+        },
+        {
+          "key": "tp1",
+          "x": -300,
+          "y": -130
+        },
+        {
+          "key": "tp2",
+          "x": -280,
+          "y": -130
+        },
+        {
+          "key": "tp3",
+          "x": -260,
+          "y": -130
+        },
+        {
+          "key": "tp4",
+          "x": -240,
+          "y": -130
+        },
+        {
+          "key": "tp5",
+          "x": -220,
+          "y": -130
+        },
+        {
+          "key": "tp6",
+          "x": -200,
+          "y": -130
+        },
+        {
+          "key": "tp7",
+          "x": -180,
+          "y": -130
+        },
+        {
+          "key": "tp8",
+          "x": -160,
+          "y": -130
+        },
+        {
+          "key": "tp9",
+          "x": -140,
+          "y": -130
+        },
+        {
+          "key": "tp10",
+          "x": -120,
+          "y": -130
+        },
+        {
+          "key": "tp11",
+          "x": -100,
+          "y": -130
+        },
+        {
+          "key": "tp12",
+          "x": -80,
+          "y": -130
+        },
+        {
+          "key": "tp13",
+          "x": -60,
+          "y": -130
+        },
+        {
+          "key": "tp14",
+          "x": -40,
+          "y": -130
+        },
+        {
+          "key": "tp15",
+          "x": -20,
+          "y": -130
+        },
+        {
+          "key": "tp17",
+          "x": 20,
+          "y": -130
+        },
+        {
+          "key": "tp18",
+          "x": 40,
+          "y": -130
+        },
+        {
+          "key": "tp19",
+          "x": 60,
+          "y": -130
+        },
+        {
+          "key": "tp20",
+          "x": 80,
+          "y": -130
+        },
+        {
+          "key": "tp21",
+          "x": 100,
+          "y": -130
+        },
+        {
+          "key": "tp22",
+          "x": 120,
+          "y": -130
+        },
+        {
+          "key": "tp23",
+          "x": 140,
+          "y": -130
+        },
+        {
+          "key": "tp24",
+          "x": 160,
+          "y": -130
+        },
+        {
+          "key": "tp25",
+          "x": 180,
+          "y": -130
+        },
+        {
+          "key": "tp26",
+          "x": 200,
+          "y": -130
+        },
+        {
+          "key": "tp27",
+          "x": 220,
+          "y": -130
+        },
+        {
+          "key": "tp28",
+          "x": 240,
+          "y": -130
+        },
+        {
+          "key": "tp29",
+          "x": 260,
+          "y": -130
+        },
+        {
+          "key": "tp30",
+          "x": 280,
+          "y": -130
+        },
+        {
+          "key": "tp31",
+          "x": 300,
+          "y": -130
+        },
+        {
+          "key": "tn1",
+          "x": -300,
+          "y": -116
+        },
+        {
+          "key": "tn2",
+          "x": -280,
+          "y": -116
+        },
+        {
+          "key": "tn3",
+          "x": -260,
+          "y": -116
+        },
+        {
+          "key": "tn4",
+          "x": -240,
+          "y": -116
+        },
+        {
+          "key": "tn5",
+          "x": -220,
+          "y": -116
+        },
+        {
+          "key": "tn6",
+          "x": -200,
+          "y": -116
+        },
+        {
+          "key": "tn7",
+          "x": -180,
+          "y": -116
+        },
+        {
+          "key": "tn8",
+          "x": -160,
+          "y": -116
+        },
+        {
+          "key": "tn9",
+          "x": -140,
+          "y": -116
+        },
+        {
+          "key": "tn10",
+          "x": -120,
+          "y": -116
+        },
+        {
+          "key": "tn11",
+          "x": -100,
+          "y": -116
+        },
+        {
+          "key": "tn12",
+          "x": -80,
+          "y": -116
+        },
+        {
+          "key": "tn13",
+          "x": -60,
+          "y": -116
+        },
+        {
+          "key": "tn14",
+          "x": -40,
+          "y": -116
+        },
+        {
+          "key": "tn15",
+          "x": -20,
+          "y": -116
+        },
+        {
+          "key": "tn17",
+          "x": 20,
+          "y": -116
+        },
+        {
+          "key": "tn18",
+          "x": 40,
+          "y": -116
+        },
+        {
+          "key": "tn19",
+          "x": 60,
+          "y": -116
+        },
+        {
+          "key": "tn20",
+          "x": 80,
+          "y": -116
+        },
+        {
+          "key": "tn21",
+          "x": 100,
+          "y": -116
+        },
+        {
+          "key": "tn22",
+          "x": 120,
+          "y": -116
+        },
+        {
+          "key": "tn23",
+          "x": 140,
+          "y": -116
+        },
+        {
+          "key": "tn24",
+          "x": 160,
+          "y": -116
+        },
+        {
+          "key": "tn25",
+          "x": 180,
+          "y": -116
+        },
+        {
+          "key": "tn26",
+          "x": 200,
+          "y": -116
+        },
+        {
+          "key": "tn27",
+          "x": 220,
+          "y": -116
+        },
+        {
+          "key": "tn28",
+          "x": 240,
+          "y": -116
+        },
+        {
+          "key": "tn29",
+          "x": 260,
+          "y": -116
+        },
+        {
+          "key": "tn30",
+          "x": 280,
+          "y": -116
+        },
+        {
+          "key": "tn31",
+          "x": 300,
+          "y": -116
+        },
+        {
+          "key": "bp1",
+          "x": -300,
+          "y": 116
+        },
+        {
+          "key": "bp2",
+          "x": -280,
+          "y": 116
+        },
+        {
+          "key": "bp3",
+          "x": -260,
+          "y": 116
+        },
+        {
+          "key": "bp4",
+          "x": -240,
+          "y": 116
+        },
+        {
+          "key": "bp5",
+          "x": -220,
+          "y": 116
+        },
+        {
+          "key": "bp6",
+          "x": -200,
+          "y": 116
+        },
+        {
+          "key": "bp7",
+          "x": -180,
+          "y": 116
+        },
+        {
+          "key": "bp8",
+          "x": -160,
+          "y": 116
+        },
+        {
+          "key": "bp9",
+          "x": -140,
+          "y": 116
+        },
+        {
+          "key": "bp10",
+          "x": -120,
+          "y": 116
+        },
+        {
+          "key": "bp11",
+          "x": -100,
+          "y": 116
+        },
+        {
+          "key": "bp12",
+          "x": -80,
+          "y": 116
+        },
+        {
+          "key": "bp13",
+          "x": -60,
+          "y": 116
+        },
+        {
+          "key": "bp14",
+          "x": -40,
+          "y": 116
+        },
+        {
+          "key": "bp15",
+          "x": -20,
+          "y": 116
+        },
+        {
+          "key": "bp17",
+          "x": 20,
+          "y": 116
+        },
+        {
+          "key": "bp18",
+          "x": 40,
+          "y": 116
+        },
+        {
+          "key": "bp19",
+          "x": 60,
+          "y": 116
+        },
+        {
+          "key": "bp20",
+          "x": 80,
+          "y": 116
+        },
+        {
+          "key": "bp21",
+          "x": 100,
+          "y": 116
+        },
+        {
+          "key": "bp22",
+          "x": 120,
+          "y": 116
+        },
+        {
+          "key": "bp23",
+          "x": 140,
+          "y": 116
+        },
+        {
+          "key": "bp24",
+          "x": 160,
+          "y": 116
+        },
+        {
+          "key": "bp25",
+          "x": 180,
+          "y": 116
+        },
+        {
+          "key": "bp26",
+          "x": 200,
+          "y": 116
+        },
+        {
+          "key": "bp27",
+          "x": 220,
+          "y": 116
+        },
+        {
+          "key": "bp28",
+          "x": 240,
+          "y": 116
+        },
+        {
+          "key": "bp29",
+          "x": 260,
+          "y": 116
+        },
+        {
+          "key": "bp30",
+          "x": 280,
+          "y": 116
+        },
+        {
+          "key": "bp31",
+          "x": 300,
+          "y": 116
+        },
+        {
+          "key": "bn1",
+          "x": -300,
+          "y": 130
+        },
+        {
+          "key": "bn2",
+          "x": -280,
+          "y": 130
+        },
+        {
+          "key": "bn3",
+          "x": -260,
+          "y": 130
+        },
+        {
+          "key": "bn4",
+          "x": -240,
+          "y": 130
+        },
+        {
+          "key": "bn5",
+          "x": -220,
+          "y": 130
+        },
+        {
+          "key": "bn6",
+          "x": -200,
+          "y": 130
+        },
+        {
+          "key": "bn7",
+          "x": -180,
+          "y": 130
+        },
+        {
+          "key": "bn8",
+          "x": -160,
+          "y": 130
+        },
+        {
+          "key": "bn9",
+          "x": -140,
+          "y": 130
+        },
+        {
+          "key": "bn10",
+          "x": -120,
+          "y": 130
+        },
+        {
+          "key": "bn11",
+          "x": -100,
+          "y": 130
+        },
+        {
+          "key": "bn12",
+          "x": -80,
+          "y": 130
+        },
+        {
+          "key": "bn13",
+          "x": -60,
+          "y": 130
+        },
+        {
+          "key": "bn14",
+          "x": -40,
+          "y": 130
+        },
+        {
+          "key": "bn15",
+          "x": -20,
+          "y": 130
+        },
+        {
+          "key": "bn17",
+          "x": 20,
+          "y": 130
+        },
+        {
+          "key": "bn18",
+          "x": 40,
+          "y": 130
+        },
+        {
+          "key": "bn19",
+          "x": 60,
+          "y": 130
+        },
+        {
+          "key": "bn20",
+          "x": 80,
+          "y": 130
+        },
+        {
+          "key": "bn21",
+          "x": 100,
+          "y": 130
+        },
+        {
+          "key": "bn22",
+          "x": 120,
+          "y": 130
+        },
+        {
+          "key": "bn23",
+          "x": 140,
+          "y": 130
+        },
+        {
+          "key": "bn24",
+          "x": 160,
+          "y": 130
+        },
+        {
+          "key": "bn25",
+          "x": 180,
+          "y": 130
+        },
+        {
+          "key": "bn26",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "key": "bn27",
+          "x": 220,
+          "y": 130
+        },
+        {
+          "key": "bn28",
+          "x": 240,
+          "y": 130
+        },
+        {
+          "key": "bn29",
+          "x": 260,
+          "y": 130
+        },
+        {
+          "key": "bn30",
+          "x": 280,
+          "y": 130
+        },
+        {
+          "key": "bn31",
+          "x": 300,
+          "y": 130
+        }
+      ],
+      "links": [
+        [
+          "a1",
+          "b1",
+          "c1",
+          "d1",
+          "e1"
+        ],
+        [
+          "f1",
+          "g1",
+          "h1",
+          "i1",
+          "j1"
+        ],
+        [
+          "a2",
+          "b2",
+          "c2",
+          "d2",
+          "e2"
+        ],
+        [
+          "f2",
+          "g2",
+          "h2",
+          "i2",
+          "j2"
+        ],
+        [
+          "a3",
+          "b3",
+          "c3",
+          "d3",
+          "e3"
+        ],
+        [
+          "f3",
+          "g3",
+          "h3",
+          "i3",
+          "j3"
+        ],
+        [
+          "a4",
+          "b4",
+          "c4",
+          "d4",
+          "e4"
+        ],
+        [
+          "f4",
+          "g4",
+          "h4",
+          "i4",
+          "j4"
+        ],
+        [
+          "a5",
+          "b5",
+          "c5",
+          "d5",
+          "e5"
+        ],
+        [
+          "f5",
+          "g5",
+          "h5",
+          "i5",
+          "j5"
+        ],
+        [
+          "a6",
+          "b6",
+          "c6",
+          "d6",
+          "e6"
+        ],
+        [
+          "f6",
+          "g6",
+          "h6",
+          "i6",
+          "j6"
+        ],
+        [
+          "a7",
+          "b7",
+          "c7",
+          "d7",
+          "e7"
+        ],
+        [
+          "f7",
+          "g7",
+          "h7",
+          "i7",
+          "j7"
+        ],
+        [
+          "a8",
+          "b8",
+          "c8",
+          "d8",
+          "e8"
+        ],
+        [
+          "f8",
+          "g8",
+          "h8",
+          "i8",
+          "j8"
+        ],
+        [
+          "a9",
+          "b9",
+          "c9",
+          "d9",
+          "e9"
+        ],
+        [
+          "f9",
+          "g9",
+          "h9",
+          "i9",
+          "j9"
+        ],
+        [
+          "a10",
+          "b10",
+          "c10",
+          "d10",
+          "e10"
+        ],
+        [
+          "f10",
+          "g10",
+          "h10",
+          "i10",
+          "j10"
+        ],
+        [
+          "a11",
+          "b11",
+          "c11",
+          "d11",
+          "e11"
+        ],
+        [
+          "f11",
+          "g11",
+          "h11",
+          "i11",
+          "j11"
+        ],
+        [
+          "a12",
+          "b12",
+          "c12",
+          "d12",
+          "e12"
+        ],
+        [
+          "f12",
+          "g12",
+          "h12",
+          "i12",
+          "j12"
+        ],
+        [
+          "a13",
+          "b13",
+          "c13",
+          "d13",
+          "e13"
+        ],
+        [
+          "f13",
+          "g13",
+          "h13",
+          "i13",
+          "j13"
+        ],
+        [
+          "a14",
+          "b14",
+          "c14",
+          "d14",
+          "e14"
+        ],
+        [
+          "f14",
+          "g14",
+          "h14",
+          "i14",
+          "j14"
+        ],
+        [
+          "a15",
+          "b15",
+          "c15",
+          "d15",
+          "e15"
+        ],
+        [
+          "f15",
+          "g15",
+          "h15",
+          "i15",
+          "j15"
+        ],
+        [
+          "a16",
+          "b16",
+          "c16",
+          "d16",
+          "e16"
+        ],
+        [
+          "f16",
+          "g16",
+          "h16",
+          "i16",
+          "j16"
+        ],
+        [
+          "a17",
+          "b17",
+          "c17",
+          "d17",
+          "e17"
+        ],
+        [
+          "f17",
+          "g17",
+          "h17",
+          "i17",
+          "j17"
+        ],
+        [
+          "a18",
+          "b18",
+          "c18",
+          "d18",
+          "e18"
+        ],
+        [
+          "f18",
+          "g18",
+          "h18",
+          "i18",
+          "j18"
+        ],
+        [
+          "a19",
+          "b19",
+          "c19",
+          "d19",
+          "e19"
+        ],
+        [
+          "f19",
+          "g19",
+          "h19",
+          "i19",
+          "j19"
+        ],
+        [
+          "a20",
+          "b20",
+          "c20",
+          "d20",
+          "e20"
+        ],
+        [
+          "f20",
+          "g20",
+          "h20",
+          "i20",
+          "j20"
+        ],
+        [
+          "a21",
+          "b21",
+          "c21",
+          "d21",
+          "e21"
+        ],
+        [
+          "f21",
+          "g21",
+          "h21",
+          "i21",
+          "j21"
+        ],
+        [
+          "a22",
+          "b22",
+          "c22",
+          "d22",
+          "e22"
+        ],
+        [
+          "f22",
+          "g22",
+          "h22",
+          "i22",
+          "j22"
+        ],
+        [
+          "a23",
+          "b23",
+          "c23",
+          "d23",
+          "e23"
+        ],
+        [
+          "f23",
+          "g23",
+          "h23",
+          "i23",
+          "j23"
+        ],
+        [
+          "a24",
+          "b24",
+          "c24",
+          "d24",
+          "e24"
+        ],
+        [
+          "f24",
+          "g24",
+          "h24",
+          "i24",
+          "j24"
+        ],
+        [
+          "a25",
+          "b25",
+          "c25",
+          "d25",
+          "e25"
+        ],
+        [
+          "f25",
+          "g25",
+          "h25",
+          "i25",
+          "j25"
+        ],
+        [
+          "a26",
+          "b26",
+          "c26",
+          "d26",
+          "e26"
+        ],
+        [
+          "f26",
+          "g26",
+          "h26",
+          "i26",
+          "j26"
+        ],
+        [
+          "a27",
+          "b27",
+          "c27",
+          "d27",
+          "e27"
+        ],
+        [
+          "f27",
+          "g27",
+          "h27",
+          "i27",
+          "j27"
+        ],
+        [
+          "a28",
+          "b28",
+          "c28",
+          "d28",
+          "e28"
+        ],
+        [
+          "f28",
+          "g28",
+          "h28",
+          "i28",
+          "j28"
+        ],
+        [
+          "a29",
+          "b29",
+          "c29",
+          "d29",
+          "e29"
+        ],
+        [
+          "f29",
+          "g29",
+          "h29",
+          "i29",
+          "j29"
+        ],
+        [
+          "a30",
+          "b30",
+          "c30",
+          "d30",
+          "e30"
+        ],
+        [
+          "f30",
+          "g30",
+          "h30",
+          "i30",
+          "j30"
+        ],
+        [
+          "a31",
+          "b31",
+          "c31",
+          "d31",
+          "e31"
+        ],
+        [
+          "f31",
+          "g31",
+          "h31",
+          "i31",
+          "j31"
+        ],
+        [
+          "tp1",
+          "tp2",
+          "tp3",
+          "tp4",
+          "tp5",
+          "tp6",
+          "tp7",
+          "tp8",
+          "tp9",
+          "tp10",
+          "tp11",
+          "tp12",
+          "tp13",
+          "tp14",
+          "tp15"
+        ],
+        [
+          "tp17",
+          "tp18",
+          "tp19",
+          "tp20",
+          "tp21",
+          "tp22",
+          "tp23",
+          "tp24",
+          "tp25",
+          "tp26",
+          "tp27",
+          "tp28",
+          "tp29",
+          "tp30",
+          "tp31"
+        ],
+        [
+          "tn1",
+          "tn2",
+          "tn3",
+          "tn4",
+          "tn5",
+          "tn6",
+          "tn7",
+          "tn8",
+          "tn9",
+          "tn10",
+          "tn11",
+          "tn12",
+          "tn13",
+          "tn14",
+          "tn15"
+        ],
+        [
+          "tn17",
+          "tn18",
+          "tn19",
+          "tn20",
+          "tn21",
+          "tn22",
+          "tn23",
+          "tn24",
+          "tn25",
+          "tn26",
+          "tn27",
+          "tn28",
+          "tn29",
+          "tn30",
+          "tn31"
+        ],
+        [
+          "bp1",
+          "bp2",
+          "bp3",
+          "bp4",
+          "bp5",
+          "bp6",
+          "bp7",
+          "bp8",
+          "bp9",
+          "bp10",
+          "bp11",
+          "bp12",
+          "bp13",
+          "bp14",
+          "bp15"
+        ],
+        [
+          "bp17",
+          "bp18",
+          "bp19",
+          "bp20",
+          "bp21",
+          "bp22",
+          "bp23",
+          "bp24",
+          "bp25",
+          "bp26",
+          "bp27",
+          "bp28",
+          "bp29",
+          "bp30",
+          "bp31"
+        ],
+        [
+          "bn1",
+          "bn2",
+          "bn3",
+          "bn4",
+          "bn5",
+          "bn6",
+          "bn7",
+          "bn8",
+          "bn9",
+          "bn10",
+          "bn11",
+          "bn12",
+          "bn13",
+          "bn14",
+          "bn15"
+        ],
+        [
+          "bn17",
+          "bn18",
+          "bn19",
+          "bn20",
+          "bn21",
+          "bn22",
+          "bn23",
+          "bn24",
+          "bn25",
+          "bn26",
+          "bn27",
+          "bn28",
+          "bn29",
+          "bn30",
+          "bn31"
+        ]
+      ]
+    }
+  ]
+}

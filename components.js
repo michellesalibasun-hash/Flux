@@ -1,3 +1,5 @@
+const { installCatalog } = require("./catalog");
+const { installHardware } = require("./hardware");
 const { path, circle } = require("./svg");
 const groups = {
   Passive: ["R", "C", "L", "POT", "CP", "CRY"],
@@ -37,7 +39,18 @@ const names = {
 };
 // Extension point for new parts. Keep the built-in type IDs stable.
 const custom = new Map();
-function register({ type, name, group, pins, draw }) {
+function register({
+  type,
+  name,
+  group,
+  pins,
+  draw,
+  bounds,
+  aliases = "",
+  captions = {},
+  links = [],
+  underlay = false,
+}) {
   if (
     !/^[A-Z][A-Z0-9]*$/.test(type) ||
     Object.hasOwn(names, type) ||
@@ -49,6 +62,17 @@ function register({ type, name, group, pins, draw }) {
     !group ||
     typeof draw !== "function" ||
     !pins ||
+    Object.keys(pins).some(
+      (key) =>
+        !/^[a-zA-Z0-9]+$/.test(key) ||
+        (key === "p" && Object.keys(pins).length > 1),
+    ) ||
+    (bounds &&
+      (bounds.length !== 4 ||
+        !bounds.every(Number.isFinite) ||
+        bounds[2] <= 0 ||
+        bounds[3] <= 0)) ||
+    links.some((group) => group.some((pin) => !Object.hasOwn(pins, pin))) ||
     Object.values(pins).some(
       (pt) =>
         !Array.isArray(pt) || pt.length !== 2 || !pt.every(Number.isFinite),
@@ -59,7 +83,7 @@ function register({ type, name, group, pins, draw }) {
     Object.defineProperty(groups, group, { value: [], enumerable: true });
   groups[group].push(type);
   names[type] = name;
-  custom.set(type, { pins, draw });
+  custom.set(type, { pins, draw, bounds, aliases, captions, links, underlay });
 }
 function pins(t) {
   if (custom.has(t)) return custom.get(t).pins;
@@ -83,8 +107,8 @@ function pins(t) {
       return { 1: [-40, 0], 2: [40, 0] };
   }
 }
-function symbol(t, tech = false, rotation = 0) {
-  if (custom.has(t)) return custom.get(t).draw(tech, rotation);
+function symbol(t, tech = false, rotation = 0, practical = false) {
+  if (custom.has(t)) return custom.get(t).draw(tech, rotation, practical);
   if (["AM", "VM", "WM"].includes(t)) {
     const leads = t === "WM" ? "M-40 0H40 M0 -40V40" : "M-40 0H40";
     return (
@@ -161,5 +185,62 @@ register({
   },
 });
 
-// Add register({...}) calls above the export. See DEVELOPMENT.md.
-module.exports = { groups, names, pins, symbol, register };
+installCatalog(register);
+installHardware(register);
+function details(t) {
+  const {
+    bounds,
+    aliases = "",
+    captions = {},
+    links = [],
+    underlay = false,
+  } = custom.get(t) ?? {};
+  const regions = {
+    OP: [-86, -86, 172, 172],
+    WM: [-44, -44, 88, 88],
+    WMC: [-46, -37, 92, 74],
+    LED: [-45, -39, 90, 60],
+    GND: [-24, -5, 48, 36],
+    VCC: [-25, -28, 50, 37],
+    IN: [-15, -15, 30, 30],
+    OUT: [-15, -15, 30, 30],
+    NODE: [-15, -15, 30, 30],
+  };
+  return {
+    bounds: bounds ?? regions[t] ?? [-46, -45, 92, 90],
+    aliases,
+    captions,
+    links,
+    underlay,
+  };
+}
+function partCatalog() {
+  return Object.entries(groups).flatMap(([group, types]) =>
+    types.map((type) => {
+      const { bounds, aliases, captions, links } = details(type);
+      return {
+        type,
+        name: names[type],
+        group,
+        aliases,
+        bounds,
+        pins: Object.entries(pins(type)).map(([key, [x, y]]) => ({
+          key,
+          x,
+          y,
+          ...(captions[key] ? { name: captions[key] } : {}),
+        })),
+        links,
+      };
+    }),
+  );
+}
+module.exports = {
+  groups,
+  names,
+  pins,
+  symbol,
+  register,
+  details,
+  partCatalog,
+};

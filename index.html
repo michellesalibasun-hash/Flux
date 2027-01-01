@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flux — Circuit editor</title>
+    <title>Flux 2.0 — Circuit editor</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -19,7 +19,7 @@
             stroke-width="2.7"
             stroke-linejoin="round"
           /></svg
-        >Flux
+        >Flux <small class="version">2.0</small>
       </div>
       <i></i><button id="project"><span></span><b data-icon="down"></b></button
       ><span id="saved" title="Saved in this browser"
@@ -39,8 +39,35 @@
         <nav>
           <button id="partsTab" class="active">
             <b data-icon="blocks"></b>Components</button
+          ><button id="diagramsTab">Diagrams</button
           ><button id="codeTab"><b data-icon="code"></b>Code</button>
         </nav>
+        <label id="wiringSettings"
+          >Wiring
+          <select id="wiringMode" aria-label="Wiring mode">
+            <option value="simple">Simple</option>
+            <option value="perpendicular">Perpendicular</option>
+          </select></label
+        >
+        <div id="themeSettings" role="group" aria-label="Theme">
+          <span>Theme</span>
+          <div class="segmented">
+            <button
+              type="button"
+              data-theme-choice="classic"
+              aria-pressed="true"
+            >
+              Classic
+            </button>
+            <button
+              type="button"
+              data-theme-choice="bookish"
+              aria-pressed="false"
+            >
+              Bookish
+            </button>
+          </div>
+        </div>
         <div id="scales">
           <div class="row">
             <strong>Drawing scale</strong
@@ -95,9 +122,34 @@
               aria-label="Search components"
             /><kbd>/</kbd></label
           >
+          <p id="partCount"></p>
           <div id="parts"></div>
         </section>
+        <section id="diagrams" hidden>
+          <h3>Diagram library</h3>
+          <p>Open an editable starting point in any view.</p>
+          <div id="diagramList"></div>
+          <div id="wireupSection" hidden>
+            <h3>Wire-up connections</h3>
+            <p>Click a row to select its wire on the drawing.</p>
+            <button id="spaceRoutes">Space unrouted wires</button>
+            <div id="wireList"></div>
+          </div>
+        </section>
         <section id="source" hidden>
+          <div id="codeModes" aria-label="Code tools">
+            <button id="simpleCode">Simple</button
+            ><button id="advancedCode">Go crazy</button>
+          </div>
+          <small id="codeHelp"></small>
+          <div id="advancedTools" hidden>
+            <button id="pinDirectory">Pin directory</button
+            ><button id="catalogJSON">Part catalog JSON</button
+            ><button id="netsJSON">Connectivity JSON</button>
+            <button id="aiPackage">
+              <b data-icon="download"></b>Download AI package
+            </button>
+          </div>
           <button id="prompt"><b data-icon="star"></b>Copy AI prompt</button
           ><small
             >Paste into your AI chat with a circuit request. Replace the code
@@ -122,7 +174,29 @@
         <div id="styles" class="float">
           <button class="active" id="academic">
             <b data-icon="cap"></b>Academic</button
-          ><button id="technical"><b data-icon="ruler"></b>Technical</button>
+          ><button id="technical"><b data-icon="ruler"></b>Technical</button
+          ><button id="practical"><b data-icon="blocks"></b>Practical</button
+          ><button
+            id="wireLabelsToggle"
+            title="Show wire colors and names in Academic and Technical"
+            aria-pressed="false"
+          >
+            Wire labels</button
+          ><button
+            id="wireupToggle"
+            title="Show wire numbers and a connection list"
+            aria-pressed="false"
+            hidden
+          >
+            Wire-up</button
+          ><button
+            id="roundedWires"
+            title="Rounded jumpers and click-to-route wiring"
+            aria-pressed="false"
+            hidden
+          >
+            Rounded
+          </button>
         </div>
         <div class="float" id="zoom">
           <button id="minus" title="Zoom out" data-icon="minus"></button

@@ -1,3 +1,4 @@
+const { details } = require("./components");
 const { esc } = require("./svg");
 const { symbol } = require("./components");
 const { symbolScale } = require("./geometry");
@@ -8,7 +9,14 @@ function labelText(s, x, y, tech, value = false, anchor = "middle") {
   const body = esc(s);
   return `<text x="${x}" y="${y}" text-anchor="${anchor}" stroke="none" fill="currentColor" font-family="${tech ? "Arial, sans-serif" : "Times New Roman, serif"}" font-size="${tech ? 18 : value ? 21 : 27}" font-style="${tech || value ? "normal" : "italic"}">${body}</text>`;
 }
-function drawPart(p, tech, components = 100, labels = 100, lines = 100) {
+function drawPart(
+  p,
+  tech,
+  components = 100,
+  labels = 100,
+  lines = 100,
+  practical = false,
+) {
   const size = symbolScale(p, components),
     textScale = (labels / 100) * (p.t === "TEXT" ? size : 1);
   const { t, rot, label, value } = p,
@@ -76,7 +84,15 @@ function drawPart(p, tech, components = 100, labels = 100, lines = 100) {
     y *= outside;
     vy *= outside;
   }
-  return `<g transform="translate(${p.x * 20} ${p.y * 20})"><g transform="rotate(${rot}) scale(${size})" stroke-width="${((tech ? 3 : 2.6) * (lines / 100) * (p.strokeBase ?? 1) * ((p.stroke ?? 100) / 100)) / size}">${t === "TEXT" ? "" : symbol(t, tech, rot)}</g><g transform="scale(${textScale})">${labelText(label, x / textScale, y / textScale, tech, false, anchor)}${labelText(value, x / textScale, vy / textScale, tech, true, anchor)}</g></g>`;
+  const [bx, by, bw, bh] = details(t).bounds;
+  if (bw > 100 && t !== "OP") {
+    const edge = (rot % 180 ? bw / 2 : -by) * size;
+    x = 0;
+    y = -edge - 10 * textScale;
+    vy = (rot % 180 ? bw / 2 : by + bh) * size + 22 * textScale;
+    anchor = "middle";
+  }
+  return `<g transform="translate(${p.x * 20} ${p.y * 20})"><g transform="rotate(${rot}) scale(${size})" stroke-width="${((tech ? 3 : 2.6) * (lines / 100) * (p.strokeBase ?? 1) * ((p.stroke ?? 100) / 100)) / size}">${t === "TEXT" ? "" : symbol(t, tech, rot, practical)}</g><g transform="scale(${textScale})">${labelText(label, x / textScale, y / textScale, tech, false, anchor)}${labelText(value, x / textScale, vy / textScale, tech, true, anchor)}</g></g>`;
 }
 
 module.exports = { drawPart, labelText };

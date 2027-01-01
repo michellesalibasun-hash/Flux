@@ -50,6 +50,14 @@ if (require.main === module) {
     path.join(__dirname, "FluxScript.txt"),
     require("./prompt").guide,
   );
-  console.log("Built Flux.html and FluxScript.txt");
+  fs.writeFileSync(
+    path.join(__dirname, "FluxParts.json"),
+    JSON.stringify(
+      { format: "flux-parts-v2", parts: require("./components").partCatalog() },
+      null,
+      2,
+    ) + "\n",
+  );
+  console.log("Built Flux.html, FluxScript.txt and FluxParts.json");
 }
 module.exports = { bundle, standalone };

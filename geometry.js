@@ -1,4 +1,5 @@
-const { pins } = require("./components");
+const { routePoints } = require("./routes");
+const { pins, details } = require("./components");
 const { isMark } = require("./annotations");
 // Absolute drawing units: standard part span and academic label font height.
 const componentPercent = (d) => (d.components * d.span) / 80;
@@ -55,10 +56,12 @@ function symbolScale(p, components) {
 }
 function terminals(p, components = 100) {
   if (isMark(p.t)) return [];
-  const factor = symbolScale(p, components);
+  const factor = symbolScale(p, components),
+    dense = details(p.t).underlay;
   return Object.entries(pins(p.t)).map(([key, [x, y]]) => {
     for (let a = 0; a < p.rot; a += 90) [x, y] = [-y, x];
     return {
+      ...(dense ? { dense: true } : {}),
       ref: key === "p" ? p.id : p.id + "." + key,
       x: p.x * 20 + x * factor,
       y: p.y * 20 + y * factor,
@@ -67,8 +70,9 @@ function terminals(p, components = 100) {
 }
 function wirePoints([a, b, r], map) {
   const u = map.get(a),
-    v = map.get(b),
-    m = r ? r.at * 20 : v.x;
+    v = map.get(b);
+  if (r?.points) return routePoints(u, v, r.points, r.cable);
+  const m = r ? r.at * 20 : v.x;
   const bends =
     r?.axis === "y"
       ? [
